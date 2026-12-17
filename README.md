@@ -9,3 +9,15 @@ Uses real httpxy 0.5.6 with a reduced four-slot pool and a simulated downstream 
 Compares an unchanged proxy, doubled capacity and a local pre-dispatch guard.
 The mitigation follows the issue reporter’s suggestion. No upstream changes.
 
+
+## Replay and recovery
+
+- npm run replay — Omega runs four local checks and saves their results in runs/.
+- npm run replay -- shift1 — start a named run. Reuse the name after interruption.
+- npm run drill — kill a real process in the second stage and verify recovery.
+
+The client disconnects after middleware starts. The late counter measures proxyReq
+dispatches, not deliveries to the upstream. Each case uses a fresh local pool.
+Omega checkpoints and journals each stage. Incomplete stages get a new pool on restart.
+Finished results are cached, so use a new name to measure code changes.
+These are deterministic workflow tools. No live AI repair or remote quality gate yet.

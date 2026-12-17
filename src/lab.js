@@ -12,7 +12,7 @@ async function listen(server) {
   return 'http://127.0.0.1:' + server.address().port;
 }
 
-function probe(url) {
+function probe(url, arrived) {
   return new Promise(resolve => {
     const finish = result => { clearTimeout(timer); resolve(result); };
     const request = http.get(url, {agent:false, headers:{connection:'keep-alive'}}, response => {
@@ -21,12 +21,13 @@ function probe(url) {
       response.on('end', () => finish(response.statusCode === 200 && data === 'healthy' ? 'ok' : 'invalid'));
       response.on('error', () => finish('error'));
     });
+    arrived?.then(() => request.destroy());
     const timer = setTimeout(() => { finish('timeout'); request.destroy(); }, 900);
     request.on('error', () => finish('closed'));
   });
 }
 
-// Fixed loopback-only regression fixture. The server simulates a closed downstream
+// Fixed loopback-only regression fixture. The client closes the downstream
 // response before dispatch. No caller-provided addresses or traffic parameters.
 export async function trial(mode, alternate = false) {
   if (!['baseline','larger','guard'].includes(mode)) throw Error('Unknown case');
@@ -34,16 +35,18 @@ export async function trial(mode, alternate = false) {
   const agent = new http.Agent({keepAlive:true, maxSockets});
   const proxy = createProxyServer({});
   let late = 0;
+  proxy.on('proxyReq', (_, req) => { if (req.url === '/cancel') late++; });
   const upstream = http.createServer(async (req,res) => {
-    if (req.url === '/cancel') late++;
+
     if (req.url === '/slow') await wait(80);
     res.end('healthy');
   });
   const target = await listen(upstream);
+  let arrival;
   const service = http.createServer(async (req,res) => {
     if (req.url === '/cancel') {
       if (alternate) await wait(15);
-      res.destroy();
+      arrival();
       await wait(alternate ? 25 : 5);
     }
     try {
@@ -57,7 +60,8 @@ export async function trial(mode, alternate = false) {
     const warm = await probe(local);
     const samples = [];
     for (let i=0;i<capacity;i++) {
-      if (await probe(local+'/cancel') !== 'closed') throw Error('Cancellation did not complete');
+      const ready = new Promise(resolve => { arrival = resolve; });
+      if (await probe(local+'/cancel',ready) !== 'closed') throw Error('Cancellation did not complete');
       await wait(85);
       samples.push({time:new Date().toISOString(), busy:count(agent.sockets), late});
     }
@@ -83,3 +87,6 @@ export function verdict(r) {
   if (r.late || r.residual || r.queued || r.samples.some(s => s.busy)) return 'FAIL: retained work';
   return 'PASS';
 }
+
+
+
