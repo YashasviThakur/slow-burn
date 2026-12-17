@@ -11,7 +11,9 @@
     "replay": "node src/cli.js",
     "drill": "node --test test/recovery.test.js",
     "night": "node src/night.js",
-    "review": "node src/review.js"
+    "review": "node src/review.js",
+    "proof": "node --expose-gc proof/run.js",
+    "drill:fixer": "node proof/drill.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",
