@@ -69,3 +69,18 @@ A live result is a proposal. The GitHub gate covers committed code only.
 
 On December 17 the livepilot run proposed a destroyed-or-ended response guard.
 It passed both trials and was reviewed before inclusion in src/guard.js.
+
+### Run the full handoff
+
+Use npm run night -- rehearsal01 --live --smoke for a compressed cycle,
+or npm run night -- shift01 --live for the six-hour version on AC power.
+The pilot uses two Tirion turns once per shift. Each Omega window replays
+the validated predicate against fresh controls without paying for another
+model call. Reuse the same name and flags to resume. The coordinator
+checks prior summary hashes and rejects changed inputs. A failed model
+turn needs a new name after investigation.
+
+Open runs/<name>/morning.md for the shift index, healthy probe counts,
+95th percentile latency and links to the live diagnosis and window reports.
+Keep runs private until logs have been reviewed. Public submission still
+requires a public repository and an actual unattended run.

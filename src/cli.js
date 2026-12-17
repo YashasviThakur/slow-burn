@@ -33,6 +33,10 @@ if (existsSync(join(dir,'revision.json')) && read('revision.json') !== revision)
 save('revision.json',revision);
 const cases = ['baseline','larger','guard','alternate'];
 const live = profile === 'live';
+const supplied=process.argv[4];
+if(supplied) compileGuard(supplied);
+if(existsSync(join(dir,'candidate.json')) && read('candidate.json')!==(supplied??null)) throw Error('Candidate changed');
+save('candidate.json',supplied??null);
 const steps = live ? ['baseline','larger','investigator','fixer','guard','alternate'] : cases;
 const tools = new ToolRegistry();
 if (live) {
@@ -62,7 +66,7 @@ for (const stage of cases) {
       log(stage,'started');
       const result = await trial(stage === 'alternate' ? 'guard' : stage, stage === 'alternate',live ? 'replay' : profile,
         sample=>appendFileSync(join(dir,'samples.jsonl'),JSON.stringify({stage,pid:process.pid,...sample})+'\n'),
-        live && ['guard','alternate'].includes(stage) ? compileGuard(read('fixer.json').source) : undefined);
+        (live || supplied) && ['guard','alternate'].includes(stage) ? compileGuard(supplied ?? read('fixer.json').source) : undefined);
       result.verdict = verdict(result);
       save(file,result);
       log(stage,result.verdict+' / busy '+result.residual);
@@ -95,7 +99,7 @@ const [base,larger,guard,alternate] = results;
 const confirmed = base.normal==='timeout' && base.direct==='ok' && base.warm==='ok' &&
   base.residual===4 && larger.normal==='ok' && larger.residual===4 &&
   guard.verdict==='PASS' && alternate.verdict==='PASS';
-const repair=live ? {...read('investigator.json'),...read('fixer.json')} : undefined;
+const repair=live ? {...read('investigator.json'),...read('fixer.json')} : supplied ? {source:supplied,diagnosis:'Endurance replay of the shift candidate.'} : undefined;
 save('summary.json',{id,profile,confirmed,results,repair,revision:git('status','--porcelain') || revision!==git('rev-parse','HEAD') ? null : revision});
 log('summary',confirmed ? 'Regression reproduced. Guard passed both timings.' : 'Inconclusive');
 report(dir);
