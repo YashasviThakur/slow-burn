@@ -72,6 +72,7 @@ one model reservation, two Fixer entries, one handoff.
 ## 🌙 Run the night
 
 ```bash
+npm run preflight -- fill01                 # ~2 min, no model calls: fills all 256 slots and checks Node, fd limit, Tirion, clean tree
 npm run proof -- demo01 --live              # accelerated, with live Tirion turns
 npm run proof -- overnight01 --live --night # 256 slots, 30 s cycles, 6 h+ (clean checkout, AC power)
 ```

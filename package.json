@@ -15,7 +15,8 @@
     "proof": "node --expose-gc proof/run.js",
     "drill:fixer": "node proof/drill.js",
     "draft": "node proof/publish.js",
-    "regression": "node proof/regression.js"
+    "regression": "node proof/regression.js",
+    "preflight": "node --expose-gc proof/fill.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",

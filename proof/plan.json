@@ -10,6 +10,11 @@
       "interval": 1100,
       "warmup": 2
     },
+    "fill": {
+      "slots": 256,
+      "interval": 250,
+      "warmup": 2
+    },
     "night": {
       "slots": 256,
       "interval": 30000,

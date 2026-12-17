@@ -28,7 +28,7 @@ const upstream=http.createServer(async(req,res)=>{
 });
 // Laboratory upstream only. The retained-connection fixture has a finite
 // idle lifetime beyond an arm. All three arms use the same policy.
-upstream.keepAliveTimeout = profile==='night' ? 3*60*60*1000 : 60000;
+upstream.keepAliveTimeout = profile==='mini' ? 60000 : 3*60*60*1000;
 const target=await listen(upstream);
 const service=http.createServer(async(req,res)=>{
   try{
