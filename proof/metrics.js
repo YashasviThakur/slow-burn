@@ -14,13 +14,15 @@ export function limits(){
   }
   return {type:'unsupported',soft:null};
 }
+// Absolute path and a fixed PATH, so nothing on the caller's PATH can stand in for PowerShell.
+const POWERSHELL='C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
 export function descriptors(){
   if(process.platform==='linux')return readdirSync('/proc/self/fd').length;
   if(process.platform==='win32'){
     try{
-      return Number(execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',
+      return Number(execFileSync(POWERSHELL,
         ['-NoProfile','-NonInteractive','-Command','(Get-Process -Id '+process.pid+').HandleCount'],
-        {encoding:'utf8',windowsHide:true,timeout:5000}).trim())||null;
+        {encoding:'utf8',windowsHide:true,timeout:5000,env:{...process.env,PATH:'C:\\Windows\\System32'}}).trim())||null;
     }catch{return null;}
   }
   return null;
