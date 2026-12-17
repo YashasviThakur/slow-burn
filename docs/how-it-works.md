@@ -262,6 +262,17 @@ Open `runs/<name>/morning.md` for the shift index, healthy-probe counts,
 95th-percentile latency and links to the live diagnosis and window reports.
 Keep runs private until the logs have been reviewed.
 
+The three-arm proof (`npm run proof`) writes its own `morning.html`. Under the charts
+it reads like a note left for the morning shift, built only from the saved files:
+
+- **The crew's night:** one line each for Scout, Detective, Fixer, Verifier and SonarQube.
+- **What went wrong tonight:** restarts, rejected Tirion turns, fresh target segments,
+  control alarms, failed requests, missing cost records and a failed gate. A clean night
+  says so, without claiming that nothing happened between samples.
+- **Needs your attention:** the one decision that is yours, then anything that makes the
+  run unfit as evidence.
+- **What this run can't tell you:** the limits of one local service and one seed.
+
 ## Repository layout
 
 ```text
