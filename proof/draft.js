@@ -19,12 +19,20 @@ export function draft(db,call=api){
   }
   const {change,next}=patch(approval.source);
   const file='example/forward.js';
-  if(hash(readFileSync(file,'utf8').replaceAll('\r\n','\n'))!==change.original ||
+  const current=hash(readFileSync(file,'utf8').replaceAll('\r\n','\n'));
+  if(current===change.candidate){
+    // The same guard was already reviewed and merged. Nothing new to propose.
+    const receipt={url:null,number:null,state:'already applied',head:null};
+    db.save('pull.json',receipt);
+    render(db);
+    return receipt;
+  }
+  if(current!==change.original ||
     change.candidate!==approval.candidate || hash(readFileSync(db.file('candidate.js')))!==change.candidate)
     throw Error('Candidate mismatch');
   if(!call('').private)throw Error('Only the private Slow Burn project is allowed');
   const head='repair-'+approval.candidate.slice(0,16);
-  const base='proof-v2';
+  const base='main';
   const existing=call('/pulls?state=all&head=YashasviThakur:'+head+'&base='+base);
   let pr=existing[0];
   if(!pr){

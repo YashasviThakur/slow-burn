@@ -1,6 +1,8 @@
 import {readFileSync} from 'node:fs';
 import {regression,patch} from './fix.js';
-import {forward} from '../example/forward.js';
+// The frozen pre-repair integration. example/forward.js receives approved repairs,
+// so it can never serve as the 'before' side of the regression.
+import {forward} from '../fixtures/forward.js';
 import {store} from './store.js';
 const db=store(process.argv[2]);
 const {source}=db.read('fixer.json');
