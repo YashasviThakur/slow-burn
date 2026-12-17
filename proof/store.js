@@ -3,7 +3,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {platform,release,arch} from 'node:os';
+import {platform,release,arch,cpus,totalmem} from 'node:os';
 import {binary} from '../src/binaries.js';
 export const hash=value=>createHash('sha256').update(value).digest('hex');
 // Every path is resolved from the repository root, not the working directory, so the scripts
@@ -24,7 +24,8 @@ export function environment(profile='mini'){
   if(nodeMajor(process.version)<24) throw Error('Runtime mismatch: use Node 24 or newer (tested on '+plan.node+')');
   const lock=readFileSync(join(root,'package-lock.json'));
   return {schema:2,httpxy:plan.release,module,node:process.version,nodeMatchesPlan:exact,
-    os:[platform(),release(),arch()].join(' '),lock:hash(lock),plan:hash(JSON.stringify(plan)),
+    os:[platform(),release(),arch()].join(' '),
+    machine:{cpus:cpus().length,cpu:cpus()[0]?.model?.trim()??null,memoryGb:Math.round(totalmem()/2**30)},lock:hash(lock),plan:hash(JSON.stringify(plan)),
     integrity:JSON.parse(lock).packages['node_modules/httpxy'].integrity,revision:git('rev-parse','HEAD'),
     dirty:Boolean(git('status','--porcelain'))};
 }

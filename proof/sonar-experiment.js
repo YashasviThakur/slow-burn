@@ -17,6 +17,7 @@
 // https://sonarcloud.io. It is never printed or written.
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {root} from './store.js';
 import {sonarExports} from './sonar.js';
 
@@ -75,7 +76,7 @@ export async function record(arm,{project=process.env.SONAR_CI_PROJECT,token=pro
   return evidence;
 }
 
-if(import.meta.url===`file://${process.argv[1]}`){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [mode,arm,runId]=process.argv.slice(2);
   if(mode==='prepare')console.log(JSON.stringify(prepare(arm,runId)));
   else if(mode==='record')console.log(JSON.stringify(await record(arm)));

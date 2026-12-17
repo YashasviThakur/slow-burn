@@ -99,6 +99,9 @@ test('kills at four points, corrupted state and a duplicate launch still give on
   assert.equal(segments.filter(s=>s.status==='open').length,0);
   assert.equal(read('control.json').file,segments.find(s=>s.phase==='control'&&s.status==='complete').file);
 
+  // The load generator and the target are separate processes in every measured row.
+  const rows=readFileSync(file(read('control.json').file),'utf8').trim().split('\n').map(l=>JSON.parse(l));
+  assert.ok(rows.every(r=>r.generator.pid!==r.resources.pid&&r.generator.pid>0));
   // Exactly one approval, bound to the evidence on disk now, and never a merge.
   const approval=read('approval.json');
   assert.equal(approval.status,'human review');

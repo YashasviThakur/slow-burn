@@ -19,7 +19,8 @@
     "export": "node proof/export.js",
     "regression": "node proof/regression.js",
     "preflight": "node --expose-gc proof/fill.js",
-    "eval": "node eval/run.js"
+    "eval": "node eval/run.js",
+    "health": "node proof/health.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",
