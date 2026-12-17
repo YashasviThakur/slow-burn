@@ -13,7 +13,9 @@
     "night": "node src/night.js",
     "review": "node src/review.js",
     "proof": "node --expose-gc proof/run.js",
-    "drill:fixer": "node proof/drill.js"
+    "drill:fixer": "node proof/drill.js",
+    "draft": "node proof/publish.js",
+    "regression": "node proof/regression.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",

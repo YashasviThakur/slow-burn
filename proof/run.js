@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import {AgentWorkflowRunner,FileWorkflowRunStore,workflowRunStoreToolJournal,OmegaRuntime,
   ProviderRegistry,ToolRegistry,defineWorkflow,inputStep,outputStep,tool,toolStep,evaluateSpendBudget} from '@future-agi/omega-core';
 import {appendFileSync,writeFileSync,readFileSync,unlinkSync} from 'node:fs';
@@ -5,6 +6,7 @@ import {environment,store,hash,plan} from './store.js';
 import {scout} from './scout.js';
 import {measure} from './measure.js';
 import {packet,investigate,fix,patch,samples} from './fix.js';
+import {draft} from './draft.js';
 import {render} from './report.js';
 
 const args=process.argv.slice(2);
@@ -54,6 +56,7 @@ const stages={
   after:()=>{
     const candidate=get('fixer');
     if(!candidate.source)return {skipped:true};
+    execFileSync(process.execPath,['proof/regression.js',id],{stdio:'inherit',timeout:15000});
     if(candidate.candidate!==hash(readFileSync(db.file('candidate.js'))))throw Error('Patch changed');
     return measure(db,'after',profile,candidate.source);
   },
@@ -113,3 +116,4 @@ if(!db.has('handoff.json')){
 if(!db.has('handoff.json'))throw Error('Workflow stopped. Inspect '+db.file('trace.jsonl'));
 console.log(get('handoff').status,db.file('morning.html'));
 if(get('handoff').status!=='human review')process.exitCode=1;
+else if(args.includes('--draft'))console.log(draft(db));

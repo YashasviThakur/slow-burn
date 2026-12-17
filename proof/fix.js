@@ -81,7 +81,8 @@ export async function turn(db,label,prompt,budget){
     const result={text:r.final_text.trim().slice(0,1200),model:r.effective_model,
       micros:r.usage?.session?.estimated_usd_micros??null};
     // Only structured non-secret responses are stored. Never persist CLI session details.
-    db.save(label+'.usage.json',{micros:result.micros});if(label==='detective'){
+    db.save(label+'.usage.json',{micros:result.micros});
+    if(label==='detective'){
       const choice=JSON.parse(result.text);
       if(!['dispatch','capacity','upstream','unknown'].includes(choice.hypothesis))throw Error('Invalid rank');
       result.text=choice.hypothesis;
