@@ -1,3 +1,4 @@
+import {binary} from './binaries.js';
 import {githubGate} from './checks.js';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ const id=process.argv[2];
 if (!id || !/^[a-z0-9_-]{1,64}$/i.test(id)) throw Error('Provide the replay name');
 const dir=join('runs',id);
 const summary=JSON.parse(readFileSync(join(dir,'summary.json'),'utf8'));
-const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+const git=(...args)=>execFileSync(binary('git'),args,{encoding:'utf8'}).trim();
 const revision=git('rev-parse','HEAD');
 let result={ok:false,reason:'Local proof missing, stale or dirty'};
 if(summary.confirmed && summary.revision===revision && !git('status','--porcelain')){

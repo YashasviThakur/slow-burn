@@ -1,3 +1,4 @@
+import {binary} from './binaries.js';
 import {execFileSync} from 'node:child_process';
 
 const project = 'YashasviThakur_slow-burn';
@@ -24,7 +25,7 @@ export function evaluateChecks(checks, revision) {
 
 export function githubGate(revision) {
   if (!/^[a-f0-9]{40}$/.test(revision)) throw Error('Invalid revision');
-  const response = execFileSync('gh',['api','repos/'+repository+'/commits/'+revision+
+  const response = execFileSync(binary('gh'),['api','repos/'+repository+'/commits/'+revision+
     '/check-runs?app_id=12526&filter=latest'],{encoding:'utf8',timeout:20000});
   return evaluateChecks(JSON.parse(response).check_runs,revision);
 }

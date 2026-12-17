@@ -1,3 +1,4 @@
+import {binary} from './binaries.js';
 import {execFileSync} from 'node:child_process';
 import {FileWorkflowRunStore, workflowRunStoreToolJournal, AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry,
   defineWorkflow, inputStep, outputStep, tool, toolStep} from '@future-agi/omega-core';
@@ -25,7 +26,7 @@ const profile = process.argv[3] ?? 'replay';
 if (!['replay','soak','smoke'].includes(profile)) throw Error('Unknown profile');
 if (existsSync(join(dir,'profile.json')) && read('profile.json') !== profile) throw Error('Run profile changed');
 save('profile.json',profile);
-const git = (...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+const git = (...args)=>execFileSync(binary('git'),args,{encoding:'utf8'}).trim();
 const revision = git('status','--porcelain') ? null : git('rev-parse','HEAD');
 if (existsSync(join(dir,'revision.json')) && read('revision.json') !== revision) throw Error('Checkout changed. Use a fresh run name.');
 save('revision.json',revision);
