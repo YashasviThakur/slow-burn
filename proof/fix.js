@@ -33,6 +33,41 @@ export function regression(fn){
   return fn(proxy,req,open,options)===42 && calls.length===1 &&
     calls[0][0]===req && calls[0][1]===open && calls[0][2]===options;
 }
+// Tirion's own regression case, as data the checker understands. No generated code runs:
+// the case only sets four booleans and says whether the request should reach the upstream.
+const sameKeys=(value,keys)=>Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+const CASE_FIELDS={req:['complete','destroyed'],res:['destroyed','writableEnded']};
+export function checkCase(value){
+  if(!value||typeof value!=='object'||!sameKeys(value,['forward','req','res'])||typeof value.forward!=='boolean')
+    throw Error('Case must be {req,res,forward}');
+  const out={forward:value.forward};
+  for(const [side,fields] of Object.entries(CASE_FIELDS)){
+    const given=value[side];
+    if(!given||typeof given!=='object'||!sameKeys(given,fields)||
+      !fields.every(f=>typeof given[f]==='boolean'))throw Error('Case '+side+' must set exactly '+fields.join(' and '));
+    out[side]=Object.fromEntries(fields.map(f=>[f,given[f]]));
+  }
+  return out;
+}
+export function runCase(fn,c){
+  const calls=[];
+  fn({web(...args){calls.push(args);return 42;}},{...c.req},{...c.res},{});
+  return (calls.length>0)===c.forward;
+}
+export function checkProposal(text){
+  let proposal;
+  try{proposal=JSON.parse(text);}catch{throw Error('Proposal must be JSON');}
+  if(!proposal||!sameKeys(proposal,['case','guard'])||typeof proposal.guard!=='string')
+    throw Error('Proposal must be {guard,case}');
+  const {change,next}=patch(proposal.guard.trim());
+  const testCase=checkCase(proposal.case);
+  // The case must fail on the frozen original and pass on the candidate, or it tests nothing.
+  if(runCase(forward,testCase)||!runCase(compileGuard(change.source),testCase))throw Error('Case does not catch the leak');
+  return {change:{...change,case:testCase},next};
+}
+export const RECORDED_PROPOSAL=JSON.stringify({guard:'if (res.destroyed || res.writableEnded) return;',
+  case:{req:{complete:true,destroyed:true},res:{destroyed:true,writableEnded:false},forward:false}});
+
 const path='fixtures/forward.js';
 export function checkPatch(change){
   if(Object.keys(change).length!==1 || typeof change[path]!=='string')throw Error('Scope violation');
@@ -87,7 +122,7 @@ export async function turn(db,label,prompt,budget){
       if(!['dispatch','capacity','upstream','unknown'].includes(choice.hypothesis))throw Error('Invalid rank');
       result.text=choice.hypothesis;
     }else{
-      patch(result.text);
+      checkProposal(result.text);
     }
     db.save(done,result);
     db.event(label,'validated output');
@@ -114,13 +149,13 @@ export async function investigate(db,evidence,live,budget){
     alternatives:['dispatch','capacity','upstream'].filter(h=>h!==rank)};
 }
 export async function fix(db,evidence,rank,live,budget){
-  if(!live)return {mode:'recorded policy',...patch('if (res.destroyed || res.writableEnded) return;').change};
+  if(!live)return {mode:'recorded policy',...checkProposal(RECORDED_PROPOSAL).change};
   for(let attempt=1;attempt<=plan.maxAttempts;attempt++){
     try{
       const response=await turn(db,'try'+attempt,
-        'Propose one guard before the indicated Node line. No tools or Markdown. Output only if (FIELD) return; or if (FIELD || FIELD) return; Allowed fields req.complete, req.destroyed, res.destroyed, res.writableEnded. A completed request can still need its response. Evidence: '+
+        'Propose one guard before the indicated Node line and one regression case that the unguarded line fails and your guard passes. No tools or Markdown. Output only JSON {"guard":"...","case":{"req":{"complete":B,"destroyed":B},"res":{"destroyed":B,"writableEnded":B},"forward":B}} where B is true or false and forward says whether the request should still reach the upstream. The guard is exactly if (FIELD) return; or if (FIELD || FIELD) return; Allowed fields req.complete, req.destroyed, res.destroyed, res.writableEnded. A completed request can still need its response. Evidence: '+
         JSON.stringify({rank,evidence}),budget);
-      return {mode:'Tirion',attempt,...patch(response.text).change};
+      return {mode:'Tirion',attempt,...checkProposal(response.text).change};
     }catch{db.event('fixer','attempt '+attempt+' unavailable');}
   }
   return {mode:'found, not fixed'};
