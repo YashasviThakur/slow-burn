@@ -1,0 +1,156 @@
+{
+  "id": "shift01-window-35",
+  "profile": "soak",
+  "confirmed": true,
+  "results": [
+    {
+      "mode": "baseline",
+      "alternate": false,
+      "probes": 0,
+      "maxSockets": 4,
+      "warm": "ok",
+      "direct": "ok",
+      "normal": "timeout",
+      "slow": "skipped",
+      "late": 4,
+      "samples": [
+        {
+          "time": "2026-12-17T19:35:17.560Z",
+          "busy": 1,
+          "late": 1
+        },
+        {
+          "time": "2026-12-17T19:35:17.652Z",
+          "busy": 2,
+          "late": 2
+        },
+        {
+          "time": "2026-12-17T19:35:17.747Z",
+          "busy": 3,
+          "late": 3
+        },
+        {
+          "time": "2026-12-17T19:35:17.841Z",
+          "busy": 4,
+          "late": 4
+        }
+      ],
+      "residual": 4,
+      "queued": 1,
+      "verdict": "FAIL: service impaired"
+    },
+    {
+      "mode": "larger",
+      "alternate": false,
+      "probes": 0,
+      "maxSockets": 8,
+      "warm": "ok",
+      "direct": "ok",
+      "normal": "ok",
+      "slow": "ok",
+      "late": 4,
+      "samples": [
+        {
+          "time": "2026-12-17T19:35:18.957Z",
+          "busy": 1,
+          "late": 1
+        },
+        {
+          "time": "2026-12-17T19:35:19.053Z",
+          "busy": 2,
+          "late": 2
+        },
+        {
+          "time": "2026-12-17T19:35:19.146Z",
+          "busy": 3,
+          "late": 3
+        },
+        {
+          "time": "2026-12-17T19:35:19.237Z",
+          "busy": 4,
+          "late": 4
+        }
+      ],
+      "residual": 4,
+      "queued": 0,
+      "verdict": "REJECT: capacity changed"
+    },
+    {
+      "mode": "guard",
+      "alternate": false,
+      "probes": 60,
+      "maxSockets": 4,
+      "warm": "ok",
+      "direct": "ok",
+      "normal": "ok",
+      "slow": "ok",
+      "late": 0,
+      "samples": [
+        {
+          "time": "2026-12-17T19:35:19.547Z",
+          "busy": 0,
+          "late": 0
+        },
+        {
+          "time": "2026-12-17T19:36:35.250Z",
+          "busy": 0,
+          "late": 0
+        },
+        {
+          "time": "2026-12-17T19:37:50.944Z",
+          "busy": 0,
+          "late": 0
+        },
+        {
+          "time": "2026-12-17T19:39:06.650Z",
+          "busy": 0,
+          "late": 0
+        }
+      ],
+      "residual": 0,
+      "queued": 0,
+      "verdict": "PASS"
+    },
+    {
+      "mode": "guard",
+      "alternate": true,
+      "probes": 60,
+      "maxSockets": 4,
+      "warm": "ok",
+      "direct": "ok",
+      "normal": "ok",
+      "slow": "ok",
+      "late": 0,
+      "samples": [
+        {
+          "time": "2026-12-17T19:40:22.517Z",
+          "busy": 0,
+          "late": 0
+        },
+        {
+          "time": "2026-12-17T19:41:38.234Z",
+          "busy": 0,
+          "late": 0
+        },
+        {
+          "time": "2026-12-17T19:42:53.944Z",
+          "busy": 0,
+          "late": 0
+        },
+        {
+          "time": "2026-12-17T19:44:09.655Z",
+          "busy": 0,
+          "late": 0
+        }
+      ],
+      "residual": 0,
+      "queued": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "repair": {
+    "source": "if (res.destroyed || res.writableEnded) return;",
+    "diagnosis": "Endurance replay of the shift candidate."
+  },
+  "revision": "fe65cdd2a9d433738a5cf15b151795d8b8cc7de0"
+}

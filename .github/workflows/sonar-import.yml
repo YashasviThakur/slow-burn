@@ -32,7 +32,11 @@ jobs:
     steps:
       - name: Not set up yet
         if: env.HAS_SONAR_TOKEN != 'true' || env.SONAR_CI_PROJECT == '' || env.SONAR_ORGANIZATION == ''
-        run: echo "Sonar import is off. Add SONAR_TOKEN, SONAR_CI_PROJECT and SONAR_ORGANIZATION to turn it on (docs/sonar-import.md)."
+        run: |
+          msg="Sonar import SKIPPED: no scan ran and nothing was imported. Add SONAR_TOKEN, SONAR_CI_PROJECT and SONAR_ORGANIZATION to turn it on (docs/sonar-import.md)."
+          echo "::warning title=Sonar import skipped::$msg"
+          echo "## Sonar import: SKIPPED (this green check is not an import)" >> "$GITHUB_STEP_SUMMARY"
+          echo "$msg" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/checkout@v4
         if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
