@@ -1,0 +1,60 @@
+# Imports Slow Burn's own findings into SonarQube Cloud: the Scout ESLint report and the
+# SB001 resource-retention issue from a fresh mini proof.
+#
+# It does nothing until two settings exist, so the working automatic-analysis gate on the
+# main project is never touched:
+#   - secret   SONAR_TOKEN         a SonarQube Cloud analysis token
+#   - variable SONAR_CI_PROJECT    key of a separate project with automatic analysis off
+#   - variable SONAR_ORGANIZATION  the SonarQube Cloud organization key
+# See docs/sonar-import.md.
+name: Sonar import
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_CI_PROJECT: ${{ vars.SONAR_CI_PROJECT }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+    steps:
+      - name: Not set up yet
+        if: env.SONAR_TOKEN == '' || env.SONAR_CI_PROJECT == '' || env.SONAR_ORGANIZATION == ''
+        run: echo "Sonar import is off. Add SONAR_TOKEN, SONAR_CI_PROJECT and SONAR_ORGANIZATION to turn it on (docs/sonar-import.md)."
+
+      - uses: actions/checkout@v4
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        with:
+          node-version-file: .nvmrc
+
+      - name: Fresh mini proof
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        run: |
+          npm ci --ignore-scripts
+          npm run proof -- sonar-ci
+
+      - uses: SonarSource/sonarqube-scan-action@v5
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        with:
+          args: >
+            -Dsonar.projectKey=${{ env.SONAR_CI_PROJECT }}
+            -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
+            -Dsonar.sources=.
+            -Dsonar.exclusions=node_modules/**,runs/**/*.jsonl,runs/**/crew/**
+            -Dsonar.eslint.reportPaths=runs/sonar-ci/eslint.json
+            -Dsonar.externalIssuesReportPaths=runs/sonar-ci/sonar-external.json
