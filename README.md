@@ -6,7 +6,7 @@
 
 ![Cancelled requests exhaust a proxy pool and a healthy request hangs; after the verified guard, healthy requests keep flowing](assets/slow-burn-demo.svg)
 
-<img alt="Node.js 24 or newer" src="https://img.shields.io/badge/Node-%E2%89%A524-339933?logo=node.js&logoColor=white">
+<img alt="Node.js 26.2.0" src="https://img.shields.io/badge/Node-26.2.0-339933?logo=node.js&logoColor=white">
 <img alt="Omega agents" src="https://img.shields.io/badge/Agents-Omega-f0883e">
 <img alt="Tirion fixer" src="https://img.shields.io/badge/Fixer-Tirion-8957e5">
 <img alt="SonarQube Cloud gate" src="https://img.shields.io/badge/Gate-SonarQube_Cloud-4e9bcd">
@@ -18,9 +18,9 @@ A client hangs up. A socket is never returned. The pool quietly fills —
 until every healthy request waits forever, with no error logged
 ([unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199)).
 
-Slow Burn soaks a real httpxy 0.5.6 pool overnight, measures the failure,
-lets Tirion propose a constrained fix, and replays it under fresh controls
-to prove it. **Proof by morning, not claims.**
+Slow Burn soaks a real httpxy 0.5.6 pool overnight next to a healthy control,
+measures the failure, lets Tirion propose a constrained one-line fix, and
+replays it under fresh controls to prove it. **Proof by morning, not claims.**
 
 ![Animated pipeline: Omega checkpoints, soak, Tirion fixes, verifier replays, morning report](assets/crew-pipeline.svg)
 
@@ -31,58 +31,73 @@ to prove it. **Proof by morning, not claims.**
 ```bash
 git clone https://github.com/YashasviThakur/slow-burn.git
 cd slow-burn
-npm ci --ignore-scripts   # Node ≥ 24, tested on 26.2.0
-npm test
-npm run replay -- shift1  # then open runs/shift1/morning.html
+npm ci --ignore-scripts      # Node 26.2.0 (see .nvmrc)
+npm test                     # includes a full offline mini proof
+npm run proof -- judge01     # three-arm replay, about a minute
+npm run regression -- judge01
 ```
+
+Open `runs/judge01/morning.html`. No accounts or tokens needed.
+Prefer to read first? See the [one-page Morning Report](evidence/Morning-Report.pdf).
 
 ## 📉 The proof
 
 ![Animated chart: healthy requests decline as the pool exhausts, and stay flat after the guard](assets/proof-chart.svg)
 
-|  | Result |
-| --- | --- |
-| ❌ Unchanged proxy | Slots leak, healthy request hangs |
-| ⚠️ Doubled pool | Only delays the hang |
-| ✅ Pre-dispatch guard | Slots return, requests flow |
+Three arms, same seeded traffic, each in its own process with a fresh pool
+(recorded run `proof03`, accelerated six-slot profile):
+
+|  | Busy slots | Queued requests | Failed normal requests |
+| --- | --- | --- | --- |
+| ✅ Control, no cancellations | 0 every cycle | 0 | 0 |
+| ❌ Original proxy | climbs 1 → 6 of 6, one per cancellation | grows to 35 | 35 |
+| ✅ Tirion's one-line guard | 0 every cycle | 0 | 0 |
+
+The same lifecycle test fails on the original integration and passes on the
+guarded one. A bigger pool only delays the hang (`npm run replay -- v1check`).
+How the numbers are decided: [measurement protocol](proof/protocol.md).
 
 ## 🔌 Pull the plug
 
 ![Animation: killed mid-stage, the shift resumes from Omega checkpoints](assets/pull-the-plug.svg)
 
 ```bash
-npm run drill   # kills a real process mid-stage, verifies recovery
+npm run drill            # SIGKILL mid-measurement, resumes without repeating finished stages
+npm run drill:fixer      # live: SIGKILL right after Tirion's candidate, before Omega commits it
 ```
+
+The recorded mid-Fixer drill is in [`evidence/crash-drill.jsonl`](evidence/crash-drill.jsonl):
+one model reservation, two Fixer entries, one handoff.
 
 ## 🌙 Run the night
 
 ```bash
-npm run night -- short1 --smoke              # compressed rehearsal
-npm run night -- rehearsal01 --live --smoke  # + live Tirion turns
-npm run night -- shift01 --live              # the 6-hour shift (AC power)
+npm run proof -- demo01 --live              # accelerated, with live Tirion turns
+npm run proof -- overnight01 --live --night # 256 slots, 30 s cycles, 6 h+ (clean checkout, AC power)
 ```
 
-Reuse the same name to resume. Use a new name after code changes —
-finished stages are cached.
+Re-run the same command to resume after a crash. Use a new name after code changes.
 
 ## 🛡️ The rules the crew lives by
 
-- 🤖 **Tirion proposes, never grades itself** — tools disabled, strict parser, no generated code evaluated
-- ✅ **Independent verifier** replays against fresh controls, held-out trials stay held out
-- 🚦 **SonarQube Cloud gate** must pass at the exact measured commit
-- 👤 **Human decides** — no automatic merges, no auto-pushed evidence
-- 🏠 **Loopback only** — it never load-tests anyone else's service
+- 🤖 **Tirion proposes, never grades itself.** Tools disabled, one predicate grammar, no generated code evaluated.
+- ✅ **Independent verifier.** The frozen `fixtures/forward.js` stays the "before" side; the candidate replays under fresh controls.
+- 🚦 **SonarQube Cloud gate** must pass at the exact measured commit.
+- 👤 **Human decides.** Draft PRs only, no automatic merges.
+- 💸 **Capped spend.** At most four single-request turns, budget checked by Omega before each.
+- 🏠 **Loopback only.** It never load-tests anyone else's service.
 
 ## 📍 Status
 
-✅ Lab · replay · recovery drill · endurance windows · live Tirion handoff · Sonar gate check
-⏳ Logged 6-hour unattended shift · public repo — still to demonstrate before submission
+✅ Three-arm proof · offline mini proof in CI tests · kill-and-resume drills · live Tirion diagnosis and guard · Sonar gate check · draft PR flow
+⏳ Logged 6-hour unattended night run · public repo · demo video
 
 <div align="center">
 
-**[📖 How it works, in detail](docs/how-it-works.md)** ·
+**[📖 How it works](docs/how-it-works.md)** ·
+**[🧾 Evidence, scorecard and limits](docs/evidence-and-limits.md)** ·
 **[🐛 The upstream issue](https://github.com/unjs/httpxy/issues/199)**
 
-Built for **Night Shift** — leave the crew running overnight, wake up to proof. ☀️
+Built for **Night Shift**: leave the crew running overnight, wake up to proof. ☀️
 
 </div>

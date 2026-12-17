@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "origin": "Tirion",
+  "hypothesis": "dispatch",
+  "confidence": "high",
+  "supporting": [
+    "late attempts: 6",
+    "control errors: 0"
+  ],
+  "contradicting": [
+    "upstream outage contradicted by direct probes"
+  ],
+  "alternatives": [
+    "capacity",
+    "upstream"
+  ]
+}

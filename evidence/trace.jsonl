@@ -1,0 +1,26 @@
+{"schema":2,"at":"2026-12-17T14:04:16.998Z","stage":"omega","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:04:17.080Z","stage":"scout","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:04:17.356Z","stage":"scout","detail":"complete"}
+{"schema":2,"at":"2026-12-17T14:04:17.392Z","stage":"control","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:04:17.626Z","stage":"control","detail":"new segment 1797516257395"}
+{"schema":2,"at":"2026-12-17T14:04:29.921Z","stage":"control","detail":"{\"slope\":0,\"r2\":0,\"leak\":false,\"flat\":true,\"upstream\":true,\"matched\":true}"}
+{"schema":2,"at":"2026-12-17T14:04:29.939Z","stage":"control","detail":"complete"}
+{"schema":2,"at":"2026-12-17T14:04:29.977Z","stage":"before","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:04:30.212Z","stage":"before","detail":"new segment 1797516269979"}
+{"schema":2,"at":"2026-12-17T14:04:48.668Z","stage":"before","detail":"{\"slope\":1,\"r2\":1,\"leak\":true,\"flat\":false,\"upstream\":true,\"matched\":true}"}
+{"schema":2,"at":"2026-12-17T14:04:48.685Z","stage":"before","detail":"complete"}
+{"schema":2,"at":"2026-12-17T14:04:48.719Z","stage":"detective","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:04:48.736Z","stage":"detective","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-17T14:04:54.494Z","stage":"detective","detail":"validated output"}
+{"schema":2,"at":"2026-12-17T14:04:54.500Z","stage":"detective","detail":"complete"}
+{"schema":2,"at":"2026-12-17T14:04:54.534Z","stage":"fixer","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:04:54.544Z","stage":"try1","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-17T14:05:00.372Z","stage":"try1","detail":"validated output"}
+{"schema":2,"at":"2026-12-17T14:05:00.379Z","stage":"fixer","detail":"candidate staged"}
+{"schema":2,"at":"2026-12-17T14:05:00.687Z","stage":"fixer","detail":"complete"}
+{"schema":2,"at":"2026-12-17T14:05:00.732Z","stage":"after","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:05:01.094Z","stage":"after","detail":"new segment 1797516300865"}
+{"schema":2,"at":"2026-12-17T14:05:13.562Z","stage":"after","detail":"{\"slope\":0,\"r2\":0,\"leak\":false,\"flat\":true,\"upstream\":true,\"matched\":true}"}
+{"schema":2,"at":"2026-12-17T14:05:13.594Z","stage":"after","detail":"complete"}
+{"schema":2,"at":"2026-12-17T14:05:13.641Z","stage":"handoff","detail":"start"}
+{"schema":2,"at":"2026-12-17T14:05:13.684Z","stage":"handoff","detail":"complete"}
