@@ -18,7 +18,7 @@ Open [the PDF](evidence/Morning-Report.pdf). This is the actual accelerated proo
 - Dec 17: scripted Tirion, original replay, v2 accelerated vertical slice and interrupted Fixer drill completed. Keep shift01 intact. No new long run during it.
 - Dec 18, 18:00: reproduction pivot already cleared. Verify the 256-slot profile separately. If idle expiry prevents saturation, publish that limitation, do not tune thresholds after observation.
 - Dec 19, 12:00: if the import experiment has no verified gate change, use the already working Scout + GitHub check path. No unsupported claims.
-- Dec 19, 21:00: proposed primary v2 run. Dec 21, 21:00: reserve one backup only if necessary. Do not overlap runs. Stay on AC, lid open. Store measurements and export the report after each.
+- Dec 19, 21:00: proposed primary v2 run. Dec 21, 21:00: reserve one backup only if necessary. Do not overlap runs. Stay on AC, lid open. Store measurements and export the report after each. A night run copies itself into evidence/<id>/ when it ends; review that folder and commit it, or run npm run export -- <id> for any other run.
 - Dec 22, 15:00: dry-run from a fresh checkout, time the replay, check all evidence and public access after user approval. Record final demo by 20:00. Dec 23, 20:00: submit with buffer before 23:59, including the required feedback form.
 
 ## Nominal live sequence

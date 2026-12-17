@@ -79,6 +79,14 @@ npm run proof -- overnight01 --live --night # 256 slots, 30 s cycles, 6 h+ (clea
 
 Re-run the same command to resume after a crash. Use a new name after code changes.
 
+`runs/` stays out of git. When a night run ends, Slow Burn copies it into `evidence/<id>/` with a
+`MANIFEST.json` of every file and its SHA-256, and refuses to copy anything that looks like a
+credential. Review the folder and commit it. For any other run, copy it yourself:
+
+```bash
+npm run export -- demo01                    # runs/demo01 -> evidence/demo01 (add --replace to redo)
+```
+
 ## 🛡️ The rules the crew lives by
 
 - 🤖 **Tirion proposes, never grades itself.** Tools disabled, one predicate grammar, no generated code evaluated.

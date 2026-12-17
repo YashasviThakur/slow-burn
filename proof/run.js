@@ -6,6 +6,7 @@ import {scout} from './scout.js';
 import {measure} from './measure.js';
 import {packet,investigate,fix,patch,samples} from './fix.js';
 import {draft} from './draft.js';
+import {exportRun} from './export.js';
 import {render} from './report.js';
 import {openCrew,detective,fixer,verifier,ledger} from './crew.js';
 
@@ -123,3 +124,9 @@ if(!db.has('handoff.json'))throw Error('Workflow stopped. Inspect '+db.file('tra
 console.log(get('handoff').status,db.file('morning.html'));
 if(get('handoff').status!=='human review')process.exitCode=1;
 else if(args.includes('--draft'))console.log(await draft(db));
+// The night run is the submitted log, but runs/ is git-ignored. Copy it into evidence/<id>/
+// whatever the outcome, so a failed night is kept as honestly as a good one.
+if(profile==='night'){
+  try{console.log('Evidence copied to',exportRun(id,{replace:true}).dest,'- review and commit it.');}
+  catch(e){console.error('Evidence export did not run:',e.message,'- fix that and run npm run export --',id);}
+}

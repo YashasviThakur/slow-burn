@@ -15,6 +15,7 @@
     "proof": "node --expose-gc proof/run.js",
     "drill:fixer": "node proof/drill.js",
     "draft": "node proof/publish.js",
+    "export": "node proof/export.js",
     "regression": "node proof/regression.js",
     "preflight": "node --expose-gc proof/fill.js"
   },
