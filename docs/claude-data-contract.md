@@ -27,6 +27,14 @@ All files live in `runs/<id>/` (git-ignored); a night run is copied to `evidence
 - **`approval.json`** (schema 3): adds `reason`, `line`, `inputs` (SHA-256 of every evidence file
   the decision rests on) and `digest` (SHA-256 of the receipt body).
 - **`meta.json`**: adds `machine` (`cpus`, `cpu`, `memoryGb`).
+- **`control.json`, `before.json`, `after.json`**: add `breaks`, up to five cycles that kept the
+  arm from being flat (`i`, `warmup`, `errors`, `busy`, `queued`, `peak`, `failures`). It is
+  diagnostic only and sits beside `decision`, which is unchanged so recorded evidence still
+  recomputes exactly.
+- **Segment rows (`<arm>-<segment>.jsonl`)**: add `failures` (count of each non-ok probe status,
+  such as `timeout`) and, from the target, `waited` (cancel triggers whose disconnect arrived
+  after the 35 ms middleware step, so the step ran on until it landed) and `missed` (cancel
+  triggers whose disconnect never arrived within 2 s; any miss abandons the segment).
 
 ## New files
 

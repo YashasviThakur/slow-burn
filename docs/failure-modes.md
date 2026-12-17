@@ -23,6 +23,7 @@ with SIGKILL at four points, with corrupted state between kills, and a duplicate
 | Agent over its Omega budget | `test/crew.test.js` | The member is killed. |
 | Disk reserve reached | `test/failure.test.js` | The segment is `abandoned` with the reason; earlier open segments become `interrupted`. |
 | Target process dies mid-measurement | `test/failure.test.js` | The segment is `abandoned` with its real row count instead of hanging. |
+| Slow client disconnect on a loaded machine | `proof/target.js`, `test/proof.test.js` | The middleware step waits (up to 2 s) for the cancelled client to leave, so a cancel cycle never turns into an ordinary dispatch; a disconnect that never lands abandons the segment. Checked locally with an 80 ms delayed disconnect: before still leaks 1 slot per trigger, after stays flat. |
 | Upstream failure | `proof/measure.js` direct probe, `eval` outage fixture | A failed direct probe abandons the segment; an outage makes the Detective abstain. |
 | SonarQube slow, failing or missing | `test/draft.test.js` | Pending after the wait; failed, neutral, stale, other-SHA and spoofed checks never approve; transient API errors retried. |
 | Marking a draft ready fails after a pass | `test/draft.test.js` | The receipt records the pass and the failure honestly. |
