@@ -23,7 +23,9 @@ function verification(db,fix){
 function verdictText(v){
   const promoted=v.passed??v.promotions?.includes('promote');
   const summary=v.attempt?'Attempt '+esc(v.attempt)+'. ':'';
-  const counts=v.lifecycle?' Lifecycle checks passed '+esc(v.lifecycle.passed)+' of '+esc(v.lifecycle.total)+'.':'';
+  const results=v.lifecycle?.results;
+  const counts=Array.isArray(results)&&results.length===v.lifecycle.total
+    ?' Lifecycle checks passed '+results.filter(r=>r.passed===true).length+' of '+results.length+'.':'';
   return summary+(promoted?'Omega promoted the guard.':'Omega did not promote the guard.')+counts;
 }
 
@@ -75,7 +77,7 @@ export function attention(db,{meta,good,pull}){
   else if(pull?.gate?.status==='passed'&&pull?.error)asks.push('SonarQube passed, but marking the draft ready failed. Open the draft and mark it ready yourself if the charts convince you.');
   else if(pull?.gate?.status==='passed')asks.push('The draft is ready for your review. Merge it only if the charts above convince you.');
   else if(pull?.url)asks.push('Review the draft, and wait for SonarQube to pass on it before merging.');
-  else if(pull?.state==='already guarded')asks.push('The target already has a guard that passes the regression. Compare it with the candidate before making any changes.');
+  else if(pull?.state==='already guarded')asks.push('The target already has a guard recognized by Scout. Compare it with the candidate before making any changes.');
   else if(pull?.state==='already applied')asks.push('Nothing to merge: this guard is already on main.');
   else asks.push('If the guard looks right, open a draft with <code>npm run draft -- '+esc(meta.id)+'</code>. It waits for SonarQube before marking it ready.');
   if(meta.dirty)asks.push('The run used uncommitted changes, so it is not submission evidence.');

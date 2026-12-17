@@ -67,7 +67,7 @@ test('the report uses the final verified attempt and respects a guarded target',
   const save=(name,value)=>db.save(name+'.json',JSON.stringify(value));
   save('fixer',{...db.read('fixer.json'),attempt:2,verified:true});
   save('verifier.omega',{promotions:['reject']});
-  save('verify-2',{attempt:2,passed:true,lifecycle:{passed:7,total:7}});
+  save('verify-2',{attempt:2,passed:true,lifecycle:{passed:true,total:7,results:Array(7).fill({passed:true})}});
   save('pull',{state:'already guarded'});
   render(db);
   const page=text(readFileSync(db.file('morning.html'),'utf8'));
