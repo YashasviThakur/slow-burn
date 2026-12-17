@@ -122,4 +122,4 @@ if(!db.has('handoff.json')){
 if(!db.has('handoff.json'))throw Error('Workflow stopped. Inspect '+db.file('trace.jsonl'));
 console.log(get('handoff').status,db.file('morning.html'));
 if(get('handoff').status!=='human review')process.exitCode=1;
-else if(args.includes('--draft'))console.log(draft(db));
+else if(args.includes('--draft'))console.log(await draft(db));

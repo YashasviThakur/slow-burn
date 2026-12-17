@@ -19,6 +19,15 @@ function panel(name,arm,rows,slots,ceiling){
     '<p>Normal failures <strong>'+errors+' / '+latency.length+'</strong><br>p50 / p95 / p99 (ms) <strong>'+
     [.5,.95,.99].map(p=>Math.round(percentile(latency,p))).join(' / ')+'</strong><br>Busy slots per trigger <strong>'+arm.decision.slope.toFixed(2)+'</strong> · R² '+arm.decision.r2.toFixed(2)+'</p></article>';
 }
+// What the SonarQube check on the draft said, in plain words. Only a finished, successful check reads as a pass.
+export function gateLine(pull){
+  const gate=pull?.gate;
+  if(!gate)return '';
+  const link=gate.url?' <a href="'+esc(gate.url)+'">See the check</a>.':'';
+  if(gate.status==='passed')return ' SonarQube passed on the draft, so it is marked ready for your review. Merging stays with you.'+link;
+  if(gate.status==='failed')return ' SonarQube did not pass on the draft ('+esc(gate.conclusion)+'), so it stays a draft.'+link;
+  return ' SonarQube had not finished on the draft when the crew stopped waiting, so it stays a draft.';
+}
 export function render(db){
   const get=name=>db.read(name+'.json');
   const meta=get('meta'),receipt=get('approval'),scout=get('scout'),fix=get('fixer');
@@ -31,7 +40,8 @@ export function render(db){
   const labels=['01   No cancellation','02   Original','03   Candidate'];
   const night=meta.profile==='night';
   const good=receipt.status==='human review';
-  const pr=db.has('pull.json')?get('pull').url:null;
+  const pull=db.has('pull.json')?get('pull'):null;
+  const pr=pull?.url??null;
   const traced=data.flat();
   const actualMinutes=(Date.parse(traced.at(-1).at)-Date.parse(traced[0].at))/60000;
   const falseAlarms=arms[0].decision.leak?1:0;
@@ -43,7 +53,7 @@ export function render(db){
   '<p><strong style="color:#0069a2">Solid · busy sockets, left axis</strong> &nbsp; <strong style="color:#af5000">Dashed · queue peak, right axis</strong> &nbsp; Direct upstream: '+(arms.every(a=>a.decision.upstream)?'healthy':'inconclusive')+'</p><main>'+
   arms.map((a,i)=>panel(labels[i],a,data[i],meta.policy.slots,ceiling)).join('')+'</main>'+
   '<section><strong>Human decision</strong> · '+(good?'Review this one-line proposal. No automatic merge.':'Hold the change and inspect the trace.')+
-  (pr?' <a href="'+esc(pr)+'">Inspect private draft PR</a>':' No draft linked.')+
+  (pr?' <a href="'+esc(pr)+'">Inspect the draft PR</a>':' No draft linked.')+gateLine(pull)+
   '<p><code>'+esc(fix.source??'No validated candidate')+'</code></p>'+
   (good?'Same lifecycle test failed before and passed after. ':'')+'Main gate covers the repository. Candidate approval is separate.</section>'+
   '<p><strong>Scout</strong> · '+scout.hits+'/'+scout.flags+' flagged lines matched labels across four fixtures. Control alarms: '+falseAlarms+'/1. This sample cannot establish production accuracy.</p>'+
