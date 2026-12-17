@@ -35,14 +35,15 @@ export function regression(fn){
 }
 // Tirion's own regression case, as data the checker understands. No generated code runs:
 // the case only sets four booleans and says whether the request should reach the upstream.
+const sameKeys=(value,keys)=>Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
 const CASE_FIELDS={req:['complete','destroyed'],res:['destroyed','writableEnded']};
 export function checkCase(value){
-  if(!value||typeof value!=='object'||Object.keys(value).sort().join()!=='forward,req,res'||typeof value.forward!=='boolean')
+  if(!value||typeof value!=='object'||!sameKeys(value,['forward','req','res'])||typeof value.forward!=='boolean')
     throw Error('Case must be {req,res,forward}');
   const out={forward:value.forward};
   for(const [side,fields] of Object.entries(CASE_FIELDS)){
     const given=value[side];
-    if(!given||typeof given!=='object'||Object.keys(given).sort().join()!==[...fields].sort().join()||
+    if(!given||typeof given!=='object'||!sameKeys(given,fields)||
       !fields.every(f=>typeof given[f]==='boolean'))throw Error('Case '+side+' must set exactly '+fields.join(' and '));
     out[side]=Object.fromEntries(fields.map(f=>[f,given[f]]));
   }
@@ -56,7 +57,7 @@ export function runCase(fn,c){
 export function checkProposal(text){
   let proposal;
   try{proposal=JSON.parse(text);}catch{throw Error('Proposal must be JSON');}
-  if(!proposal||Object.keys(proposal).sort().join()!=='case,guard'||typeof proposal.guard!=='string')
+  if(!proposal||!sameKeys(proposal,['case','guard'])||typeof proposal.guard!=='string')
     throw Error('Proposal must be {guard,case}');
   const {change,next}=patch(proposal.guard.trim());
   const testCase=checkCase(proposal.case);
