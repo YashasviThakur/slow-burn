@@ -48,13 +48,15 @@ jobs:
           npm ci --ignore-scripts
           npm run proof -- sonar-ci
 
-      - uses: SonarSource/sonarqube-scan-action@v5
+      # The official npm scanner at a fixed version, so no third-party action runs with the token.
+      - name: Scan and import
         if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
-        with:
-          args: >
-            -Dsonar.projectKey=${{ env.SONAR_CI_PROJECT }}
-            -Dsonar.organization=${{ env.SONAR_ORGANIZATION }}
-            -Dsonar.sources=.
-            -Dsonar.exclusions=node_modules/**,runs/**/*.jsonl,runs/**/crew/**
-            -Dsonar.eslint.reportPaths=runs/sonar-ci/eslint.json
-            -Dsonar.externalIssuesReportPaths=runs/sonar-ci/sonar-external.json
+        run: >
+          npx --yes @sonar/scan@5.1.0
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.projectKey="$SONAR_CI_PROJECT"
+          -Dsonar.organization="$SONAR_ORGANIZATION"
+          -Dsonar.sources=.
+          -Dsonar.exclusions='node_modules/**,runs/**/*.jsonl,runs/**/crew/**'
+          -Dsonar.eslint.reportPaths=runs/sonar-ci/eslint.json
+          -Dsonar.externalIssuesReportPaths=runs/sonar-ci/sonar-external.json
