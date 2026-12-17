@@ -1,8 +1,8 @@
 // Independent check of a finished endurance run: recomputes hashes, counts and gaps from raw files.
-// Usage: node proof/verify-shift.js [dir=evidence/shift01]   (exit 1 on any failed check)
+// Usage: node proof/verify-shift.js [name=shift01]  -> checks evidence/<name> (a folder name, not a path); exit 1 on any failed check
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join } from 'node:path';
+import { join, basename } from 'node:path';
 
 export function verifyShift(dir, expect = { windows: 36, perWindow: 120 }) {
   const shift = JSON.parse(readFileSync(join(dir, 'shift.json'), 'utf8'));
@@ -33,7 +33,7 @@ export function verifyShift(dir, expect = { windows: 36, perWindow: 120 }) {
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').pop())) {
-  const r = verifyShift(process.argv[2] || 'evidence/shift01');
+  const r = verifyShift(join('evidence', basename(process.argv[2] || 'shift01')));
   const h = ms => `${Math.floor(ms / 3.6e6)}h${String(Math.floor(ms % 3.6e6 / 6e4)).padStart(2, '0')}m`;
   console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.windows} windows, ${r.probes} probes, started->last window ${h(r.durationMs)}, longest gap between probes ${(r.maxGapMs / 1000).toFixed(2)}s`);
   for (const f of r.fails) console.log(' -', f);
