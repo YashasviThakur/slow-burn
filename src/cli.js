@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import {FileWorkflowRunStore, workflowRunStoreToolJournal, AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry,
   defineWorkflow, inputStep, outputStep, tool, toolStep} from '@future-agi/omega-core';
 import {mkdirSync, existsSync, readFileSync, writeFileSync, renameSync, appendFileSync} from 'node:fs';
@@ -24,6 +25,10 @@ const profile = process.argv[3] ?? 'replay';
 if (!['replay','soak','smoke'].includes(profile)) throw Error('Unknown profile');
 if (existsSync(join(dir,'profile.json')) && read('profile.json') !== profile) throw Error('Run profile changed');
 save('profile.json',profile);
+const git = (...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+const revision = git('status','--porcelain') ? null : git('rev-parse','HEAD');
+if (existsSync(join(dir,'revision.json')) && read('revision.json') !== revision) throw Error('Checkout changed. Use a fresh run name.');
+save('revision.json',revision);
 const cases = ['baseline','larger','guard','alternate'];
 const tools = new ToolRegistry();
 for (const stage of cases) {
@@ -67,7 +72,7 @@ const [base,larger,guard,alternate] = results;
 const confirmed = base.normal==='timeout' && base.direct==='ok' && base.warm==='ok' &&
   base.residual===4 && larger.normal==='ok' && larger.residual===4 &&
   guard.verdict==='PASS' && alternate.verdict==='PASS';
-save('summary.json',{id,profile,confirmed,results});
+save('summary.json',{id,profile,confirmed,results,revision:git('status','--porcelain') || revision!==git('rev-parse','HEAD') ? null : revision});
 log('summary',confirmed ? 'Regression reproduced. Guard passed both timings.' : 'Inconclusive');
 report(dir);
 console.log(join(dir,'morning.html'));

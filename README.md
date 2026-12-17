@@ -34,3 +34,20 @@ The SHA-256 fingerprint refers to the adjacent summary.json.
 - runs/<name>/shift.json records hashes of completed windows. Adjacent window folders contain samples.jsonl, trace.jsonl, summary.json and morning.html. No evidence is pushed automatically.
 
 This is repeated local endurance testing. It does not represent a continuous six-hour pool, live model activity or a qualifying hackathon submission.
+
+## Review against SonarQube Cloud
+
+From a clean Git checkout, run npm run replay -- check1. After your project's main
+analysis finishes, set SONAR_PROJECT_KEY and SONAR_TOKEN in the environment,
+then run npm run review -- check1. The read-only check requires an exact
+revision match and an OK quality gate for that analysis ID. It updates morning.html.
+A missing revision, stale result or unavailable service blocks review.
+No automatic merges. Use a new name for each new revision.
+
+## Current limits
+
+The guard is a reference implementation based on the original issue.
+Omega is running deterministic tools. Live Tirion authorship, SonarQube
+configuration and a logged unattended agent shift remain to be demonstrated.
+Use a separate isolated workspace for generated candidates. Never give a
+candidate worker the verifier, held-out trials, repository credentials or gate token.

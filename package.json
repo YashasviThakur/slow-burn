@@ -10,7 +10,8 @@
     "test": "node --test",
     "replay": "node src/cli.js",
     "drill": "node --test test/recovery.test.js",
-    "night": "node src/night.js"
+    "night": "node src/night.js",
+    "review": "node src/review.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",
