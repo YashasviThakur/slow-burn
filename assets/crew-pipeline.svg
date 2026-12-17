@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="262" viewBox="0 0 960 262" role="img" aria-label="Animated pipeline: Omega, soak, Tirion, verifier, morning report"><rect width="960" height="262" rx="18" fill="#0d1117"/><text x="40" y="48" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#f0f6fc">The night crew</text><rect x="40" y="80" width="160" height="118" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="40" y="80" width="160" height="118" rx="14" fill="none" stroke="#f0883e" stroke-width="3" opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" begin="0.0s" dur="8s" repeatCount="indefinite"/></rect>
+<text x="120" y="126" text-anchor="middle" font-size="34">🌙</text>
+<text x="120" y="160" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">Omega</text>
+<text x="120" y="184" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9fb3c8">checkpoints</text><text x="212" y="148" text-anchor="middle" font-size="24" fill="#f0883e">›<animate attributeName="opacity" values="0.25;1;0.25" begin="0.8s" dur="8s" repeatCount="indefinite"/></text><rect x="224" y="80" width="160" height="118" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="224" y="80" width="160" height="118" rx="14" fill="none" stroke="#f0883e" stroke-width="3" opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" begin="1.6s" dur="8s" repeatCount="indefinite"/></rect>
+<text x="304" y="126" text-anchor="middle" font-size="34">🧪</text>
+<text x="304" y="160" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">Soak</text>
+<text x="304" y="184" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9fb3c8">cancellations</text><text x="396" y="148" text-anchor="middle" font-size="24" fill="#f0883e">›<animate attributeName="opacity" values="0.25;1;0.25" begin="2.4000000000000004s" dur="8s" repeatCount="indefinite"/></text><rect x="408" y="80" width="160" height="118" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="408" y="80" width="160" height="118" rx="14" fill="none" stroke="#f0883e" stroke-width="3" opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" begin="3.2s" dur="8s" repeatCount="indefinite"/></rect>
+<text x="488" y="126" text-anchor="middle" font-size="34">🤖</text>
+<text x="488" y="160" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">Tirion</text>
+<text x="488" y="184" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9fb3c8">diagnose + fix</text><text x="580" y="148" text-anchor="middle" font-size="24" fill="#f0883e">›<animate attributeName="opacity" values="0.25;1;0.25" begin="4.0s" dur="8s" repeatCount="indefinite"/></text><rect x="592" y="80" width="160" height="118" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="592" y="80" width="160" height="118" rx="14" fill="none" stroke="#f0883e" stroke-width="3" opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" begin="4.800000000000001s" dur="8s" repeatCount="indefinite"/></rect>
+<text x="672" y="126" text-anchor="middle" font-size="34">✅</text>
+<text x="672" y="160" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">Verifier</text>
+<text x="672" y="184" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9fb3c8">fresh controls</text><text x="764" y="148" text-anchor="middle" font-size="24" fill="#f0883e">›<animate attributeName="opacity" values="0.25;1;0.25" begin="5.6000000000000005s" dur="8s" repeatCount="indefinite"/></text><rect x="776" y="80" width="160" height="118" rx="14" fill="#161b22" stroke="#30363d"/>
+<rect x="776" y="80" width="160" height="118" rx="14" fill="none" stroke="#f0883e" stroke-width="3" opacity="0">
+<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" begin="6.4s" dur="8s" repeatCount="indefinite"/></rect>
+<text x="856" y="126" text-anchor="middle" font-size="34">☀️</text>
+<text x="856" y="160" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">Report</text>
+<text x="856" y="184" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#9fb3c8">proof by morning</text><text x="480" y="238" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#9fb3c8">Tirion proposes · verifier replays · SonarQube gates · human decides</text></svg>
