@@ -4,19 +4,28 @@
   "type": "module",
   "version": "0.1.0",
   "engines": {
-    "node": ">=24"
+    "node": "26.2.0"
   },
   "scripts": {
     "test": "node --test",
     "replay": "node src/cli.js",
     "drill": "node --test test/recovery.test.js",
     "night": "node src/night.js",
-    "review": "node src/review.js"
+    "review": "node src/review.js",
+    "proof": "node --expose-gc proof/run.js",
+    "drill:fixer": "node proof/drill.js",
+    "draft": "node proof/publish.js",
+    "regression": "node proof/regression.js"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.5.0",
     "@future-agi/omega-memory": "1.5.0",
     "@future-agi/omega-sdk": "1.5.0",
+    "eslint": "9.39.2",
     "httpxy": "0.5.6"
+  },
+  "devDependencies": {
+    "fastify": "5.12.8",
+    "h3": "1.15.11"
   }
 }

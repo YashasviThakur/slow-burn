@@ -1,0 +1,16 @@
+{
+  "file": "before-1797516269979.jsonl",
+  "segment": 1797516269979,
+  "os": {
+    "type": "Windows process handles",
+    "soft": null
+  },
+  "decision": {
+    "slope": 1,
+    "r2": 1,
+    "leak": true,
+    "flat": false,
+    "upstream": true,
+    "matched": true
+  }
+}

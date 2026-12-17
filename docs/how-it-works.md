@@ -1,5 +1,7 @@
 # 🔥 Slow Burn
 
+> This page describes the first four-slot replay lab (`npm run replay`, `npm run night`). The three-arm v2 proof that the README leads with is described in [Evidence, scorecard and limits](evidence-and-limits.md) and [the measurement protocol](../proof/protocol.md).
+
 ### Can a healthy request still get through after downstream cancellations?
 
 ![Slow Burn animation: cancelled requests exhaust a four-slot proxy pool and a healthy request hangs; after the verified guard, healthy requests keep flowing through the night shift](../assets/slow-burn-demo.svg)

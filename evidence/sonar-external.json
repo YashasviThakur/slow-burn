@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {
+      "id": "SB001",
+      "name": "Resource retention in proxy middleware",
+      "description": "Measured queue growth with a healthy upstream",
+      "engineId": "slow-burn",
+      "cleanCodeAttribute": "LOGICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "ruleId": "SB001",
+      "primaryLocation": {
+        "filePath": "fixtures/forward.js",
+        "textRange": {
+          "startLine": 3
+        },
+        "message": "Busy slots 6, queue 35 in the local regression fixture"
+      }
+    }
+  ]
+}

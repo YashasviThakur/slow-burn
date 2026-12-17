@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "release": "b81fd733d77e3adecccb3385efe83d91100ca9c9",
+  "moduleSha256": "ab46d4a92edc158d4cf30aa4a2cfbe2f66c8f1731f51be2107bddd3e00f9d4a5",
+  "node": "v26.2.0",
+  "seed": 172026,
+  "profiles": {
+    "mini": {
+      "slots": 6,
+      "interval": 1100,
+      "warmup": 2
+    },
+    "night": {
+      "slots": 256,
+      "interval": 30000,
+      "warmup": 5
+    }
+  },
+  "normalPerCycle": 5,
+  "postCap": 3,
+  "minimumSlope": 0.75,
+  "minimumR2": 0.9,
+  "minFraction": 0.8,
+  "maxAttempts": 3,
+  "maxCalls": 4
+}
