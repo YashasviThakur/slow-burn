@@ -9,6 +9,10 @@ const detective=prompt.includes('You are the Detective');
 const retry=prompt.includes('rejected earlier candidates');
 const leakCase={req:{complete:true,destroyed:true,readableAborted:true},
   res:{destroyed:true,writableEnded:false,closed:true,headersSent:false},forward:false};
+// Failure modes: 'unavailable' exits like a provider outage or a dropped network, 'hang' never
+// answers (so only a timeout or the supervisor can stop it).
+if(mode==='unavailable'){process.stderr.write('provider unreachable');process.exit(75);}
+if(mode==='hang')await new Promise(resolve=>setTimeout(resolve,600000));
 let text;
 if(mode==='garbage')text='I think you should add a guard.';
 else if(detective)text=JSON.stringify(mode==='abstains'?

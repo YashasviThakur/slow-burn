@@ -119,3 +119,12 @@ test('a check run with the gate name from any other app or project never counts'
     {details_url:'https://sonarcloud.io/dashboard?id=someone_else'},{details_url:'https://evil.test/?id=YashasviThakur_slow-burn'}])
     assert.equal((await waitForGate(sequence(other(spoof)).call,sha,{tries:2,...quick})).status,'pending',JSON.stringify(spoof));
 });
+
+test('a target that already has an equivalent verified guard is recognised, comments ignored',async()=>{
+  const {existingGuard}=await import('../proof/draft.js');
+  const {readFileSync}=await import('node:fs');
+  assert.equal(existingGuard(readFileSync('example/forward.js','utf8')),'if (res.destroyed || res.writableEnded) return;');
+  assert.equal(existingGuard(readFileSync('fixtures/forward.js','utf8')),null);
+  const weak='// note\nexport function forward(proxy, req, res, options) {\n  if (req.complete) return;\n  return proxy.web(req, res, options);\n}\n';
+  assert.equal(existingGuard(weak),null,'a guard that fails the regression does not count');
+});

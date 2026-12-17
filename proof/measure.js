@@ -116,8 +116,8 @@ export async function measure(db,phase,profile,source=''){
       if(profile==='night'&&rows.length && row.monotonicMs-rows.at(-1).monotonicMs>config.interval+5000)
         throw Error('Clock gap: discard interrupted segment');
       appendFileSync(db.file(file),JSON.stringify({...row,segment})+'\n',{flush:true});
-      db.save('heartbeat.json',{schema:2,segment,file,phase,completed:i+1,count,at:row.at});
       rows.push(row);
+      db.save('heartbeat.json',{schema:2,segment,file,phase,completed:i+1,count,at:row.at});
       if(i<count-1)await sleep(Math.max(0,config.interval-row.elapsedMs));
     }
     const decision=watch(rows,profile);

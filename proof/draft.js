@@ -4,6 +4,17 @@ import {binary} from '../src/binaries.js';
 import {patch} from './fix.js';
 import {git,hash} from './store.js';
 import {render} from './report.js';
+import {scan} from './scout.js';
+
+// The guard a target file already has before its dispatch, if Scout's semantic check accepts it
+// (any equivalent guard that passes the lifecycle regression). Comments are not compared.
+export function existingGuard(source){
+  const lines=source.replaceAll('\r\n','\n').split('\n');
+  const at=lines.findIndex(l=>/proxy\.web\(/.test(l));
+  if(at<1||scan(source).length)return null;
+  const guard=lines.slice(0,at).reverse().find(l=>l.trim()&&!l.trim().startsWith('//'));
+  return guard&&/^\s*if \(.*\) return;\s*$/.test(guard)?guard.trim():null;
+}
 
 const repo='YashasviThakur/slow-burn';
 export const GATE='SonarCloud Code Analysis';
@@ -78,6 +89,15 @@ export async function draft(db,call=api,{ready=markReady,gate={}}={}){
   if(current===change.candidate){
     // The same guard was already reviewed and merged. Nothing new to propose.
     const receipt={url:null,number:null,state:'already applied',head:null};
+    db.save('pull.json',receipt);
+    render(db);
+    return receipt;
+  }
+  // The example may already carry a reviewed guard from an earlier run's merged draft. Then a
+  // new verified candidate has nothing to change there: say so instead of failing.
+  const guard=current!==change.original?existingGuard(readFileSync(file,'utf8')):null;
+  if(guard){
+    const receipt={url:null,number:null,state:'already guarded',head:null,existing:guard,candidateGuard:change.source};
     db.save('pull.json',receipt);
     render(db);
     return receipt;
