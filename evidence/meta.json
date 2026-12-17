@@ -1,0 +1,21 @@
+{
+  "schema": 2,
+  "httpxy": "b81fd733d77e3adecccb3385efe83d91100ca9c9",
+  "module": "ab46d4a92edc158d4cf30aa4a2cfbe2f66c8f1731f51be2107bddd3e00f9d4a5",
+  "node": "v26.2.0",
+  "os": "win32 10.0.26300 x64",
+  "lock": "0df8b342cf26e0200be8c518d802c45c51060eeb2d2528d2e626ff51c722f2bd",
+  "plan": "f12d52d11f2da1b4c3c66da1ec9b144bb3936d7709d7a87c0883700f6a274337",
+  "integrity": "sha512-iqc3nOxvNb5FxbhJozt8wNmHgjlmk4zzba512jMEXVwHCEBCbGAj49eGfy5PI8ts3/LFSFq8siiSNqwfY1AlfQ==",
+  "revision": "8ac7020e7ac0184785e66af3cee42b6e78cb910a",
+  "dirty": false,
+  "id": "proof03",
+  "profile": "mini",
+  "live": true,
+  "policy": {
+    "slots": 6,
+    "interval": 1100,
+    "warmup": 2
+  },
+  "seed": 172026
+}

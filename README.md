@@ -1,86 +1,55 @@
 # Slow Burn
 
-Can a healthy request still get through after downstream cancellations?
+A proxy can stop serving healthy requests while its upstream still works. Slow Burn investigates resource retention over time. The supported case is **socket-pool exhaustion in one Node proxy integration**. The supplied lab is local only. It neither measures production impact nor claims a heap leak.
 
-Node 26.2.0 • npm ci --ignore-scripts • npm test
+## Run a judge replay
 
-A loopback regression lab based on [unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199).
-Uses real httpxy 0.5.6 with a reduced four-slot pool and a simulated downstream close.
-Compares an unchanged proxy, doubled capacity and a local pre-dispatch guard.
-The mitigation follows the issue reporter’s suggestion. No upstream changes.
+Use Node 26.2.0, Git and npm. On Windows Git is expected under Program Files. Dependencies include the two dev fixtures. From a clean checkout run:
 
+    npm ci --ignore-scripts
+    npm run proof -- judge01
+    npm run regression -- judge01
 
-## Replay and recovery
+Open runs/judge01/morning.html. This is an accelerated six-slot, three-arm replay with a recorded guard. Allow about a minute after installation. No credentials required. Change the name to collect fresh evidence. See [the one-page report](evidence/Morning-Report.pdf), [recorded fallback](evidence/morning.html) and [measurement protocol](proof/protocol.md).
 
-- npm run replay — Omega runs four local checks and saves their results in runs/.
-- npm run replay -- shift1 — start a named run. Reuse the name after interruption.
-- npm run drill — kill a real process in the second stage and verify recovery.
+For the live path, configure the ChatGPT provider in Tirion and see src/binaries.js for executable locations. Use one run at a time.
 
-The client disconnects after middleware starts. The late counter measures proxyReq
-dispatches, not deliveries to the upstream. Each case uses a fresh local pool.
-Omega checkpoints and journals each stage. Incomplete stages get a new pool on restart.
-Finished results are cached, so use a new name to measure code changes.
-Replay is deterministic. See the separate live workflow below.
+    npm run proof -- demo01 --live
+    npm run drill:fixer
+    npm run proof -- overnight01 --live --night
 
-Open the generated morning.html in your browser. Drag the slider to inspect
-each measured cancellation and expand the timeline to see restart boundaries.
-The SHA-256 fingerprint refers to the adjacent summary.json.
+The first command runs the accelerated live case. The second kills a real coordinator after the candidate was staged but before Omega committed the Fixer step. It verifies unchanged hashes, a single model reservation and one handoff. The third requires a clean checkout and AC power. Repeat the original command to resume. The pre-v2 shift01 is separate endurance evidence and must never be labelled as this experiment.
 
-## Endurance checks
+## What the evidence means
 
-- npm run night -- short1 --smoke runs one compressed window with eight additional probes.
-- npm run night -- night1 schedules 36 isolated windows. Each window uses fresh control pools and two guarded trials with 60 healthy probes each, five seconds apart. Allow over six hours.
-- Repeat the command with the same name to resume after a stop. Run one process per name. A stopped stage restarts with a new pool. Samples include the process ID.
-- runs/<name>/shift.json records hashes of completed windows. Adjacent window folders contain samples.jsonl, trace.jsonl, summary.json and morning.html. No evidence is pushed automatically.
+- Control uses the same schedule with no disconnects. Original and candidate replay the same cancellations in separate processes with independent pools. Local upstream keepalive is deliberately long. Default idle timeouts can release slots before saturation. A 450 ms client deadline bounds the claim.
+- The reference is [httpxy #199](https://github.com/unjs/httpxy/issues/199). The original reporter supplied the underlying finding and suggested a guard. The agents get selected counts, a code line and a hypothesis task. They never receive issue text, repository access, tests or tools. The fix space is explicitly constrained to response lifecycle predicates. This is evidence-based repair of a known report, not independent discovery.
+- The [release commit](https://github.com/unjs/httpxy/commit/b81fd733d77e3adecccb3385efe83d91100ca9c9) is paired with locked npm 0.5.6 and a verified SHA-256 of the executed distribution. We consume the MIT dependency from npm. Credit Pooya Parsa and contributors. No upstream code is vendored. Fastify 5.12.8 and h3 1.15.11 are MIT dev fixtures, used only as source for Scout.
+- One ESLint rule ranks response lifecycle risks. Its labels include [Fastify #7325](https://github.com/fastify/fastify/issues/7325) and [h3 #1610](https://github.com/h3js/h3/issues/1610). It checks these specific patterns. Risk-site precision on the four fixtures does not measure production leak precision. Normal response-local listeners are not proof of retention.
+- Axios fresh-module loading is synthetic and deferred. Apollo, Rakazo, additional rules and a leaderboard are out of scope.
 
-This is repeated local endurance testing. It does not represent a continuous six-hour pool, live model activity or a qualifying hackathon submission.
+## Scorecard and trust
 
-## Review against SonarQube Cloud
+| Criterion | Inspect |
+|---|---|
+| Tirion and SonarQube · 25 | Tirion-authored guard tests, investigator rank and constrained Fixer. Main repository gate on the actual SHA. |
+| Omega · 25 | AgentWorkflowRunner, FileWorkflowRunStore journal, per-node checkpoints, evaluateSpendBudget reservations and redacted omega-trace.jsonl. |
+| Integration · 20 | Omega orders Scout, serial measurement, diagnosis, patch, independent regression, replay and approval. GH checks bind Sonar's verdict to a commit. |
+| Team value · 20 | One-line diff, blocked test edits, local-only traffic, time limits, receipt and draft-only PR. |
+| Demo · 10 | Single-page report, recorded trace and reproducible mid-Fixer interruption. |
 
-From a clean Git checkout, run npm run replay -- check1. After your project's main
-analysis finishes, set SONAR_PROJECT_KEY and SONAR_TOKEN in the environment,
-then run npm run review -- check1. The read-only check requires an exact
-revision match and an OK quality gate for that analysis ID. It updates morning.html.
-A missing revision, stale result or unavailable service blocks review.
-No automatic merges. Use a new name for each new revision.
+The immutable baseline is fixtures/forward.js. The example file starts byte-equivalent. Only example/forward.js may change in an automated draft. Candidate code cannot run arbitrary model output. A parser verifies one allowed predicate and an exact reconstructed diff. The old and reconstructed new modules run the same assertion. During traffic the target applies the equivalent parsed predicate. The original [integration guard](src/guard.js) remains in the v1 replay.
 
-## Current limits
+Use --draft only for the private proof-v2 base in this repository. Or use npm run draft -- demo01 after a verified live run on the same clean commit. Requires authenticated gh with branch and PR write access. Check the deterministic branch, diff and existing PR before creating. Never merge automatically or write upstream. Reuse the same command after network loss. No model turn has GitHub access.
 
-The guard is a reference implementation based on the original issue.
-A logged six-hour unattended agent shift remains to be demonstrated.
-Use a separate isolated workspace for generated candidates. Never give a
-candidate worker the verifier, held-out trials, repository credentials or gate token.
+### Gate ownership
 
-Without SONAR_TOKEN, review reads the GitHub check through an authenticated gh CLI.
-Only the SonarQube Cloud app on this project, main and the measured commit can
-approve. A neutral check or missing verdict keeps the report on hold.
-Tirion wrote test/guard.test.js in a tool-disabled session. Reviewed before execution.
+[Slow Burn main](https://sonarcloud.io/dashboard?id=YashasviThakur_slow-burn&branch=main) is the submission gate. An analysis on a different revision does not approve the candidate. Run npm run replay -- check01 and npm run review -- check01 on the measured main revision. A neutral result blocks review. The private draft and proof-v2 have independent status. No exclusions, automatic merges or Vortex requirement.
 
-### Live investigation and repair
+The current integration uses GitHub's Sonar check. Scout exports eslint.json and the confirmed finding uses a stable rule/location in sonar-external.json, overwritten per run. These local files do not establish Cloud ingestion or a gate change. No CI token was supplied. Do not run automatic and CI analysis concurrently. See [handoff](HANDOFF.md).
 
-Run node src/cli.js case01 live with a configured Tirion installation (paths in src/binaries.js).
-This uses two model turns. Omega measures the failure and capacity control, sends the
-counts to a Tirion investigator, then sends the diagnosis to an isolated Tirion fixer.
-Both sessions have tools disabled. A strict parser converts a small set of allowed
-response lifecycle conditions into a predicate. No generated code is evaluated.
-The verifier checks a completed request and a closed response, then replays the
-candidate under two timings. Open runs/case01/morning.html for the trace and proposed guard.
-A live result is a proposal. The GitHub gate covers committed code only.
+### Limits and recovery
 
-On December 17 the livepilot run proposed a destroyed-or-ended response guard.
-It passed both trials and was reviewed before inclusion in src/guard.js.
-
-### Run the full handoff
-
-Use npm run night -- rehearsal01 --live --smoke for a compressed cycle,
-or npm run night -- shift01 --live for the six-hour version on AC power.
-The pilot uses two Tirion turns once per shift. Each Omega window replays
-the validated predicate against fresh controls without paying for another
-model call. Reuse the same name and flags to resume. The coordinator
-checks prior summary hashes and rejects changed inputs. A failed model
-turn needs a new name after investigation.
-
-Open runs/<name>/morning.md for the shift index, healthy probe counts,
-95th percentile latency and links to the live diagnosis and window reports.
-Keep runs private until logs have been reviewed. Public submission still
-requires a public repository and an actual unattended run.
+- Up to four single-request turns, 1,200 output tokens and 60 seconds each. Omega reserves $0.05 per turn, $0.20 total estimated allowance. Provider accounting can differ. This is a hard call cap and an estimated spend policy, not a provider billing ceiling. The report uses returned cost estimates. An interrupted reservation counts. No automatic paid-provider switch.
+- Crash or upstream death stops the arm. Each sample is appended and flushed. On restart a dead process cannot recover live sockets. Preserve the segment and start just that arm over. Never splice windows. Check heartbeat.json, trace.jsonl and checkpoint.json. A long scheduling gap aborts the arm. Keep Windows awake on AC with the lid open.
+- Disk reserve 128 MiB, no heap dumps. If disk fills, preserve raw evidence and free space elsewhere before restart. Provider timeout or exit 75 consumes a reservation. Diagnosis can fall back to a deterministic rank. After three unsuccessful fixes report “found, not fixed”. Cloud outage blocks review, local measurements survive. Check candidate, source, cost and raw samples manually.

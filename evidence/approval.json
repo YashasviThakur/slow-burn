@@ -1,0 +1,9 @@
+{
+  "id": "proof03",
+  "schema": 2,
+  "status": "human review",
+  "source": "if (res.destroyed || res.writableEnded) return;",
+  "revision": "8ac7020e7ac0184785e66af3cee42b6e78cb910a",
+  "merge": false,
+  "candidate": "0ca1162a7bfb372334ea77321bd86eb0633994156d24f1c42375497163d97ad2"
+}

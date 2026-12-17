@@ -1,0 +1,10 @@
+{
+  "mode": "Tirion",
+  "attempt": 1,
+  "path": "fixtures/forward.js",
+  "source": "if (res.destroyed || res.writableEnded) return;",
+  "original": "55b990e333900a429b0c9bfa89c9a2213de5c58494fd84c1154959f15243d0fb",
+  "candidate": "0ca1162a7bfb372334ea77321bd86eb0633994156d24f1c42375497163d97ad2",
+  "oldPass": false,
+  "newPass": true
+}
