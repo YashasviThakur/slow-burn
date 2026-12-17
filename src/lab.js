@@ -29,7 +29,7 @@ function probe(url, arrived) {
 
 // Fixed loopback-only regression fixture. The client closes the downstream
 // response before dispatch. No caller-provided addresses or traffic parameters.
-export async function trial(mode, alternate = false) {
+export async function trial(mode, alternate = false, profile = "replay", record = () => {}) {
   if (!['baseline','larger','guard'].includes(mode)) throw Error('Unknown case');
   const maxSockets = mode === 'larger' ? capacity * 2 : capacity;
   const agent = new http.Agent({keepAlive:true, maxSockets});
@@ -59,17 +59,31 @@ export async function trial(mode, alternate = false) {
     const local = await listen(service);
     const warm = await probe(local);
     const samples = [];
+    let probes = 0;
+    const repetitions = mode !== 'guard' || profile === 'replay' ? 0 : profile === 'soak' ? 15 : 1;
     for (let i=0;i<capacity;i++) {
       const ready = new Promise(resolve => { arrival = resolve; });
       if (await probe(local+'/cancel',ready) !== 'closed') throw Error('Cancellation did not complete');
       await wait(85);
-      samples.push({time:new Date().toISOString(), busy:count(agent.sockets), late});
+      const sample = {time:new Date().toISOString(), busy:count(agent.sockets), late};
+      samples.push(sample);
+      record(sample);
+      for (let j=0;j<repetitions;j++) {
+        await wait(profile === 'soak' ? 5000 : 50);
+        const start = performance.now();
+        const status = await probe(local);
+        const elapsed = performance.now()-start;
+        await wait(20);
+        const busy = count(agent.sockets);
+        record({time:new Date().toISOString(),probe:++probes,status,busy,ms:Math.round(elapsed)});
+        if (status !== 'ok' || busy !== 0) throw Error('Healthy probe failed or retained a socket');
+      }
     }
     const direct = await probe(target);
     const normal = await probe(local);
     const slow = normal === 'ok' ? await probe(local+'/slow') : 'skipped';
     await wait(40);
-    return { mode, alternate, maxSockets, warm, direct, normal, slow, late, samples,
+    return { mode, alternate, probes, maxSockets, warm, direct, normal, slow, late, samples,
       residual:count(agent.sockets), queued:count(agent.requests) };
   } finally {
     agent.destroy();
@@ -87,6 +101,3 @@ export function verdict(r) {
   if (r.late || r.residual || r.queued || r.samples.some(s => s.busy)) return 'FAIL: retained work';
   return 'PASS';
 }
-
-
-

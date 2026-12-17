@@ -25,3 +25,12 @@ These are deterministic workflow tools. No live AI repair or remote quality gate
 Open the generated morning.html in your browser. Drag the slider to inspect
 each measured cancellation and expand the timeline to see restart boundaries.
 The SHA-256 fingerprint refers to the adjacent summary.json.
+
+## Endurance checks
+
+- npm run night -- short1 --smoke runs one compressed window with eight additional probes.
+- npm run night -- night1 schedules 36 isolated windows. Each window uses fresh control pools and two guarded trials with 60 healthy probes each, five seconds apart. Allow over six hours.
+- Repeat the command with the same name to resume after a stop. Run one process per name. A stopped stage restarts with a new pool. Samples include the process ID.
+- runs/<name>/shift.json records hashes of completed windows. Adjacent window folders contain samples.jsonl, trace.jsonl, summary.json and morning.html. No evidence is pushed automatically.
+
+This is repeated local endurance testing. It does not represent a continuous six-hour pool, live model activity or a qualifying hackathon submission.

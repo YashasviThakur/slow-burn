@@ -20,6 +20,10 @@ function log(stage,detail) {
   appendFileSync(join(dir,'trace.jsonl'),JSON.stringify(event)+'\n');
   console.log(event.time,stage,detail);
 }
+const profile = process.argv[3] ?? 'replay';
+if (!['replay','soak','smoke'].includes(profile)) throw Error('Unknown profile');
+if (existsSync(join(dir,'profile.json')) && read('profile.json') !== profile) throw Error('Run profile changed');
+save('profile.json',profile);
 const cases = ['baseline','larger','guard','alternate'];
 const tools = new ToolRegistry();
 for (const stage of cases) {
@@ -29,7 +33,8 @@ for (const stage of cases) {
       const file = stage+'.json';
       if (existsSync(join(dir,file))) return read(file);
       log(stage,'started');
-      const result = await trial(stage === 'alternate' ? 'guard' : stage, stage === 'alternate');
+      const result = await trial(stage === 'alternate' ? 'guard' : stage, stage === 'alternate',profile,
+        sample=>appendFileSync(join(dir,'samples.jsonl'),JSON.stringify({stage,pid:process.pid,...sample})+'\n'));
       result.verdict = verdict(result);
       save(file,result);
       log(stage,result.verdict+' / busy '+result.residual);
@@ -62,10 +67,8 @@ const [base,larger,guard,alternate] = results;
 const confirmed = base.normal==='timeout' && base.direct==='ok' && base.warm==='ok' &&
   base.residual===4 && larger.normal==='ok' && larger.residual===4 &&
   guard.verdict==='PASS' && alternate.verdict==='PASS';
-save('summary.json',{id,confirmed,results});
+save('summary.json',{id,profile,confirmed,results});
 log('summary',confirmed ? 'Regression reproduced. Guard passed both timings.' : 'Inconclusive');
 report(dir);
 console.log(join(dir,'morning.html'));
 if (!confirmed) process.exitCode=1;
-
-
