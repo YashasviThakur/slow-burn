@@ -46,13 +46,15 @@ jobs:
         if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
         run: |
           npm ci --ignore-scripts
+          npm install --no-save --ignore-scripts @sonar/scan@5.1.0
           npm run proof -- sonar-ci
 
-      # The official npm scanner at a fixed version, so no third-party action runs with the token.
+      # The official npm scanner at a fixed version, installed above without install scripts,
+      # so no third-party action or on-demand download runs with the token.
       - name: Scan and import
         if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
         run: >
-          npx --yes @sonar/scan@5.1.0
+          ./node_modules/.bin/sonar-scanner-npm
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.projectKey="$SONAR_CI_PROJECT"
           -Dsonar.organization="$SONAR_ORGANIZATION"
