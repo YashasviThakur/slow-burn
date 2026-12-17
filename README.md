@@ -6,7 +6,7 @@
 
 ![Cancelled requests exhaust a proxy pool and a healthy request hangs; after the verified guard, healthy requests keep flowing](assets/slow-burn-demo.svg)
 
-<img alt="Node.js 26.2.0" src="https://img.shields.io/badge/Node-26.2.0-339933?logo=node.js&logoColor=white">
+<img alt="Node.js 24 or newer, night run on 26.2.0" src="https://img.shields.io/badge/Node-%E2%89%A524-339933?logo=node.js&logoColor=white">
 <img alt="Omega agents" src="https://img.shields.io/badge/Agents-Omega-f0883e">
 <img alt="Tirion fixer" src="https://img.shields.io/badge/Fixer-Tirion-8957e5">
 <img alt="SonarQube Cloud gate" src="https://img.shields.io/badge/Gate-SonarQube_Cloud-4e9bcd">
@@ -31,7 +31,7 @@ replays it under fresh controls to prove it. **Proof by morning, not claims.**
 ```bash
 git clone https://github.com/YashasviThakur/slow-burn.git
 cd slow-burn
-npm ci --ignore-scripts      # Node 26.2.0 (see .nvmrc)
+npm ci --ignore-scripts      # Node 24 or newer; the night run needs 26.2.0 (.nvmrc)
 npm test                     # includes a full offline mini proof
 npm run proof -- judge01     # three-arm replay, about a minute
 npm run regression -- judge01

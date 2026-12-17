@@ -8,11 +8,18 @@ export const hash=value=>createHash('sha256').update(value).digest('hex');
 export const plan=JSON.parse(readFileSync('proof/plan.json','utf8'));
 export const git=(...args)=>execFileSync(binary('git'),args,{encoding:'utf8'}).trim();
 
-export function environment(){
+// The httpxy module must always be the pinned release. The Node version only has to
+// match exactly for the night profile, whose log is the submitted evidence; other runs
+// accept Node 24 or newer and record the version they ran on.
+export const nodeMajor=version=>Number(/^v(\d+)\./.exec(version)?.[1]??0);
+export function environment(profile='mini'){
   const module=hash(readFileSync('node_modules/httpxy/dist/index.mjs'));
-  if(module!==plan.moduleSha256 || process.version!==plan.node) throw Error('Runtime mismatch: use .nvmrc and npm ci --ignore-scripts');
+  if(module!==plan.moduleSha256) throw Error('Runtime mismatch: httpxy differs from the pinned release, run npm ci --ignore-scripts');
+  const exact=process.version===plan.node;
+  if(profile==='night'&&!exact) throw Error('Runtime mismatch: the night run needs Node '+plan.node+' (see .nvmrc)');
+  if(nodeMajor(process.version)<24) throw Error('Runtime mismatch: use Node 24 or newer (tested on '+plan.node+')');
   const lock=readFileSync('package-lock.json');
-  return {schema:2,httpxy:plan.release,module,node:process.version,
+  return {schema:2,httpxy:plan.release,module,node:process.version,nodeMatchesPlan:exact,
     os:[platform(),release(),arch()].join(' '),lock:hash(lock),plan:hash(JSON.stringify(plan)),
     integrity:JSON.parse(lock).packages['node_modules/httpxy'].integrity,revision:git('rev-parse','HEAD'),
     dirty:Boolean(git('status','--porcelain'))};
