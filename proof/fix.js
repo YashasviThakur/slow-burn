@@ -222,8 +222,9 @@ export function fixPrompt({evidence,detective,flagged,history=[],source=original
     'A static scan flagged line(s) '+JSON.stringify(flagged)+'. '+
     'Propose a repair as ONE guard line inserted before a line of your choice. Grammar: if (CONDITION) return; '+
     'where CONDITION joins up to '+MAX_LITERALS+' conditions with || or && (no parentheses), each optionally negated with !, '+
-    'using only these fields: '+Object.keys(FIELDS).join(', ')+'. Required behaviour: work for a client that has already '+
-    'disconnected must not be sent upstream; every other request, including slow ones, must still be sent. '+
+    'using only these fields: '+Object.keys(FIELDS).join(', ')+'. Required behaviour: dispatch only while the client can still receive a response. '+
+    'Do not initiate upstream work for a disconnected client or a response already finished by middleware. '+
+    'Preserve all other requests, including slow clients and fully received request bodies. '+
     'Also give one regression case: the lifecycle flags at your guard (req: complete, destroyed, readableAborted; '+
     'res: destroyed, writableEnded, closed, headersSent; all booleans) and forward, whether that request should reach the '+
     'upstream. The unguarded file must fail your case and your guard must pass it. If the evidence does not support a '+

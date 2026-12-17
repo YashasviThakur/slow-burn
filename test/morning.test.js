@@ -61,3 +61,28 @@ test('the attention list follows the gate and the run profile',()=>{
   assert.match(attention(null,{meta:{...meta,profile:'mini'},good:false,pull:null})[0],/Hold the change/);
   assert.notEqual(lightLine(true,0),lightLine(false,0));
 });
+
+test('the report uses the final verified attempt and respects a guarded target',()=>{
+  const db=evidenceDb();
+  const save=(name,value)=>db.save(name+'.json',JSON.stringify(value));
+  save('fixer',{...db.read('fixer.json'),attempt:2,verified:true});
+  save('verifier.omega',{promotions:['reject']});
+  save('verify-2',{attempt:2,passed:true,lifecycle:{passed:true,total:7,results:Array(7).fill({passed:true})}});
+  save('pull',{state:'already guarded'});
+  render(db);
+  const page=text(readFileSync(db.file('morning.html'),'utf8'));
+  assert.match(page,/Attempt 2. Omega promoted the guard. Lifecycle checks passed 7 of 7/);
+  assert.match(page,/target already has a guard/);
+  assert.doesNotMatch(page,/did not promote|open a draft with/);
+  assert.match(page,/verify-2.json/);
+});
+
+test('an abstention is not presented as a confident diagnosis',()=>{
+  const db=evidenceDb();
+  db.save('detective.json',JSON.stringify({decision:'abstain',hypothesis:'unknown',confidence:'low',origin:'local fallback'}));
+  render(db);
+  const page=text(readFileSync(db.file('morning.html'),'utf8'));
+  assert.match(page,/Abstained with low confidence/);
+  assert.match(page,/using local fallback/);
+  assert.doesNotMatch(page,/blamed with/);
+});

@@ -1,3 +1,4 @@
+import {resumeJournal} from './journal.js';
 import {AgentWorkflowRunner,FileWorkflowRunStore,workflowRunStoreToolJournal,OmegaRuntime,
   ProviderRegistry,ToolRegistry,defineWorkflow,inputStep,outputStep,tool,toolStep,evaluateSpendBudget} from '@future-agi/omega-core';
 import {appendFileSync,readFileSync,existsSync,renameSync} from 'node:fs';
@@ -192,6 +193,8 @@ if(!db.has('handoff.json')){
         await runner().run(workflow,{input:{id}});
       }
     }else await runner().run(workflow,{input:{id}});
+    await resumeJournal({db,failed:()=>stageFailed,
+      resume:saved=>runner().resume(workflow,{input:saved.state.input},{checkpoint:saved})});
   }finally{
     if(opened){ledger(opened,db);await opened.close();}
   }

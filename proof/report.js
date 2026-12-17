@@ -11,21 +11,38 @@ function events(db){
 }
 const PHASES=['control','before','after'];
 
+function verification(db,fix){
+  const n=fix.attempts?.findLast(a=>typeof a.verified==='boolean')?.attempt??fix.attempt;
+  if(!n)return optional(db,'verifier.omega');
+  if(!Number.isInteger(n)||n<1||n>3)return null;
+  const verdict=optional(db,'verify-'+n);
+  if(verdict?.attempt===n)return verdict;
+  return optional(db,n===1?'verifier.omega':'verifier-'+n+'.omega');
+}
+
+function verdictText(v){
+  const promoted=v.passed??v.promotions?.includes('promote');
+  const summary=v.attempt?'Attempt '+esc(v.attempt)+'. ':'';
+  const results=v.lifecycle?.results;
+  const counts=Array.isArray(results)&&results.length===v.lifecycle.total
+    ?' Lifecycle checks passed '+results.filter(r=>r.passed===true).length+' of '+results.length+'.':'';
+  return summary+(promoted?'Omega promoted the guard.':'Omega did not promote the guard.')+counts;
+}
+
 // One line per step, taken only from what each one saved. Scout is a
 // deterministic ESLint step, not an Omega agent process like the others.
 export function crewLines(db,{scout,fix,pull}){
   const detective=optional(db,'detective');
-  const verifier=optional(db,'verifier.omega');
+  const verifier=verification(db,fix);
   const lines=['<strong>Scout</strong> (deterministic ESLint step): flagged '+plural(scout.flags,'line')+'; '+scout.hits+' matched the labels across four fixtures.'];
-  if(detective)lines.push('<strong>Detective</strong>: blamed '+esc(detective.hypothesis)+' with '+esc(detective.confidence)+' confidence'+
-    (detective.origin==='deterministic'?', worked out from the measurements alone':', with a Tirion turn')+'.'+
+  if(detective)lines.push('<strong>Detective</strong>: '+(detective.decision==='abstain'?'abstained, considered ':'ranked ')+esc(detective.hypothesis)+' with '+esc(detective.confidence)+' confidence'+
+    (detective.origin==='deterministic'?', worked out from the measurements alone':detective.origin==='local fallback'?', using local fallback':', with a Tirion turn')+'.'+
     (detective.contradicting?.length?' Ruled out: '+esc(detective.contradicting.join('; '))+'.':''));
   lines.push('<strong>Fixer</strong> ('+esc(fix.mode)+'): '+(fix.source?'proposed one line: <code>'+esc(fix.source)+'</code>':'found no guard it could stand behind.'));
   if(!verifier)lines.push('<strong>Verifier</strong>: no Omega receipt in this run, so only the Fixer\u2019s own regression result is shown: '+
     (fix.oldPass===false&&fix.newPass===true?'failed before, passed after.':'not a clean fail-then-pass.'));
-  else lines.push('<strong>Verifier</strong>: re-ran the frozen test in a scratch copy and Omega '+
-    (verifier.promotions?.includes('promote')?'promoted the guard.':'did not promote the guard.'));
-  lines.push('<strong>SonarQube</strong>:'+(pull?.gate?gateLine(pull):' no draft opened yet, so it has not looked at this change.'));
+  else lines.push('<strong>Verifier</strong>: '+verdictText(verifier));
+  lines.push('<strong>SonarQube</strong>:'+(pull?.gate?gateLine(pull):' no draft verdict recorded.'));
   return lines;
 }
 
@@ -60,6 +77,7 @@ export function attention(db,{meta,good,pull}){
   else if(pull?.gate?.status==='passed'&&pull?.error)asks.push('SonarQube passed, but marking the draft ready failed. Open the draft and mark it ready yourself if the charts convince you.');
   else if(pull?.gate?.status==='passed')asks.push('The draft is ready for your review. Merge it only if the charts above convince you.');
   else if(pull?.url)asks.push('Review the draft, and wait for SonarQube to pass on it before merging.');
+  else if(pull?.state==='already guarded')asks.push('The target already has a guard recognized by Scout. Compare it with the candidate before making any changes.');
   else if(pull?.state==='already applied')asks.push('Nothing to merge: this guard is already on main.');
   else asks.push('If the guard looks right, open a draft with <code>npm run draft -- '+esc(meta.id)+'</code>. It waits for SonarQube before marking it ready.');
   if(meta.dirty)asks.push('The run used uncommitted changes, so it is not submission evidence.');
@@ -446,7 +464,7 @@ export function render(db){
   // --- Root cause ----------------------------------------------------------
   const dispatch=packet?.code??'return proxy.web(req, res, options);';
   const rootBody=(detective
-    ?'<p class="big-line">Dispatch after close — blamed with '+esc(detective.confidence??'unstated')+' confidence'+
+    ?'<p class="big-line">'+(detective.decision==='abstain'?'Abstained':esc(detective.hypothesis==='dispatch'?'Dispatch after close':detective.hypothesis))+' with '+esc(detective.confidence??'unstated')+' confidence'+
       (detective.origin==='deterministic'?', worked out from the measurements alone':detective.origin?', via a '+esc(detective.origin)+' turn':'')+'.</p>'
     :missing('No detective verdict was saved for this run.'))+
     (packet?.difference?'<p>'+esc(packet.difference)+' The flagged line is <code>'+esc(dispatch)+'</code>'+(packet.flaggedLine?' (fixtures/forward.js, line '+packet.flaggedLine+')':'')+'.</p>':'')+
@@ -463,7 +481,7 @@ export function render(db){
     (afterLines?codePanel('After','example/forward.js (candidate)',afterLines,1)
       :'<div class="code">'+missing('No validated guard was saved, so there is no “after” to show.')+'</div>')+'</div>'+
     '<p class="fine">One added line, reconstructed from the saved guard predicate and the flagged dispatch line. Raw model output never runs: only a grammar-checked predicate from a fixed template is executed.</p>';
-  const verifier=optional(db,'verifier.omega');
+  const verifier=verification(db,fix);
   const regressionBody=(fix.oldPass!==undefined||fix.newPass!==undefined
     ?'<div class="scroll"><table><thead><tr><th>Same lifecycle test</th><th>Result</th></tr></thead><tbody>'+
      '<tr><td>Original code (fixtures/forward.js)</td><td class="'+(fix.oldPass?'bad-t':'good-t')+'">'+(fix.oldPass?'Passed — test does not discriminate':'Failed, as it must')+'</td></tr>'+
@@ -471,7 +489,7 @@ export function render(db){
     :missing('No regression result was saved with the fixer receipt.'))+
     (fix.case?'<p>Fixer-supplied regression case: <code>'+esc(JSON.stringify(fix.case))+'</code></p>'
       :'<p class="fine">No fixer-supplied regression case is recorded in this run’s fixer receipt; only the built-in lifecycle test above is evidenced.</p>')+
-    '<p>'+(verifier?'Verifier re-ran the frozen test in a scratch copy and Omega '+(verifier.promotions?.includes('promote')?'promoted the guard.':'did not promote the guard.')
+    '<p>'+(verifier?verdictText(verifier)
       :'No independent Verifier Omega receipt exists in this run, so the regression result above is the Fixer’s own — treat it as one witness, not two.')+'</p>';
 
   // --- Timelines ------------------------------------------------------------
@@ -509,7 +527,7 @@ export function render(db){
     (sonarExternal?.issues?.length?'<p>A prepared external finding exists locally: <strong>'+esc(sonarExternal.issues[0].ruleId)+'</strong> “'+
       esc(sonarExternal.rules?.[0]?.name??'')+'” at '+esc(sonarExternal.issues[0].primaryLocation?.filePath??'')+':'+
       (sonarExternal.issues[0].primaryLocation?.textRange?.startLine??'')+' — “'+esc(sonarExternal.issues[0].primaryLocation?.message??'')+'”.</p>':'')+
-    '<p class="fine">Honest status of the CI import (docs/sonar-import.md): it is prepared but has never run, is inert without its secrets, targets a separate SonarQube Cloud project, and does not feed the main project’s quality gate. Nothing in this run changes that.</p>';
+    '<p class="fine">Honest status of the CI import (docs/sonar-import.md): this bundle contains no import receipt. The workflow requires credentials, targets a separate SonarQube Cloud project, and does not feed the main project’s quality gate. Nothing in this run changes that.</p>';
   const usageBody=usageRows.length
     ?'<div class="scroll"><table><thead><tr><th>Model turn</th><th>Recorded usage</th></tr></thead><tbody>'+
      usageRows.map(u=>'<tr><td>'+esc(u.label)+'</td><td>'+(u.micros==null?'reserved, usage not recorded':'$'+(u.micros/1e6).toFixed(4)+' estimated')+'</td></tr>').join('')+
@@ -521,6 +539,8 @@ export function render(db){
   const known=['meta.json','approval.json','scout.json','packet.json','detective.json','fixer.json','pull.json',
     'heartbeat.json','sonar-external.json','trace.jsonl','omega-trace.jsonl','crash-drill.jsonl',
     'control.json','before.json','after.json','detective.usage.json','try1.usage.json','try2.usage.json','try3.usage.json',
+    'segments.json','crew.json','sonar-eslint.json','candidate.js','verifier.omega.json',
+    ...[1,2,3].flatMap(n=>['verify-'+n+'.json','proposal-'+n+'.json','verifier-'+n+'.omega.json']),
     ...arms.map(a=>a.arm?.file).filter(Boolean)];
   const evidenceFiles=[...new Set(known)].filter(f=>db.has(f));
   const evidenceBody=evidenceFiles.length
@@ -533,7 +553,7 @@ export function render(db){
     scout?'Scout was checked on four labelled fixtures and its control raised '+(control.arm?.decision?.leak?1:0)+'/1 alarms. That sample is too small to measure its accuracy.':null,
     'The model cost is an estimate from recorded usage, not a bill.',
     !verifier?'No independent Verifier receipt: the regression pass is the Fixer’s own result.':null,
-    !pull?.gate?'No SonarQube verdict is recorded for the draft, and the separate CI import has never run.':null,
+    !pull?.gate?'No SonarQube verdict is recorded for the draft, and the separate CI import is unverified.':null,
     !fix.case?'No fixer-supplied regression case is recorded in this run.':null,
     night?null:'This is an accelerated mini replay, not an overnight run. Nothing here evidences endurance, sleep/resume of the host, or a six-hour shift.',
   ].filter(Boolean);
