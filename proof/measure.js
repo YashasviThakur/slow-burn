@@ -95,6 +95,17 @@ export async function measure(db,phase,profile,source=''){
     {execArgv:['--expose-gc'],stdio:['ignore','ignore','inherit','ipc']});
   const metrics=meter();
   const rows=[];
+  // Every segment is listed with its state. A segment left 'open' by a crash is marked
+  // 'interrupted' when the next one starts, and only a 'complete' segment is ever analysed.
+  const segments=(db.has('segments.json')?db.read('segments.json'):[])
+    .map(s=>s.status==='open'?{...s,status:'interrupted'}:s);
+  const mark=(status,extra={})=>{
+    const list=segments.filter(s=>s.file!==file);
+    list.push({phase,segment,file,status,at:new Date().toISOString(),rows:rows.length,...extra});
+    segments.splice(0,segments.length,...list);
+    db.save('segments.json',segments);
+  };
+  mark('open');
   try{
     const urls=await receive(child,'ready');
     const count=config.warmup+config.slots+plan.postCap;
@@ -110,8 +121,12 @@ export async function measure(db,phase,profile,source=''){
       if(i<count-1)await sleep(Math.max(0,config.interval-row.elapsedMs));
     }
     const decision=watch(rows,profile);
+    mark('complete');
     db.event(phase,JSON.stringify(decision));
     return {file,segment,os,decision};
+  }catch(error){
+    mark('abandoned',{reason:String(error.message??error).slice(0,140)});
+    throw error;
   }finally{
     if(child.exitCode===null && !child.signalCode){
       const exited=once(child,'exit');

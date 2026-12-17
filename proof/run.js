@@ -1,14 +1,16 @@
 import {AgentWorkflowRunner,FileWorkflowRunStore,workflowRunStoreToolJournal,OmegaRuntime,
   ProviderRegistry,ToolRegistry,defineWorkflow,inputStep,outputStep,tool,toolStep,evaluateSpendBudget} from '@future-agi/omega-core';
-import {appendFileSync,writeFileSync,readFileSync,unlinkSync} from 'node:fs';
-import {environment,store,hash,plan} from './store.js';
+import {appendFileSync,readFileSync,existsSync,renameSync} from 'node:fs';
+import {setTimeout as sleep} from 'node:timers/promises';
+import {environment,store,hash,plan,lock,readOrQuarantine} from './store.js';
 import {scout} from './scout.js';
 import {measure} from './measure.js';
-import {packet,investigate,fix,patch,samples} from './fix.js';
+import {packet,investigate,propose,patch,samples} from './fix.js';
 import {draft} from './draft.js';
 import {exportRun} from './export.js';
 import {render} from './report.js';
-import {openCrew,detective,fixer,verifier,ledger} from './crew.js';
+import {openCrew,detective,fixer,verifier,ledger,scoped} from './crew.js';
+import {sonarExports} from './sonar.js';
 
 const args=process.argv.slice(2);
 const id=args[0]??'mini-'+Date.now();
@@ -18,23 +20,31 @@ const db=store(id);
 const meta={...environment(profile),id,profile,live,policy:plan.profiles[profile],seed:plan.seed};
 if(!global.gc)throw Error('Use npm run proof -- name');
 if(profile==='night'&&(!live||meta.dirty))throw Error('Night requires --live and a clean checkout');
-if(db.has('meta.json') && hash(JSON.stringify(db.read('meta.json')))!==hash(JSON.stringify(meta)))throw Error('Run inputs changed');
-if(db.has('owner.json')){
-  const pid=db.read('owner.json').pid;
-  try{process.kill(pid,0);throw Error('Already running');}catch(e){if(e.code!=='ESRCH')throw e;}
-  unlinkSync(db.file('owner.json'));
-}
-writeFileSync(db.file('owner.json'),JSON.stringify({pid:process.pid}),{flag:'wx'});
-process.on('exit',()=>{if(db.has('owner.json')&&db.read('owner.json').pid===process.pid)unlinkSync(db.file('owner.json'));});
+const unlock=lock(db);
+process.on('exit',unlock);
+const recorded=readOrQuarantine(db,'meta.json');
+if(recorded && hash(JSON.stringify(recorded))!==hash(JSON.stringify(meta)))throw Error('Run inputs changed');
 db.save('meta.json',meta);
 const get=name=>db.read(name+'.json');
 let opened=null;
 const crew=async()=>opened??=await openCrew(db);
 const valid=()=>get('control').decision.flat && get('before').decision.leak;
+const flagged=()=>get('scout').rows[0].lines;
+
+// What the Fixer may learn from a rejection: counts, plus the names and reasons of failed
+// visible scenarios. Held-out scenario names and outcomes stay with the Verifier.
+function lesson(attempt,proposal,verdict){
+  const l=verdict.lifecycle;
+  return {attempt,guard:proposal.source,line:proposal.line,
+    rejected:l?{visibleFailed:l.visibleFailed,heldoutFailed:l.heldoutFailed,
+      visible:l.results.filter(r=>r.visible&&!r.passed).map(r=>({id:r.id,failures:r.failures}))}:
+      {reason:verdict.reason??'verification failed'}};
+}
+
 const stages={
   scout:()=>{
     const result=scout();
-    if(!result.rows[0].lines.includes(3))throw Error('Scout could not locate the dispatch');
+    if(!result.rows[0].lines.length)throw Error('Scout could not locate the dispatch');
     db.save('eslint.json',result.rows.map(row=>({filePath:row.path,messages:row.messages})));
     return result;
   },
@@ -43,49 +53,96 @@ const stages={
   detective:async()=>{
     const data=packet(db,get('control'),get('before'),get('scout'));
     db.save('packet.json',data);
-    if(!valid())return {hypothesis:'inconclusive'};
-    return detective(await crew(),db,()=>investigate(db,data,live,evaluateSpendBudget));
+    if(!valid())return {schema:3,hypothesis:'inconclusive',decision:'abstain',confidence:'uncertain',origin:'measurements'};
+    return detective(await crew(),db,ctx=>investigate(scoped(db,'detective'),data,live,evaluateSpendBudget,{signal:ctx.signal}));
   },
+  // The Fixer and the Verifier take turns: each candidate is verified before another is asked
+  // for, and the Fixer learns only what a rejection lets it learn. At most plan.maxAttempts.
   fixer:async()=>{
     if(!valid())return {mode:'inconclusive'};
-    const result=await fixer(await crew(),db,()=>fix(db,get('packet'),get('detective'),live,evaluateSpendBudget));
-    if(result.source){
-      db.save('candidate.js',patch(result.source).next);
+    const decision=get('detective');
+    if(decision.decision&&decision.decision!=='repair')
+      return {mode:'not attempted',reason:'The Detective abstained ('+decision.hypothesis+', '+decision.confidence+')',attempts:[]};
+    const history=[],attempts=[];
+    const limit=live?plan.maxAttempts:1;
+    for(let attempt=1;attempt<=limit;attempt++){
+      let proposal=readOrQuarantine(db,'proposal-'+attempt+'.json');
+      if(!proposal){
+        try{
+          proposal=await fixer(await crew(),db,ctx=>propose(scoped(db,'fixer'),attempt,
+            {evidence:get('packet'),detective:decision,flagged:flagged(),history},live,evaluateSpendBudget,{signal:ctx.signal}),{attempt});
+        }catch(error){
+          const rejected=db.has('try'+attempt+'.rejected.json')?db.read('try'+attempt+'.rejected.json').reason:null;
+          proposal={mode:'unusable',attempt,reason:rejected??String(error.message??error).slice(0,160)};
+        }
+        db.save('proposal-'+attempt+'.json',proposal);
+      }
+      attempts.push({attempt,mode:proposal.mode,source:proposal.source??null,reason:proposal.reason??null});
+      if(proposal.mode==='abstained')return {mode:'abstained',reason:proposal.reason,attempt,attempts};
+      if(!proposal.source){
+        history.push({attempt,rejected:{reason:'output did not pass the checker: '+proposal.reason}});
+        if(proposal.reason==='Model request cap reached'||proposal.reason==='Run budget exhausted')break;
+        continue;
+      }
+      const {next}=patch(proposal.source,proposal.line);
+      db.save('staged.json',proposal);
+      db.save('candidate-'+attempt+'.js',next);
+      db.save('candidate.js',next);
       db.event('fixer','candidate staged');
-      await new Promise(resolve=>setTimeout(resolve,300));
+      await sleep(300);
+      let verdict=readOrQuarantine(db,'verify-'+attempt+'.json');
+      if(!verdict){
+        const checked=await verifier(await crew(),db,id,{attempt});
+        verdict={schema:3,attempt,passed:checked.passed,reason:checked.report?.reason??null,
+          checks:checked.report?.checks??[],lifecycle:checked.report?.lifecycle??null,
+          promotions:checked.receipt.promotions,receipts:checked.receipt.receipts};
+        db.save('verify-'+attempt+'.json',verdict);
+      }
+      attempts.at(-1).verified=verdict.passed;
+      if(verdict.passed)return {...proposal,attempt,verified:true,verification:'verify-'+attempt+'.json',attempts,history};
+      db.event('verifier','rejected candidate '+attempt);
+      history.push(lesson(attempt,proposal,verdict));
     }
-    return result;
+    return {mode:'found, not fixed',attempts,history};
   },
   after:async()=>{
     const candidate=get('fixer');
-    if(!candidate.source)return {skipped:true};
-    await verifier(await crew(),db,id);
+    if(!candidate.source||!candidate.verified)return {skipped:true};
     if(candidate.candidate!==hash(readFileSync(db.file('candidate.js'))))throw Error('Patch changed');
     return measure(db,'after',profile,candidate.source);
   },
   handoff:()=>{
     const candidate=get('fixer');
-    const accepted=valid()&&get('after').decision?.flat===true&&candidate.oldPass===false&&candidate.newPass;
-    const receipt={id,schema:2,status:accepted?'human review':valid()?'found, not fixed':'inconclusive',
-      source:candidate.source,revision:meta.revision,merge:false,candidate:candidate.candidate};
+    const accepted=valid()&&get('after').decision?.flat===true&&candidate.verified===true&&
+      candidate.oldPass===false&&candidate.newPass===true;
+    // The receipt binds the decision to the exact evidence it rests on.
+    const files=['meta.json','packet.json','detective.json','fixer.json','staged.json','control.json','before.json',
+      'after.json','candidate.js',...(candidate.verification?[candidate.verification]:[])];
+    const inputs=Object.fromEntries(files.filter(f=>db.has(f)).map(f=>[f,hash(readFileSync(db.file(f)))]));
+    const body={id,schema:3,status:accepted?'human review':valid()?'found, not fixed':'inconclusive',
+      reason:accepted?null:candidate.reason??candidate.mode??null,
+      source:candidate.source,line:candidate.line??null,revision:meta.revision,merge:false,
+      candidate:candidate.candidate,inputs};
+    const receipt={...body,digest:hash(JSON.stringify(body))};
     db.save('approval.json',receipt);
-    const lines=samples(db,get('before'));
-    const last=lines.at(-1);
-    db.save('sonar-external.json',{rules:[{id:'SB001',name:'Resource retention in proxy middleware',
-      description:'Measured queue growth with a healthy upstream',engineId:'slow-burn',cleanCodeAttribute:'LOGICAL',
-      impacts:[{softwareQuality:'RELIABILITY',severity:'HIGH'}]}],
-      issues:valid()?[{ruleId:'SB001',primaryLocation:{filePath:'fixtures/forward.js',
-        textRange:{startLine:3},message:'Busy slots '+last.busy+', queue '+last.peak+' in the local regression fixture'}}]:[]});
+    const exports=sonarExports({finding:valid(),scout:get('scout'),eslint:db.read('eslint.json')});
+    db.save('sonar-external.json',exports.external);
+    db.save('sonar-eslint.json',exports.eslint);
     render(db);
     return receipt;
   }
 };
+
 const tools=new ToolRegistry();
+let stageFailed=false;
 const names=Object.keys(stages);
 for(const name of names){
   tools.register(tool({name,description:'Run '+name,inputSchema:{},annotations:{idempotent:true},
     execute:async()=>{
-      if(db.has(name+'.json'))return get(name);
+      // A finished stage is never redone. A stage file a crash left unreadable is moved aside
+      // and the stage runs again; a measurement stage then starts a new, separate segment.
+      const done=readOrQuarantine(db,name+'.json');
+      if(done)return done;
       db.event(name,'start');
       try{
         const result=await stages[name]();
@@ -93,6 +150,7 @@ for(const name of names){
         db.event(name,'complete');
         return result;
       }catch(error){
+        stageFailed=true;
         db.event(name,'stopped '+error.message.slice(0,140));
         throw error;
       }
@@ -101,21 +159,39 @@ for(const name of names){
 const workflow=defineWorkflow({id:'resource-proof-v2',name:'Slow Burn',
   steps:[inputStep(),...names.map(n=>toolStep(n,n,{arguments:{},timeoutMs:10000000})),
     outputStep('final',{inputFrom:'nodes.handoff.content'})]}).workflow;
-const runner=new AgentWorkflowRunner({
-  runtime:new OmegaRuntime({tools,providers:new ProviderRegistry()}),agents:[],
-  journal:workflowRunStoreToolJournal(new FileWorkflowRunStore(db.file('omega.json')),id),
-  onEvent(e){
-    if(e.kind==='workflow.checkpointed')db.save('checkpoint.json',e.checkpoint);
-    appendFileSync(db.file('omega-trace.jsonl'),JSON.stringify({at:new Date().toISOString(),
-      kind:e.kind,node:e.nodeId,step:e.checkpoint?.superstep})+'\n',{flush:true});
-  }
-});
+function runner(){
+  return new AgentWorkflowRunner({
+    runtime:new OmegaRuntime({tools,providers:new ProviderRegistry()}),agents:[],
+    journal:workflowRunStoreToolJournal(new FileWorkflowRunStore(db.file('omega.json')),id),
+    onEvent(e){
+      if(e.kind==='workflow.checkpointed')db.save('checkpoint.json',e.checkpoint);
+      appendFileSync(db.file('omega-trace.jsonl'),JSON.stringify({at:new Date().toISOString(),
+        kind:e.kind,node:e.nodeId,step:e.checkpoint?.superstep})+'\n',{flush:true});
+    }
+  });
+}
+// The stage files are the source of truth; Omega's checkpoint and journal only save work.
+// When either cannot be used, both are moved aside and the workflow starts again from the top,
+// which replays every finished stage from its file without redoing it.
+function quarantineWorkflow(reason){
+  for(const name of ['checkpoint.json','omega.json'])
+    if(existsSync(db.file(name)))renameSync(db.file(name),db.file(name+'.corrupt-'+Date.now()));
+  db.event('recovery','workflow state unusable ('+reason.slice(0,100)+'), restarting from stage files');
+}
 if(!db.has('handoff.json')){
-  const cp=db.has('checkpoint.json')&&get('checkpoint');
+  const cp=readOrQuarantine(db,'checkpoint.json');
   db.event('omega',cp?'resume':'start');
   try{
-    if(cp)await runner.resume(workflow,{input:cp.state.input},{checkpoint:cp});
-    else await runner.run(workflow,{input:{id}});
+    if(cp){
+      try{await runner().resume(workflow,{input:cp.state.input},{checkpoint:cp});}
+      catch(error){
+        // A stage that failed is a real failure, reported as such. Only an error from the
+        // workflow state itself (an unreadable journal or a checkpoint it rejects) restarts.
+        if(stageFailed||db.has('handoff.json'))throw error;
+        quarantineWorkflow(String(error.message??error));
+        await runner().run(workflow,{input:{id}});
+      }
+    }else await runner().run(workflow,{input:{id}});
   }finally{
     if(opened){ledger(opened,db);await opened.close();}
   }

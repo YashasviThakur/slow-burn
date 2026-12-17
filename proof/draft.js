@@ -57,7 +57,7 @@ export async function draft(db,call=api,{ready=markReady,gate={}}={}){
     db.read('fixer.json').mode!=='Tirion'||meta.revision!==git('rev-parse','HEAD')||git('status','--porcelain')){
     throw Error('Only an unchanged, clean, live and verified run can create a draft');
   }
-  const {change,next}=patch(approval.source);
+  const {change,next}=patch(approval.source,approval.line??undefined);
   const file='example/forward.js';
   const current=hash(readFileSync(file,'utf8').replaceAll('\r\n','\n'));
   // Bind the candidate to the approval before any shortcut, so a stale or

@@ -4,13 +4,15 @@ import {once} from 'node:events';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {createProxyServer} from 'httpxy';
 import {forward} from '../fixtures/forward.js';
-import {compileGuard} from '../src/repair.js';
+import {parseGuard,guarded} from './grammar.js';
 import {plan} from './store.js';
 import {meter} from './metrics.js';
 
 const [profile,source]=process.argv.slice(2);
 const slots=plan.profiles[profile].slots;
-const dispatch=source?compileGuard(source):forward;
+// The candidate is the parsed guard tree in front of the frozen dispatch, which is exactly
+// what the inserted line does. Model text is never evaluated.
+const dispatch=source?guarded(parseGuard(source),forward):forward;
 const metrics=meter();
 const agent=new http.Agent({keepAlive:true,maxSockets:slots});
 const proxy=createProxyServer({});
