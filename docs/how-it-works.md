@@ -198,10 +198,8 @@ demonstrated end to end.
 ## Live investigation and repair
 
 Run `node src/cli.js case01 live` with a configured Tirion installation
-(paths are resolved in `src/binaries.js` — on Windows it currently expects
-`D:/SlowBurnTools/tirion/tirion.exe`; on macOS/Linux it looks in `/usr/bin`,
-`/usr/local/bin` and `/opt/homebrew/bin`. Adjust that file if your install
-lives elsewhere).
+(`src/binaries.js` checks `SLOW_BURN_TIRION` first, then the usual install
+folders, then the absolute entries on PATH).
 
 This uses two model turns. Omega measures the failure and the capacity
 control, sends the counts to a Tirion investigator, then sends the diagnosis
@@ -278,7 +276,7 @@ src/
 ├── review.js     # read-only review check for a finished run
 ├── report.js     # Morning Report generation
 ├── report.html   # interactive report template
-└── binaries.js   # explicit paths for git / gh / tirion
+└── binaries.js   # absolute paths for git / gh / tirion (override, install folders, PATH)
 test/             # node --test suite, including the recovery drill
 assets/           # README animation
 runs/             # generated evidence (git-ignored, never auto-pushed)
@@ -307,8 +305,8 @@ runs/             # generated evidence (git-ignored, never auto-pushed)
   unattended run.
 - Endurance windows are repeated isolated trials, not one continuous
   six-hour pool.
-- Tirion binary paths are explicit per platform (see `src/binaries.js`) and
-  may need adjusting on a new machine.
+- Executables are always resolved to absolute paths; set `SLOW_BURN_TIRION`,
+  `SLOW_BURN_GH` or `SLOW_BURN_GIT` when an install is somewhere unusual.
 
 ## Troubleshooting
 
@@ -316,7 +314,7 @@ runs/             # generated evidence (git-ignored, never auto-pushed)
 | --- | --- | --- |
 | Results don't change after editing code | Finished stages are cached under the run name | Use a new run name |
 | Run won't resume / inputs rejected | Prior summary hashes don't match changed inputs | Investigate, then start a new name |
-| `Missing supported installation of tirion` | Tirion not at an expected path | Install Tirion or update `src/binaries.js` |
+| `Missing supported installation of tirion` | Tirion not on PATH or in a usual install folder | Install Tirion or set `SLOW_BURN_TIRION` to its absolute path |
 | Review stays "on hold" | Missing revision, stale analysis, or neutral Sonar check | Wait for main analysis at the measured commit; use a new name per revision |
 | Night run stops early | Machine slept or lost power | Run on AC power with sleep disabled; resume with the same name and flags |
 | Two processes, same run name | One process per name is required | Stop the duplicate before resuming |

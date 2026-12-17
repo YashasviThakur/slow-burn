@@ -4,7 +4,7 @@ A proxy can stop serving healthy requests while its upstream still works. Slow B
 
 ## Run a judge replay
 
-Use Node 26.2.0, Git and npm. On Windows Git is expected under Program Files. Dependencies include the two dev fixtures. From a clean checkout run:
+Use Node 24 or newer, Git and npm. The night profile refuses anything but Node 26.2.0, the version the evidence was recorded on, and every run records the Node version in its meta.json. Git, gh and Tirion are found in the usual install folders or on PATH; set SLOW_BURN_GIT, SLOW_BURN_GH or SLOW_BURN_TIRION to an absolute path to choose one. Dependencies include the two dev fixtures. From a clean checkout run:
 
     npm ci --ignore-scripts
     npm run proof -- judge01
@@ -12,7 +12,7 @@ Use Node 26.2.0, Git and npm. On Windows Git is expected under Program Files. De
 
 Open runs/judge01/morning.html. This is an accelerated six-slot, three-arm replay with a recorded guard. Allow about a minute after installation. No credentials required. Change the name to collect fresh evidence. See [the one-page report](../evidence/Morning-Report.pdf), [recorded fallback](../evidence/morning.html) and [measurement protocol](../proof/protocol.md).
 
-For the live path, configure the ChatGPT provider in Tirion and see src/binaries.js for executable locations. Use one run at a time.
+For the live path, configure the ChatGPT provider in Tirion and set SLOW_BURN_TIRION if Tirion is not on PATH. Use one run at a time.
 
     npm run proof -- demo01 --live
     npm run drill:fixer

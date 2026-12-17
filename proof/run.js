@@ -14,7 +14,7 @@ const id=args[0]??'mini-'+Date.now();
 const live=args.includes('--live');
 const profile=args.includes('--night')?'night':'mini';
 const db=store(id);
-const meta={...environment(),id,profile,live,policy:plan.profiles[profile],seed:plan.seed};
+const meta={...environment(profile),id,profile,live,policy:plan.profiles[profile],seed:plan.seed};
 if(!global.gc)throw Error('Use npm run proof -- name');
 if(profile==='night'&&(!live||meta.dirty))throw Error('Night requires --live and a clean checkout');
 if(db.has('meta.json') && hash(JSON.stringify(db.read('meta.json')))!==hash(JSON.stringify(meta)))throw Error('Run inputs changed');
