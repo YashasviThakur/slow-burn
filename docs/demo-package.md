@@ -3,10 +3,14 @@
 > **Status: draft, do not publish yet.** Nothing in this file has been posted.
 > Before recording or posting, update the bracketed items: `[REPO URL]`,
 > `[DEMO VIDEO URL]`, and — **only if it has actually been measured** — the
-> 6-hour night-run result. As of 17 Dec 2026 the repo is private and the
-> logged 6-hour unattended run is planned for 19 Dec, **not done**. Every
-> number below is from the recorded accelerated run `proof03` unless a shot
-> is explicitly labelled live or overnight.
+> 256-slot night-run result. As of 18 Dec 2026 the repo is private, the
+> 256-slot night run (`night01`) has **not run** (paused, awaiting approval),
+> and a separate **four-slot guarded endurance run** (`shift01`: 36 windows,
+> 4,320 / 4,320 probes, 6 h 10 m, longest probe gap 18.59 s; re-check with
+> `npm run verify:shift`) is committed in `evidence/shift01/`. That run is
+> endurance evidence, not the leak experiment; never describe it as the night.
+> Every other number below is from the recorded accelerated run `proof03`
+> unless a shot is explicitly labelled live or overnight.
 
 **One-line pitch:** Some bugs only show up after hours — Slow Burn leaves an
 Omega crew soaking a real proxy overnight, lets Tirion propose a constrained
@@ -60,7 +64,7 @@ screen. If a live Tirion turn stalls during recording, cut to the recorded
 | 8 | One-line diff + draft PR #1 | PR #1 `[confirm still draft/open]` | "Draft only · human decides" | `example/forward.js` vs `fixtures/forward.js` |
 | 9 | Kill mid-Fixer, resume, one reservation/one handoff | `npm run drill:fixer` / `evidence/crash-drill.jsonl` | "Recorded drill — separate run, not spliced" | `assets/pull-the-plug.svg` + trace excerpt |
 | 10 | Morning Report scroll: verdict → arms → crew → limits | `evidence/morning-report.html` sample | "Sample from `proof03`" | `evidence/morning.html` |
-| 11 | Preflight 256 slots; night command; status card | `npm run preflight -- fill01` | "6 h run: `[planned 19 Dec / measured — pick truthfully]`" | README status section |
+| 11 | Preflight 256 slots; night command; status card | `npm run preflight -- fill01` | "Endurance: 36 windows, 4,320 probes, 6 h 10 m (`evidence/shift01`) · 256-slot night: `[measured result / not run — pick truthfully]`" | README status section |
 | 12 | End card: repo URL, quick-start command, MIT | — | "`npm run proof -- judge01` — under 5 min, no tokens" | — |
 
 **Recording checklist:** fresh checkout dry run first; terminal font ≥ 16 pt;
@@ -105,8 +109,10 @@ it live with Tirion.
 
 Honest limits: this is evidence-based repair of a known, reporter-diagnosed
 issue, not independent discovery; the accelerated profile is not the
-overnight run `[UPDATE after the 19 Dec 6-hour run: replace with measured
-256-slot results, or state plainly if it did not complete]`; the SonarQube
+overnight run `[UPDATE after night01: replace with measured 256-slot
+results, or state plainly if it was inconclusive or did not complete]`; the
+four-slot endurance run in `evidence/shift01` soaks the guarded proxy and
+does not test the leak; the SonarQube
 external-issue import (SB001 + Scout report) is prepared but has never run
 and does not feed the gate — the working gate is automatic analysis bound to
 the exact commit.
@@ -208,9 +214,13 @@ pattern, would directly help tools like this one.
    a registered protocol (`proof/protocol.md`): same arms, seed and decision
    rules, 6 slots/~1.1 s cycles instead of 256/30 s. We label it accelerated
    everywhere and never as the overnight result.
-3. **Where is the 6-hour unattended run?** `[As of 17 Dec: planned 19 Dec,
-   not yet demonstrated — update truthfully.]` The mini proof, drills and
-   preflight are done; we won't claim the night until its evidence folder
+3. **Where is the 6-hour unattended run?** Two different things. Done: a
+   four-slot guarded endurance run, 36 windows and 4,320 / 4,320 probes in
+   6 h 10 m, with per-window hashes (`npm run verify:shift`); it shows the
+   guarded proxy stays healthy, not that agents worked for six hours. Not
+   done as of 18 Dec: the 256-slot control / original / repaired night
+   `[update truthfully after night01]`. The preflight filled all 256 slots
+   with a queue of 35; we won't claim the night until its evidence folder
    exists.
 4. **Why should I believe the queue numbers?** Raw per-cycle JSONL for all
    three arms is committed in `evidence/`, with seed, Node version, lockfile

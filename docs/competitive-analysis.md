@@ -1,7 +1,7 @@
 # Night Shift — Competitive Analysis for Slow Burn
 
 **Snapshot:** 17 Dec 2026, ~23:40 IST (end of Day 1 of 7). Submissions close 23 Dec 2026, 11:59 PM IST.
-**Slow Burn baseline:** httpxy socket-pool exhaustion regression lab; Omega-checkpointed crew; Tirion investigator→fixer handoff with tools disabled + strict parser; independent verifier; SonarQube Cloud exact-revision gate; Morning Report; committed three-arm evidence. Still private; no logged 6-hour unattended shift yet (planned 19 Dec 21:00 IST).
+**Slow Burn baseline:** httpxy socket-pool exhaustion regression lab; Omega-checkpointed crew; Tirion investigator→fixer handoff with tools disabled + strict parser; independent verifier; SonarQube Cloud exact-revision gate; Morning Report; committed three-arm evidence. Status 18 Dec: still private; a four-slot guarded endurance run is logged (`evidence/shift01`, 36 windows, 4,320 probes, 6 h 10 m) but the 256-slot night run has not run.
 
 > **Headline finding:** The field is already large and, at the top, already *finished-looking*. Three competitors claim a verified 6+ hour run on Day 1, one already has a demo video committed, and one (Interleave) occupies almost Slow Burn's exact conceptual niche — deterministic concurrency fuzzing with a Tirion patch crew. Slow Burn's three-arm controlled evidence and tools-disabled fixer remain genuinely differentiating, but only if the 6-hour log, public repo, and passing SonarQube Cloud gate land. Without those, Slow Burn does not qualify at all, let alone win.
 
@@ -113,7 +113,7 @@ Night Audit (mutation + SonarQube on the day's merge lines, gatekeeper merge pol
 
 ## 6. What competitors do better than Slow Burn (today)
 
-1. **They are public and qualified.** Three have 6h logs; several have live Cloud gates/badges; one has a demo video. Slow Burn is private with the 6h run still planned — currently scoring zero on qualification.
+1. **They are public and qualified.** Three have 6h logs; several have live Cloud gates/badges; one has a demo video. Slow Burn (18 Dec) is private, has a logged four-slot endurance run but no 256-slot night result and no demo video — still failing qualification until it is public with a video.
 2. **Judge-runnable verification:** `npm run verify -- runs/shift-v2`, offline pull-plug scripts needing no tokens (Break It), checksums in CI (Dawn Ledger).
 3. **Negative controls:** gate-hold run (Next Tuesday), "absent (unverified)" semantics (Dawn Ledger), refused/escalated buckets (Interleave, Landing Crew).
 4. **Native Omega vocabulary:** Recipes 52/59, durable journal/mailbox/proof-receipt stores, negative learning.
@@ -124,7 +124,7 @@ Night Audit (mutation + SonarQube on the day's merge lines, gatekeeper merge pol
 
 **Qualification first (non-negotiable, in order):**
 1. Make the repo public and get the SonarQube Cloud gate passing on `main` *before* the 6h run, so the run's log can reference the exact gated revision (Dawn Ledger's local-SonarQube gap is the cautionary tale).
-2. Run the 6h shift on 19 Dec as planned; commit the log with timestamps, heartbeat gaps, and the revision SHA. Add a paired SIGKILL pull-plug run on the same revision (Next Tuesday pattern) — judges re-run this for finalists, so also ship a no-token `verify`/pull-plug script a judge can run in 5 minutes.
+2. (18 Dec: the four-slot endurance log is committed in `evidence/shift01`; the 256-slot night is still to run.) Run the night; commit the log with timestamps, heartbeat gaps, and the revision SHA. Add a paired SIGKILL pull-plug run on the same revision (Next Tuesday pattern) — judges re-run this for finalists, so also ship a no-token `verify`/pull-plug script a judge can run in 5 minutes.
 3. Demo ≤3 min: Tirion building (real footage), crew working, pull-plug, Morning Report. Dawn Ledger already has an MP4; don't be the finalist without one.
 
 **Differentiation (where the points are):**

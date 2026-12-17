@@ -2,3 +2,4 @@
 *.jsonl text eol=lf
 *.js text eol=lf
 package-lock.json text eol=lf
+evidence/shift01/** -text

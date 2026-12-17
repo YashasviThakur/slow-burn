@@ -144,8 +144,8 @@ evidence folder. Review it, then commit. For any other run:
   fix space is deliberately constrained to response-lifecycle predicates.
 - **Accelerated ≠ overnight.** `proof03` is six slots at ~1.1 s cycles. The
   256-slot, 30 s-cycle night profile is the same protocol at real scale —
-  and its logged 6-hour unattended run is **still to be demonstrated**
-  (planned 19 Dec; see status). We will not label the mini run as the night.
+  and the full 256-slot night run is **still to be demonstrated**
+  (the separate four-slot endurance run in [`evidence/shift01/`](evidence/shift01/) is not that experiment). We will not label the mini run as the night.
 - **Assumptions that matter.** The local upstream keeps idle connections
   open (60 s mini / 3 h night); stock keepalive can release slots before
   saturation. A 450 ms client deadline bounds the claim — a bounded timeout
@@ -176,12 +176,15 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 - 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The pull requests were prepared with Claude Code; the commits on main are authored under the repository owner's account.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
-## 📍 Status (17 Dec 2026)
+## 📍 Status (18 Dec 2026)
 
-✅ Three-arm proof (`proof03`, recorded above) · offline mini proof in tests ·
-kill-and-resume drills · live Tirion diagnosis and guard · Sonar gate check ·
-draft PR flow ([PR #1](https://github.com/YashasviThakur/slow-burn/pull/1), one line, human review)
-⏳ Logged 6-hour unattended night run (planned 19 Dec) · public repo · demo video
+✅ Three-arm proof (`proof03`, recorded above) · offline mini proof in tests · kill-and-resume drills ·
+live Tirion diagnosis and guard · Sonar gate check · draft PR flow ([PR #1](https://github.com/YashasviThakur/slow-burn/pull/1), one line, human review) ·
+**original four-slot endurance run: 36 windows, 4,320 / 4,320 probes passed, 6 h 10 m, longest gap between probes 18.59 s** —
+raw log and per-window hashes in [`evidence/shift01/`](evidence/shift01/), re-checkable with `npm run verify:shift`
+(this run soaks the *guarded* proxy; it is endurance evidence, not the leak experiment) ·
+256-slot preflight passed (256 busy, queue 35)
+⏳ The 256-slot control / original / repaired night run (not yet run) · demo video · public repo
 
 <div align="center">
 
