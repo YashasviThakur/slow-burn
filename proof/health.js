@@ -1,7 +1,7 @@
 // Read-only health check for a run in progress: npm run health -- <id>
 // It never touches the run's files or process. Exit 0 healthy or finished, 1 needs attention.
 import {existsSync,readFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {join,resolve,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {root,plan} from './store.js';
 
@@ -31,9 +31,12 @@ export function health(dir,now=Date.now(),alive=pid=>{try{process.kill(pid,0);re
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const id=process.argv[2];
-  if(!id||!/^[a-z0-9_-]{1,50}$/i.test(id)){console.error('Usage: npm run health -- <run id>');process.exit(2);}
-  const report=health(join(root,'runs',id));
+  // The id names a folder directly under runs/ and nothing else.
+  const id=process.argv[2]??'';
+  const runs=resolve(root,'runs');
+  const dir=resolve(runs,id);
+  if(!/^[a-z0-9_-]{1,50}$/i.test(id)||!dir.startsWith(runs+sep)){console.error('Usage: npm run health -- <run id>');process.exit(2);}
+  const report=health(dir);
   console.log(JSON.stringify(report,null,2));
   process.exitCode=report.ok?0:1;
 }

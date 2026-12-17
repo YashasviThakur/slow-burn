@@ -78,7 +78,7 @@ export function enumerate(maxLiterals=2){
   const add=terms=>{
     const canonical=render(terms);
     try{parseGuard(canonical);}catch{return;}
-    const key=terms.map(t=>t.map(l=>(l.negated?'!':'')+l.field).sort().join('&')).sort().join('|');
+    const key=terms.map(t=>t.map(l=>(l.negated?'!':'')+l.field).sort((a,b)=>a.localeCompare(b)).join('&')).sort((a,b)=>a.localeCompare(b)).join('|');
     if(seen.has(key))return;
     seen.add(key);out.push(canonical);
   };

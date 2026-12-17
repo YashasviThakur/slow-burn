@@ -40,7 +40,7 @@ export function checkRank(text){
   let value;
   try{value=JSON.parse(text);}catch{throw Error('Rank must be JSON');}
   const keys=['confidence','evidence','ranking'];
-  if(!value||typeof value!=='object'||Object.keys(value).sort().join()!==keys.join())throw Error('Rank must be {ranking,evidence,confidence}');
+  if(!value||typeof value!=='object'||Object.keys(value).sort((x,y)=>x.localeCompare(y)).join()!==keys.join())throw Error('Rank must be {ranking,evidence,confidence}');
   if(!Array.isArray(value.ranking)||!value.ranking.length||value.ranking.length>HYPOTHESES.length||
     !value.ranking.every(h=>HYPOTHESES.includes(h))||new Set(value.ranking).size!==value.ranking.length)
     throw Error('Ranking must list distinct hypotheses');
