@@ -1,0 +1,74 @@
+# Controlled experiment: do the imported reports change the quality gate?
+# Four analyses of the same commit, one change each (see proof/sonar-experiment.js):
+# baseline (no reports), eslint (Scout only), sb001 (measured issue only), both.
+# Runs only by hand, only against the separate CI project, and does nothing until the same
+# three settings as sonar-import.yml exist. The main project's automatic analysis is untouched.
+name: Sonar gate experiment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonar-experiment
+  cancel-in-progress: false
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # Only whether the token exists is visible job-wide. The token itself is given to the
+      # scanner (and the experiment's read-back) step alone.
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+      SONAR_CI_PROJECT: ${{ vars.SONAR_CI_PROJECT }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+    steps:
+      - name: Not set up yet
+        if: env.HAS_SONAR_TOKEN != 'true' || env.SONAR_CI_PROJECT == '' || env.SONAR_ORGANIZATION == ''
+        run: echo "Experiment is off. Add SONAR_TOKEN, SONAR_CI_PROJECT and SONAR_ORGANIZATION (docs/sonar-import.md)."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        with:
+          node-version-file: .nvmrc
+
+      - name: Fresh mini proof
+        if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        run: |
+          npm ci --ignore-scripts
+          npm install --no-save --ignore-scripts @sonar/scan@5.1.0
+          npm run proof -- sonar-ci
+
+      - name: Four analyses, one change each
+        if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          for arm in baseline eslint sb001 both; do
+            node proof/sonar-experiment.js prepare "$arm" sonar-ci
+            # The gate result is the measurement, so a failing gate must not stop the loop.
+            ./node_modules/.bin/sonar-scanner-npm \
+              -Dsonar.host.url=https://sonarcloud.io \
+              -Dsonar.projectKey="$SONAR_CI_PROJECT" \
+              -Dsonar.organization="$SONAR_ORGANIZATION" \
+              -Dsonar.sources=. \
+              -Dsonar.exclusions='node_modules/**,runs/**/*.jsonl,runs/**/crew/**' \
+              -Dsonar.eslint.reportPaths="runs/sonar-experiment/$arm/eslint.json" \
+              -Dsonar.externalIssuesReportPaths="runs/sonar-experiment/$arm/external.json" \
+              -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300 || echo "gate not passed for $arm"
+            node proof/sonar-experiment.js record "$arm"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always() && env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != ''
+        with:
+          name: sonar-experiment
+          path: runs/sonar-experiment/

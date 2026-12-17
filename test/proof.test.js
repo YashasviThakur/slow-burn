@@ -13,11 +13,14 @@ test('a fresh mini proof run reaches human review', {timeout:180000}, async t =>
   let output = '';
   p.stdout.on('data', data=>{ output += data; });
   const [code] = await once(p,'exit');
-  assert.equal(code, 0, output.slice(-2000));
   const read = name => JSON.parse(readFileSync('runs/'+id+'/'+name+'.json','utf8'));
-  assert.equal(read('control').decision.flat, true);
+  const arms = () => ['control','before','after'].map(arm=>{
+    try { const r = read(arm); return arm+' '+JSON.stringify({decision:r.decision,breaks:r.breaks}); } catch { return arm+' missing'; }
+  }).join('\n');
+  assert.equal(code, 0, output.slice(-2000)+'\n'+arms());
+  assert.equal(read('control').decision.flat, true, arms());
   assert.equal(read('before').decision.leak, true);
-  assert.equal(read('after').decision.flat, true);
+  assert.equal(read('after').decision.flat, true, arms());
   const fixer = read('fixer');
   assert.equal(fixer.oldPass, false);
   assert.equal(fixer.newPass, true);
