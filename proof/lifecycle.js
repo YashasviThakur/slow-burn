@@ -130,10 +130,10 @@ export function withDelay(dispatch,ms=40){
 // Verify a candidate. `app` is the application handler with the candidate applied; `guard`
 // is the parsed guard (for the captured-state checks). Returns counts the Fixer may see and
 // the full detail only the Verifier keeps.
-export async function verifyLifecycle(app,guard,{scenarios=SCENARIOS}={}){
+export async function verifyLifecycle(app,guard,{scenarios=SCENARIOS,states:withStates=true}={}){
   const results=[];
   for(const s of scenarios)results.push(await runScenario(app,s));
-  const states=await captureStates();
+  const states=withStates?await captureStates():{};
   const skip=predicateOf(guard);
   for(const [id,state] of Object.entries(states)){
     const did=skip(state.req,state.res);

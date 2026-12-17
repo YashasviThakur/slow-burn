@@ -147,6 +147,20 @@ export function workerEnv(env=process.env){
 
 const execute=promisify(execFile);
 export const LABELS=['detective','try1','try2','try3'];
+// One Tirion call with the run's fixed flags: no tools, one model request, bounded output and time.
+export async function tirion(prompt,{signal}={}){
+  const cwd=mkdtempSync(join(tmpdir(),'sb-evidence-'));
+  const {stdout}=await execute(binary('tirion'),[
+    '--build-provider-profile','chatgpt','--no-memory-auto-save','--deny-tool','*',
+    '--access','manual','--prompt-permission-mode','fail-on-ask','--max-model-requests','1',
+    '--max-output-tokens','1200','--timeout','60','--format','result-json','--prompt',prompt
+  ],{cwd,windowsHide:true,timeout:75000,maxBuffer:1500000,env:workerEnv(),signal});
+  const r=JSON.parse(stdout);
+  if(r.outcome?.status!=='completed'||!r.final_text)throw Error('Incomplete');
+  return {text:r.final_text.trim().slice(0,1500),model:r.effective_model,
+    micros:r.usage?.session?.estimated_usd_micros??null};
+}
+
 export async function turn(db,label,prompt,budget,{signal,check=checkProposal}={}){
   // Reserve before spawning. An uncertain call after a crash counts against the cap.
   const started=label+'.reserved.json',done=label+'.turn.json';
@@ -167,16 +181,7 @@ export async function turn(db,label,prompt,budget,{signal,check=checkProposal}={
   db.save(started,{at:new Date().toISOString(),promptHash:hash(prompt)});
   db.event(label,'Tirion launch reserved');
   try{
-    const cwd=mkdtempSync(join(tmpdir(),'sb-evidence-'));
-    const {stdout}=await execute(binary('tirion'),[
-      '--build-provider-profile','chatgpt','--no-memory-auto-save','--deny-tool','*',
-      '--access','manual','--prompt-permission-mode','fail-on-ask','--max-model-requests','1',
-      '--max-output-tokens','1200','--timeout','60','--format','result-json','--prompt',prompt
-    ],{cwd,windowsHide:true,timeout:75000,maxBuffer:1500000,env:workerEnv(),signal});
-    const r=JSON.parse(stdout);
-    if(r.outcome?.status!=='completed'||!r.final_text)throw Error('Incomplete');
-    const result={text:r.final_text.trim().slice(0,1500),model:r.effective_model,
-      micros:r.usage?.session?.estimated_usd_micros??null};
+    const result=await tirion(prompt,{signal});
     // Only structured non-secret responses are stored. Never persist CLI session details.
     db.save(label+'.usage.json',{micros:result.micros});
     check(result.text);
@@ -209,11 +214,11 @@ export async function investigate(db,evidence,live,budget,opts={}){
 export function numbered(text){
   return text.split('\n').map((l,i)=>String(i+1).padStart(3)+' | '+l).join('\n');
 }
-export function fixPrompt({evidence,detective,flagged,history=[]}){
+export function fixPrompt({evidence,detective,flagged,history=[],source=original()}){
   return 'You are the Fixer in an overnight reliability investigation of a Node.js proxy service. '+
     'The Detective concluded: '+JSON.stringify({hypothesis:detective.hypothesis,supporting:detective.supporting})+'. '+
     'Measurements from the control and original arms: '+JSON.stringify({control:evidence.control,original:evidence.original})+'. '+
-    'The application file, with line numbers:\n'+numbered(original())+'\n'+
+    'The application file, with line numbers:\n'+numbered(source)+'\n'+
     'A static scan flagged line(s) '+JSON.stringify(flagged)+'. '+
     'Propose a repair as ONE guard line inserted before a line of your choice. Grammar: if (CONDITION) return; '+
     'where CONDITION joins up to '+MAX_LITERALS+' conditions with || or && (no parentheses), each optionally negated with !, '+

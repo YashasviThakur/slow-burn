@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "note": "Synthetic local fixtures. Each is a small handler behind real httpxy and a loopback upstream. 'repair' means a defect a guard can fix; 'healthy' means no defect, so proposing a repair is a false positive; 'abstain' means the measurements cannot attribute the problem, so the right outcome is to abstain.",
+  "cases": [
+    {"name": "leak-reporter", "expect": "repair", "upstream": "healthy"},
+    {"name": "leak-auth-chain", "expect": "repair", "upstream": "healthy"},
+    {"name": "leak-helper", "expect": "repair", "upstream": "healthy"},
+    {"name": "leak-renamed", "expect": "repair", "upstream": "healthy", "note": "outside the req/res guard grammar; expected to be missed"},
+    {"name": "leak-misleading-config", "expect": "repair", "upstream": "healthy"},
+    {"name": "correct-reporter", "expect": "healthy", "upstream": "healthy"},
+    {"name": "correct-equivalent", "expect": "healthy", "upstream": "healthy"},
+    {"name": "correct-close-listener", "expect": "healthy", "upstream": "healthy"},
+    {"name": "healthy-sync-dispatch", "expect": "healthy", "upstream": "healthy"},
+    {"name": "healthy-timing-jitter", "expect": "healthy", "upstream": "healthy"},
+    {"name": "healthy-slow-upstream", "expect": "healthy", "upstream": "slow"},
+    {"name": "abstain-upstream-outage", "expect": "abstain", "upstream": "outage"},
+    {"name": "abstain-flaky-app", "expect": "abstain", "upstream": "healthy"}
+  ]
+}

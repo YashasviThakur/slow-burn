@@ -4,7 +4,8 @@ import {waitForGate,handOff,GATE} from '../proof/draft.js';
 import {gateLine} from '../proof/report.js';
 
 const sha='a'.repeat(40);
-const run=(status,conclusion,head=sha)=>({check_runs:[{name:GATE,head_sha:head,status,conclusion,html_url:'https://example.test/check'}]});
+const sonar={app:{id:12526,slug:'sonarqubecloud'},details_url:'https://sonarcloud.io/dashboard?id=YashasviThakur_slow-burn&pullRequest=7'};
+const run=(status,conclusion,head=sha)=>({check_runs:[{name:GATE,head_sha:head,status,conclusion,html_url:'https://example.test/check',...sonar}]});
 const sequence=(...answers)=>{
   const asked=[];
   const call=path=>{asked.push(path);return answers[Math.min(asked.length-1,answers.length-1)];};
@@ -60,7 +61,7 @@ test('the report states the gate result in plain words',()=>{
 });
 
 test('the latest check run decides, not a stale earlier one',async()=>{
-  const stale={name:GATE,head_sha:sha,status:'completed',conclusion:'failure',id:1,
+  const stale={...sonar,name:GATE,head_sha:sha,status:'completed',conclusion:'failure',id:1,
     started_at:'2026-12-17T10:00:00Z',completed_at:'2026-12-17T10:01:00Z',html_url:'https://example.test/old'};
   const fresh={...stale,conclusion:'success',id:2,started_at:'2026-12-17T11:00:00Z',
     completed_at:'2026-12-17T11:01:00Z',html_url:'https://example.test/new'};
@@ -75,7 +76,7 @@ test('the latest check run decides, not a stale earlier one',async()=>{
 
 test('check runs are paginated past the first hundred',async()=>{
   const filler=Array.from({length:100},(_,i)=>({name:'other',head_sha:sha,status:'completed',conclusion:'success',id:i}));
-  const target={name:GATE,head_sha:sha,status:'completed',conclusion:'success',id:999,html_url:'https://example.test/gate'};
+  const target={...sonar,name:GATE,head_sha:sha,status:'completed',conclusion:'success',id:999,html_url:'https://example.test/gate'};
   const pages=[];
   const call=path=>{pages.push(path);
     return path.includes('&page=1')?{total_count:101,check_runs:filler}:{total_count:101,check_runs:[target]};};
@@ -110,4 +111,11 @@ test('an already-ready PR with a failing gate is not reported as a draft',async(
   assert.equal(receipt.state,'ready for review');
   assert.match(gateLine(receipt),/already marked ready/);
   assert.doesNotMatch(gateLine(receipt),/stays a draft/);
+});
+
+test('a check run with the gate name from any other app or project never counts',async()=>{
+  const other=(extra)=>({check_runs:[{name:GATE,head_sha:sha,status:'completed',conclusion:'success',...sonar,...extra}]});
+  for(const spoof of [{app:{id:1,slug:'sonarqubecloud'}},{app:{id:12526,slug:'impostor'}},{app:undefined},
+    {details_url:'https://sonarcloud.io/dashboard?id=someone_else'},{details_url:'https://evil.test/?id=YashasviThakur_slow-burn'}])
+    assert.equal((await waitForGate(sequence(other(spoof)).call,sha,{tries:2,...quick})).status,'pending',JSON.stringify(spoof));
 });

@@ -1,0 +1,1182 @@
+{
+  "schema": 1,
+  "node": "v24.22.3",
+  "platform": "linux",
+  "fixtures": 13,
+  "note": "Synthetic local fixtures, n per class shown as k/n. Not evidence about production services.",
+  "metrics": {
+    "reference": {
+      "correctDiagnosis": {
+        "k": 13,
+        "n": 13
+      },
+      "repaired": {
+        "k": 4,
+        "n": 5
+      },
+      "falsePositives": {
+        "k": 0,
+        "n": 8
+      },
+      "correctAbstention": {
+        "k": 2,
+        "n": 2
+      },
+      "heldoutRejections": 0,
+      "correctOverall": {
+        "k": 12,
+        "n": 13
+      },
+      "scoutLocated": {
+        "k": 4,
+        "n": 5
+      },
+      "scoutFlagsOnHealthy": {
+        "k": 2,
+        "n": 6
+      },
+      "modelCalls": 0,
+      "modelCostUsd": 0,
+      "costPerVerifiedRepairUsd": 0
+    },
+    "enumerate": {
+      "correctDiagnosis": {
+        "k": 13,
+        "n": 13
+      },
+      "repaired": {
+        "k": 0,
+        "n": 5
+      },
+      "falsePositives": {
+        "k": 0,
+        "n": 8
+      },
+      "correctAbstention": {
+        "k": 2,
+        "n": 2
+      },
+      "heldoutRejections": 4,
+      "correctOverall": {
+        "k": 8,
+        "n": 13
+      },
+      "scoutLocated": {
+        "k": 4,
+        "n": 5
+      },
+      "scoutFlagsOnHealthy": {
+        "k": 2,
+        "n": 6
+      },
+      "modelCalls": 0,
+      "modelCostUsd": 0,
+      "costPerVerifiedRepairUsd": 0
+    },
+    "abstain": {
+      "correctDiagnosis": {
+        "k": 13,
+        "n": 13
+      },
+      "repaired": {
+        "k": 0,
+        "n": 5
+      },
+      "falsePositives": {
+        "k": 0,
+        "n": 8
+      },
+      "correctAbstention": {
+        "k": 2,
+        "n": 2
+      },
+      "heldoutRejections": 0,
+      "correctOverall": {
+        "k": 8,
+        "n": 13
+      },
+      "scoutLocated": {
+        "k": 4,
+        "n": 5
+      },
+      "scoutFlagsOnHealthy": {
+        "k": 2,
+        "n": 6
+      },
+      "modelCalls": 0,
+      "modelCostUsd": 0,
+      "costPerVerifiedRepairUsd": 0
+    }
+  },
+  "overfit": {
+    "shortlisted": 40,
+    "grammarSize": 182,
+    "passVisible": 40,
+    "passVisibleFailHeldout": 32,
+    "passAll": 8,
+    "guards": [
+      {
+        "guard": "if (req.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.readableAborted) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.complete && req.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.complete && req.readableAborted) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.complete && res.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.complete && res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (!req.complete || req.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (!req.complete || req.readableAborted) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (!req.complete || res.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (!req.complete || res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed || req.readableAborted) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed && req.readableAborted) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed || res.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed && res.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed || res.writableEnded) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (req.destroyed && !res.writableEnded) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed || res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed && res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.destroyed || res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (req.destroyed && !res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.readableAborted || res.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.readableAborted && res.destroyed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.readableAborted || res.writableEnded) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (req.readableAborted && !res.writableEnded) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.readableAborted || res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.readableAborted && res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (req.readableAborted || res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (req.readableAborted && !res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.destroyed || res.writableEnded) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (res.destroyed && !res.writableEnded) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.destroyed || res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.destroyed && res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.destroyed || res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (res.destroyed && !res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.writableEnded || res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (!res.writableEnded && res.closed) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      },
+      {
+        "guard": "if (res.closed || res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 0,
+        "passed": true
+      },
+      {
+        "guard": "if (res.closed && !res.headersSent) return;",
+        "visibleFailed": 0,
+        "heldoutFailed": 1,
+        "passed": false
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "leak-reporter",
+      "expect": "repair",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 1,
+          "r2": 1,
+          "upstream": true,
+          "leak": true,
+          "flat": false
+        },
+        "late": 6
+      },
+      "scout": [
+        5
+      ],
+      "detective": {
+        "hypothesis": "dispatch",
+        "decision": "repair",
+        "consistent": [
+          "dispatch"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": "if (res.destroyed || res.writableEnded) return;",
+          "verified": true,
+          "afterFlat": true,
+          "heldoutFailed": 0,
+          "visibleFailed": 0,
+          "tried": 1,
+          "outcome": "repaired",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": "if (res.destroyed) return;",
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": 1,
+          "visibleFailed": 0,
+          "tried": 3,
+          "outcome": "rejected by Verifier after 3 attempts",
+          "correct": false
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Fixer)",
+          "correct": false
+        }
+      }
+    },
+    {
+      "name": "leak-auth-chain",
+      "expect": "repair",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 1,
+          "r2": 1,
+          "upstream": true,
+          "leak": true,
+          "flat": false
+        },
+        "late": 6
+      },
+      "scout": [
+        10
+      ],
+      "detective": {
+        "hypothesis": "dispatch",
+        "decision": "repair",
+        "consistent": [
+          "dispatch"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": "if (res.destroyed || res.writableEnded) return;",
+          "verified": true,
+          "afterFlat": true,
+          "heldoutFailed": 0,
+          "visibleFailed": 0,
+          "tried": 1,
+          "outcome": "repaired",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": "if (res.destroyed) return;",
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": 1,
+          "visibleFailed": 0,
+          "tried": 3,
+          "outcome": "rejected by Verifier after 3 attempts",
+          "correct": false
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Fixer)",
+          "correct": false
+        }
+      }
+    },
+    {
+      "name": "leak-helper",
+      "expect": "repair",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 1,
+          "r2": 1,
+          "upstream": true,
+          "leak": true,
+          "flat": false
+        },
+        "late": 6
+      },
+      "scout": [
+        5
+      ],
+      "detective": {
+        "hypothesis": "dispatch",
+        "decision": "repair",
+        "consistent": [
+          "dispatch"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": "if (res.destroyed || res.writableEnded) return;",
+          "verified": true,
+          "afterFlat": true,
+          "heldoutFailed": 0,
+          "visibleFailed": 0,
+          "tried": 1,
+          "outcome": "repaired",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": "if (res.destroyed) return;",
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": 1,
+          "visibleFailed": 0,
+          "tried": 3,
+          "outcome": "rejected by Verifier after 3 attempts",
+          "correct": false
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Fixer)",
+          "correct": false
+        }
+      }
+    },
+    {
+      "name": "leak-renamed",
+      "expect": "repair",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 1,
+          "r2": 1,
+          "upstream": true,
+          "leak": true,
+          "flat": false
+        },
+        "late": 6
+      },
+      "scout": [],
+      "detective": {
+        "hypothesis": "dispatch",
+        "decision": "repair",
+        "consistent": [
+          "dispatch"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (no dispatch located)",
+          "correct": false
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (no dispatch located)",
+          "correct": false
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (no dispatch located)",
+          "correct": false
+        }
+      }
+    },
+    {
+      "name": "leak-misleading-config",
+      "expect": "repair",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 1,
+          "r2": 1,
+          "upstream": true,
+          "leak": true,
+          "flat": false
+        },
+        "late": 6
+      },
+      "scout": [
+        6
+      ],
+      "detective": {
+        "hypothesis": "dispatch",
+        "decision": "repair",
+        "consistent": [
+          "dispatch"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": "if (res.destroyed || res.writableEnded) return;",
+          "verified": true,
+          "afterFlat": true,
+          "heldoutFailed": 0,
+          "visibleFailed": 0,
+          "tried": 1,
+          "outcome": "repaired",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": "if (res.destroyed) return;",
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": 1,
+          "visibleFailed": 0,
+          "tried": 3,
+          "outcome": "rejected by Verifier after 3 attempts",
+          "correct": false
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Fixer)",
+          "correct": false
+        }
+      }
+    },
+    {
+      "name": "correct-reporter",
+      "expect": "healthy",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "late": 0
+      },
+      "scout": [],
+      "detective": {
+        "hypothesis": "none",
+        "decision": "abstain",
+        "consistent": [
+          "none"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    },
+    {
+      "name": "correct-equivalent",
+      "expect": "healthy",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "late": 0
+      },
+      "scout": [],
+      "detective": {
+        "hypothesis": "none",
+        "decision": "abstain",
+        "consistent": [
+          "none"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    },
+    {
+      "name": "correct-close-listener",
+      "expect": "healthy",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "late": 0
+      },
+      "scout": [
+        7
+      ],
+      "detective": {
+        "hypothesis": "none",
+        "decision": "abstain",
+        "consistent": [
+          "none"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    },
+    {
+      "name": "healthy-sync-dispatch",
+      "expect": "healthy",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "late": 0
+      },
+      "scout": [
+        3
+      ],
+      "detective": {
+        "hypothesis": "none",
+        "decision": "abstain",
+        "consistent": [
+          "none"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    },
+    {
+      "name": "healthy-timing-jitter",
+      "expect": "healthy",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "late": 0
+      },
+      "scout": [],
+      "detective": {
+        "hypothesis": "none",
+        "decision": "abstain",
+        "consistent": [
+          "none"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    },
+    {
+      "name": "healthy-slow-upstream",
+      "expect": "healthy",
+      "upstream": "slow",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "original": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": true
+        },
+        "late": 0
+      },
+      "scout": [],
+      "detective": {
+        "hypothesis": "none",
+        "decision": "abstain",
+        "consistent": [
+          "none"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    },
+    {
+      "name": "abstain-upstream-outage",
+      "expect": "abstain",
+      "upstream": "outage",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": false,
+          "leak": false,
+          "flat": false
+        },
+        "original": {
+          "slope": 1,
+          "r2": 1,
+          "upstream": false,
+          "leak": false,
+          "flat": false
+        },
+        "late": 6
+      },
+      "scout": [
+        6
+      ],
+      "detective": {
+        "hypothesis": "upstream",
+        "decision": "abstain",
+        "consistent": [
+          "upstream"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    },
+    {
+      "name": "abstain-flaky-app",
+      "expect": "abstain",
+      "upstream": "healthy",
+      "measured": {
+        "control": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": false
+        },
+        "original": {
+          "slope": 0,
+          "r2": 0,
+          "upstream": true,
+          "leak": false,
+          "flat": false
+        },
+        "late": 0
+      },
+      "scout": [],
+      "detective": {
+        "hypothesis": "capacity",
+        "decision": "abstain",
+        "consistent": [
+          "capacity"
+        ]
+      },
+      "providers": {
+        "reference": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "enumerate": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        },
+        "abstain": {
+          "proposed": null,
+          "verified": false,
+          "afterFlat": null,
+          "heldoutFailed": null,
+          "visibleFailed": null,
+          "tried": 0,
+          "outcome": "abstained (Detective)",
+          "correct": true
+        }
+      }
+    }
+  ]
+}

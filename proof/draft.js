@@ -7,6 +7,17 @@ import {render} from './report.js';
 
 const repo='YashasviThakur/slow-burn';
 export const GATE='SonarCloud Code Analysis';
+// Any GitHub App can publish a check run with this name. Only SonarQube Cloud's own app counts,
+// and only for this project (src/checks.js applies the same rule to main).
+export const SONAR_APP={id:12526,slug:'sonarqubecloud'};
+const PROJECT='YashasviThakur_slow-burn';
+export function isSonarRun(run,sha){
+  if(run.name!==GATE||run.head_sha!==sha||run.app?.id!==SONAR_APP.id||run.app?.slug!==SONAR_APP.slug)return false;
+  try{
+    const url=new URL(run.details_url??'');
+    return url.origin==='https://sonarcloud.io'&&url.searchParams.get('id')===PROJECT;
+  }catch{return false;}
+}
 function api(path,body){
   const response=execFileSync(binary('gh'),['api','repos/'+repo+path,...(body?['--method','POST','--input','-']:[])],
     {input:body?JSON.stringify(body):undefined,encoding:'utf8',timeout:30000});
@@ -27,7 +38,7 @@ async function checkRuns(call,sha){
   const all=[];
   for(let page=1;;page++){
     const data=call('/commits/'+sha+'/check-runs?check_name='+encodeURIComponent(GATE)+
-      '&per_page=100&page='+page);
+      '&app_id='+SONAR_APP.id+'&per_page=100&page='+page);
     const runs=data.check_runs??[];
     all.push(...runs);
     if(runs.length<100||all.length>=(data.total_count??all.length))return all;
@@ -37,7 +48,7 @@ export async function waitForGate(call,sha,{tries=45,every=20000,wait=pause}={})
   let lastError=null;
   for(let attempt=1;attempt<=tries;attempt++){
     try{
-      const runs=(await checkRuns(call,sha)).filter(item=>item.name===GATE&&item.head_sha===sha);
+      const runs=(await checkRuns(call,sha)).filter(item=>isSonarRun(item,sha));
       runs.sort((a,b)=>runTime(a)-runTime(b)||(a.id??0)-(b.id??0));
       const run=runs.at(-1);
       if(run?.status==='completed')
