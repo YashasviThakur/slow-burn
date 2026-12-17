@@ -14,6 +14,8 @@ Each finding says what was wrong, why it matters to an expert judge, and what th
 | 3 | **Agents did not own decisions.** The Detective's output was not used to decide anything, and the crew was a sequence of calls. | Fixed. The Detective decides repair or abstain from measured facts, and a model ranking that disagrees makes the run abstain (`contested`). The Fixer may abstain. The Verifier alone promotes. Each is an Omega society member with its own assignment, budget, memory scope and handoff record (`crew.json`). |
 | 4 | **Generalization claimed from one fixture.** | Fixed. 13 synthetic fixtures (5 leaks, 6 healthy, 2 unattributable) with k/n reported (`evidence/eval/README.md`). Still small and synthetic, and said so. |
 
+| 5a | **On Windows the proof stopped at the Detective, on `main` too.** Omega 1.5.0's local sandbox fsyncs a directory, which Windows refuses (EPERM), so no agent process could start. The preflight does not start the crew, so this would first show on the night. | Fixed. On Windows only, that one directory fsync is skipped. Found by the new Windows CI job. |
+
 ## P1: correctness and safety
 
 | # | Finding | Status |
