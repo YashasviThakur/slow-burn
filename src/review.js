@@ -1,3 +1,4 @@
+import {githubGate} from './checks.js';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -13,7 +14,7 @@ const revision=git('rev-parse','HEAD');
 let result={ok:false,reason:'Local proof missing, stale or dirty'};
 if(summary.confirmed && summary.revision===revision && !git('status','--porcelain')){
   try {
-    result=await gate(process.env.SONAR_PROJECT_KEY,revision,cloud);
+    result=process.env.SONAR_TOKEN ? await gate(process.env.SONAR_PROJECT_KEY ?? 'YashasviThakur_slow-burn',revision,cloud) : githubGate(revision);
   } catch(error) {
     result={ok:false,reason:error.message};
   }

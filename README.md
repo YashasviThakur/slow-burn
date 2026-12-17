@@ -51,3 +51,8 @@ Omega is running deterministic tools. Live Tirion authorship, SonarQube
 configuration and a logged unattended agent shift remain to be demonstrated.
 Use a separate isolated workspace for generated candidates. Never give a
 candidate worker the verifier, held-out trials, repository credentials or gate token.
+
+Without SONAR_TOKEN, review reads the GitHub check through an authenticated gh CLI.
+Only the SonarQube Cloud app on this project, main and the measured commit can
+approve. A neutral check or missing verdict keeps the report on hold.
+Tirion wrote test/guard.test.js in a tool-disabled session. Reviewed before execution.
