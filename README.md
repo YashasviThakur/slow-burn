@@ -83,6 +83,7 @@ Re-run the same command to resume after a crash. Use a new name after code chang
 
 - 🤖 **Tirion proposes, never grades itself.** Tools disabled, one predicate grammar, no generated code evaluated.
 - ✅ **Independent verifier.** The frozen `fixtures/forward.js` stays the "before" side; the candidate replays under fresh controls.
+- 👥 **A real Omega crew.** Detective, Fixer and a model-free Verifier run as Omega agent processes in a `night-shift` society, each with its own budget (a breach kills the process) and memory scope. The Verifier re-runs the frozen regression in a scratch copy, and Omega's ground-truth receipt must say `promote` before the candidate is measured. Receipts land in `runs/<id>/*.omega.json`.
 - 🚦 **SonarQube Cloud gate** must pass at the exact measured commit.
 - 👤 **Human decides.** Draft PRs only, no automatic merges.
 - 💸 **Capped spend.** At most four single-request turns, budget checked by Omega before each.

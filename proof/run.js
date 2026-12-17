@@ -1,4 +1,3 @@
-import {execFileSync} from 'node:child_process';
 import {AgentWorkflowRunner,FileWorkflowRunStore,workflowRunStoreToolJournal,OmegaRuntime,
   ProviderRegistry,ToolRegistry,defineWorkflow,inputStep,outputStep,tool,toolStep,evaluateSpendBudget} from '@future-agi/omega-core';
 import {appendFileSync,writeFileSync,readFileSync,unlinkSync} from 'node:fs';
@@ -8,6 +7,7 @@ import {measure} from './measure.js';
 import {packet,investigate,fix,patch,samples} from './fix.js';
 import {draft} from './draft.js';
 import {render} from './report.js';
+import {openCrew,detective,fixer,verifier,ledger} from './crew.js';
 
 const args=process.argv.slice(2);
 const id=args[0]??'mini-'+Date.now();
@@ -27,6 +27,8 @@ writeFileSync(db.file('owner.json'),JSON.stringify({pid:process.pid}),{flag:'wx'
 process.on('exit',()=>{if(db.has('owner.json')&&db.read('owner.json').pid===process.pid)unlinkSync(db.file('owner.json'));});
 db.save('meta.json',meta);
 const get=name=>db.read(name+'.json');
+let opened=null;
+const crew=async()=>opened??=await openCrew(db);
 const valid=()=>get('control').decision.flat && get('before').decision.leak;
 const stages={
   scout:()=>{
@@ -41,11 +43,11 @@ const stages={
     const data=packet(db,get('control'),get('before'),get('scout'));
     db.save('packet.json',data);
     if(!valid())return {hypothesis:'inconclusive'};
-    return investigate(db,data,live,evaluateSpendBudget);
+    return detective(await crew(),db,()=>investigate(db,data,live,evaluateSpendBudget));
   },
   fixer:async()=>{
     if(!valid())return {mode:'inconclusive'};
-    const result=await fix(db,get('packet'),get('detective'),live,evaluateSpendBudget);
+    const result=await fixer(await crew(),db,()=>fix(db,get('packet'),get('detective'),live,evaluateSpendBudget));
     if(result.source){
       db.save('candidate.js',patch(result.source).next);
       db.event('fixer','candidate staged');
@@ -53,10 +55,10 @@ const stages={
     }
     return result;
   },
-  after:()=>{
+  after:async()=>{
     const candidate=get('fixer');
     if(!candidate.source)return {skipped:true};
-    execFileSync(process.execPath,['proof/regression.js',id],{stdio:'inherit',timeout:15000});
+    await verifier(await crew(),db,id);
     if(candidate.candidate!==hash(readFileSync(db.file('candidate.js'))))throw Error('Patch changed');
     return measure(db,'after',profile,candidate.source);
   },
@@ -110,8 +112,12 @@ const runner=new AgentWorkflowRunner({
 if(!db.has('handoff.json')){
   const cp=db.has('checkpoint.json')&&get('checkpoint');
   db.event('omega',cp?'resume':'start');
-  if(cp)await runner.resume(workflow,{input:cp.state.input},{checkpoint:cp});
-  else await runner.run(workflow,{input:{id}});
+  try{
+    if(cp)await runner.resume(workflow,{input:cp.state.input},{checkpoint:cp});
+    else await runner.run(workflow,{input:{id}});
+  }finally{
+    if(opened){ledger(opened,db);await opened.close();}
+  }
 }
 if(!db.has('handoff.json'))throw Error('Workflow stopped. Inspect '+db.file('trace.jsonl'));
 console.log(get('handoff').status,db.file('morning.html'));
