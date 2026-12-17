@@ -1,28 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Slow Burn • Morning report</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c161e;color:#f7f4ea;font:16px/1.5 "Segoe UI",sans-serif}
+:root{--bg:#081120;--panel:#0e1c2e;--line:#22394f;--ink:#e9eff5;--muted:#a9bccb;--faint:#7e97ab;--amber:#ffb454;--teal:#5fd4c0;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,Consolas,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 440px at 85% -120px,#17334d 0,var(--bg) 58%) var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
 main{width:min(1080px,92%);margin:auto;padding:34px 0 58px}
 header,footer,.between{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-header,footer,summary,small{font:12px/1.5 Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:#a2b7c6}
-header{padding-bottom:24px;border-bottom:1px solid #35434d}
-strong,summary,a{color:#ffbb65}strong{font-size:16px}strong:before{content:'◒';margin-right:9px;font-size:20px}
-h1{font:normal clamp(38px,5vw,68px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:38px 0 12px}
-p{margin:0;color:#b9cbd6;max-width:760px}
+header,footer,summary,small{font:12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+header{padding-bottom:22px;border-bottom:1px solid var(--line)}
+strong,summary,a{color:var(--amber)}strong{font-size:15px;letter-spacing:.28em}
+strong:before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:11px;
+background:radial-gradient(circle at 35% 35%,#ffe3b3,#ff8a4c 65%,#b34a12);box-shadow:0 0 14px 2px rgba(255,138,76,.55)}
+a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1{font:400 clamp(38px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-.015em;margin:38px 0 12px}
+p{margin:0;color:var(--muted);max-width:760px}
 .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin:32px 0}
-article{padding:24px;background:#13232e;border:1px solid #293e4a;border-radius:12px}
-svg{width:100%;display:block;margin:15px 0}svg text{fill:#b6c7d0;font:12px Consolas,monospace}
-input{accent-color:#ffbb65;width:100%;cursor:pointer}
-output,b{color:#76e0c9}h2{font-size:21px;line-height:1.25;margin:13px 0 8px}
-hr{border:0;border-top:1px solid #35434d;margin:20px 0}
+article{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+svg{width:100%;display:block;margin:15px 0}svg text{fill:var(--muted);font:12px var(--mono)}
+input{accent-color:var(--amber);width:100%;cursor:pointer;height:34px}
+output,b{color:var(--teal)}h2{font:400 23px/1.25 Georgia,serif;margin:13px 0 8px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}
-td,th{padding:13px 9px;border-bottom:1px solid #2e424f}
-th{font-size:12px;font-weight:500;color:#a2b7c6;text-transform:uppercase;letter-spacing:1px}
-td{font:14px Consolas,monospace}td:first-child{font:600 15px "Segoe UI",sans-serif}
-details{padding:20px 0}summary{cursor:pointer}pre{overflow:auto;color:#a2b7c6}
+td,th{padding:13px 9px;border-bottom:1px solid #1a2e44}
+th{font:700 11px var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
+td{font:14px var(--mono);color:var(--muted)}td:first-child{font:600 15px var(--sans);color:var(--ink)}
+details{padding:20px 0}summary{cursor:pointer}pre{overflow:auto;color:var(--muted)}
 footer{letter-spacing:0;text-transform:none}footer span{overflow-wrap:anywhere}
 @media(max-width:760px){.grid{grid-template-columns:1fr}article{padding:16px}header{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{background:#fff;color:#14202e;font-size:11px}main{width:auto;padding:0}
+article{background:#fff;border-color:#b9c6d2}p,td,header,footer,small{color:#33475c}td:first-child{color:#14202e}
+input{display:none}h1{font-size:30px;margin:16px 0 8px}*{print-color-adjust:exact}}
 </style></head><body><main>
 <header><strong>Slow Burn</strong><span>Morning report &nbsp; / &nbsp; Local replay</span><span id="run"></span></header>
 <h1 id="headline"></h1><p id="intro"></p>
@@ -30,7 +41,7 @@ footer{letter-spacing:0;text-transform:none}footer span{overflow-wrap:anywhere}
 <div class="between"><small>Busy sockets</small><output id="position"></output></div>
 <svg viewBox="0 0 480 200" role="img" aria-label="Busy sockets after each cancellation" id="plot"></svg>
 <label for="scrub">Inspect each cancellation</label><input type="range" id="scrub" min="1" max="4" value="4">
-<div class="between"><span style="color:#ffbb65" id="before"></span><b id="after"></b></div>
+<div class="between"><span style="color:#ffb454" id="before"></span><b id="after"></b></div>
 </article><section>
 <small>01 &nbsp; / &nbsp; The control</small>
 <h2 id="control"></h2><p id="why"></p><hr>
@@ -64,7 +75,7 @@ set('trace',data.trace.map(e=>[e.time,e.stage.padEnd(12),e.detail].join('   ')).
 data.results.forEach((r,i)=>{
  const row=$('ledger').insertRow();
  for(const v of [['Original','Double pool','Guard','Guard · alternate'][i],r.residual+' / '+r.maxSockets,r.direct,r.normal,r.slow,r.verdict])row.insertCell().textContent=v;
- row.lastChild.style.color=r.verdict==='PASS'?'#76e0c9':'#ffbb65';
+ row.lastChild.style.color=r.verdict==='PASS'?'#5fd4c0':'#ffb454';
 });
 function draw(){
  const n=Number($('scrub').value);
@@ -74,7 +85,7 @@ function draw(){
    const y=172-38*i;
    chart+='<path stroke="#344b59" d="M30 '+y+' H458"/><text x="5" y="'+(y+4)+'">'+i+'</text>';
  }
- for(const [r,key,name,color] of [[base,'before','Original','#ffbb65'],[guard,'after','Guard','#76e0c9']]){
+ for(const [r,key,name,color] of [[base,'before','Original','#ffb454'],[guard,'after','Guard','#5fd4c0']]){
    const pts=r.samples.slice(0,n).map((s,i)=>[40+134*i,172-38*s.busy]);
    chart+='<polyline stroke="'+color+'" fill="none" stroke-width="3" points="'+pts.join(' ')+'"/>';
    for(const [x,y] of pts) chart+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"/>';
