@@ -45,7 +45,7 @@ This is three serial arms of 264 nominal 30-second cycles. The 2 h 10 min predic
 
 The bound project already uses automatic analysis. The import workflow is prepared but has never run: neither a scanner token nor an authorized isolated CI project is present, and it does not feed the main gate. Do not switch off the working main gate. For a controlled CI test use a separate authorized project and the same profile on both comparisons. Run a clean analysis, then on a new-code branch analyze the same source plus the Scout report, then remove the report and analyze again. Save analysis IDs, imported rule count, affected gate metric and verdict each time. Check the issue count remains stable after reimport. Merely seeing a finding in the UI is insufficient.
 
-The deterministic reports use one primary rule and location. In CI the scanner properties are sonar.eslint.reportPaths=runs/<id>/eslint.json and sonar.externalIssuesReportPaths=runs/<id>/sonar-external.json. The latter uses SB001 on the frozen baseline integration and is empty when the control or growth proof fails. A rerun replaces the export. No API issues are posted. Do not claim server-side deduplication until checked.
+The deterministic reports use one primary rule and location. In CI the scanner properties are sonar.eslint.reportPaths=runs/<id>/sonar-eslint.json and sonar.externalIssuesReportPaths=runs/<id>/sonar-external.json. The latter uses SB001 on the frozen baseline integration and is empty when the control or growth proof fails. A rerun replaces the export. No API issues are posted. Do not claim server-side deduplication until checked.
 
 ## Operational boundaries
 

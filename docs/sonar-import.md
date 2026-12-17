@@ -9,14 +9,15 @@ secrets below exist, and its results do not feed the main project's quality gate
 `.github/workflows/sonar-import.yml` runs a fresh mini proof and hands both reports to the
 scanner:
 
-- `runs/sonar-ci/eslint.json`: Scout's marker on the dispatch line.
+- `runs/sonar-ci/sonar-eslint.json`: Scout's warnings, without node_modules and without the
+  warning at the same location as SB001, so one defect is reported once.
 - `runs/sonar-ci/sonar-external.json`: rule SB001 "Resource retention in proxy middleware",
-  a high reliability impact on `fixtures/forward.js` line 3 with the measured busy slots and
-  queue. It is empty when the control or growth proof fails.
+  a high reliability impact on `fixtures/forward.js` line 3. Its message is fixed text, so
+  re-imports of the same evidence are byte-identical and never churn issues. It is empty when the control or growth proof fails.
 
 The workflow skips itself until it is set up, so it never changes the main gate.
-The analysis token is scoped to the scanner step only; checkout, install and proof
-steps never see it.
+The analysis token is scoped to the scanner step only (the job sees only whether it exists);
+checkout, install and proof steps never see it.
 
 ## Turning it on (owner only)
 
@@ -29,3 +30,25 @@ steps never see it.
 Then run the workflow from the Actions tab. Following the plan in HANDOFF.md, record the
 analysis ID, the imported rule count, the gate metric it moved and the verdict, run it again
 to check the issue count stays the same, and only then claim the gate reacts.
+
+## The gate experiment
+
+Whether imported reports move a quality gate is not obvious: SonarQube Cloud's default gate
+judges new code, and a report on an unchanged line may not count as new. So no claim is made
+until `.github/workflows/sonar-experiment.yml` has run. It needs the same three settings, runs
+only by hand, refuses the main project, and analyses one commit four times:
+
+| Arm | External SB001 | Scout ESLint |
+|---|---|---|
+| baseline | none | none |
+| eslint | none | yes, not deduplicated |
+| sb001 | yes | none |
+| both | yes | yes, deduplicated (what a normal run imports) |
+
+After each analysis, `proof/sonar-experiment.js record` reads back the analysis ID, the gate
+status and its conditions, and the open issue count per external rule, into
+`runs/sonar-experiment/<arm>/record.json`, uploaded as the `sonar-experiment` artifact. Compare
+the four gate results. If the gate is the same in every arm, the imports are visible issues but
+do not gate; say exactly that. Run it twice to check the issue counts stay the same.
+
+Nothing here has run yet. Vortex is not needed (the organizers waived it).

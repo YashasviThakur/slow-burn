@@ -5,7 +5,7 @@ import {once} from 'node:events';
 import {appendFileSync} from 'node:fs';
 import {plan} from './store.js';
 import {limits,meter,percentile} from './metrics.js';
-import {watch} from './watch.js';
+import {watch,unsettled} from './watch.js';
 
 function receive(child,type){
   return new Promise((resolve,reject)=>{
@@ -31,7 +31,7 @@ function probe(url,child){
       clearTimeout(timer);
       resolve({status,ms:+(performance.now()-start).toFixed(2)});
     };
-    const request=http.get(url,{agent:false,headers:{connection:'keep-alive'}},res=>{
+    const request=http.get(url,{agent:false,headers:{connection:'keep-alive',...(child?{'x-slow-burn-cancel':'1'}:{})}},res=>{
       let body='';
       res.on('data',chunk=>{body+=chunk;});
       res.on('end',()=>finish(res.statusCode===200&&body==='healthy'?'ok':'invalid'));
@@ -73,14 +73,17 @@ async function cycle(child,urls,i,phase,profile,metrics){
   const response=receive(child,'stats');
   child.send({type:'sample',files});
   const stats=await response;
+  if(stats.missed)throw Error('A cancellation never reached the target, comparison invalid');
   const generator=await metrics(files);
   const latency=results.map(r=>r.ms);
   const errors=results.filter(r=>r.status!=='ok').length;
+  const failures={};
+  for(const r of results)if(r.status!=='ok')failures[r.status]=(failures[r.status]??0)+1;
   const elapsed=performance.now()-start;
   if(profile==='night' && elapsed>interval+5000)throw Error('Clock gap: discard interrupted segment');
   return {...stats,generator,i,phase,warmup:index<0,cancel,batch,
     at:new Date().toISOString(),monotonicMs:Math.round(start),elapsedMs:Math.round(elapsed),
-    direct:direct.status,errors,errorRate:errors/results.length,
+    direct:direct.status,errors,failures,errorRate:errors/results.length,
     throughput:(results.length-errors)*1000/Math.max(elapsed,interval),
     latency,p50:percentile(latency,.5),p95:percentile(latency,.95),p99:percentile(latency,.99)};
 }
@@ -95,6 +98,17 @@ export async function measure(db,phase,profile,source=''){
     {execArgv:['--expose-gc'],stdio:['ignore','ignore','inherit','ipc']});
   const metrics=meter();
   const rows=[];
+  // Every segment is listed with its state. A segment left 'open' by a crash is marked
+  // 'interrupted' when the next one starts, and only a 'complete' segment is ever analysed.
+  const segments=(db.has('segments.json')?db.read('segments.json'):[])
+    .map(s=>s.status==='open'?{...s,status:'interrupted'}:s);
+  const mark=(status,extra={})=>{
+    const list=segments.filter(s=>s.file!==file);
+    list.push({phase,segment,file,status,at:new Date().toISOString(),rows:rows.length,...extra});
+    segments.splice(0,segments.length,...list);
+    db.save('segments.json',segments);
+  };
+  mark('open');
   try{
     const urls=await receive(child,'ready');
     const count=config.warmup+config.slots+plan.postCap;
@@ -105,13 +119,18 @@ export async function measure(db,phase,profile,source=''){
       if(profile==='night'&&rows.length && row.monotonicMs-rows.at(-1).monotonicMs>config.interval+5000)
         throw Error('Clock gap: discard interrupted segment');
       appendFileSync(db.file(file),JSON.stringify({...row,segment})+'\n',{flush:true});
-      db.save('heartbeat.json',{schema:2,segment,file,phase,completed:i+1,count,at:row.at});
       rows.push(row);
+      db.save('heartbeat.json',{schema:2,segment,file,phase,completed:i+1,count,at:row.at});
       if(i<count-1)await sleep(Math.max(0,config.interval-row.elapsedMs));
     }
     const decision=watch(rows,profile);
-    db.event(phase,JSON.stringify(decision));
-    return {file,segment,os,decision};
+    mark('complete');
+    const breaks=unsettled(rows);
+    db.event(phase,JSON.stringify(decision)+(breaks.length?' unsettled '+JSON.stringify(breaks):''));
+    return {file,segment,os,decision,breaks};
+  }catch(error){
+    mark('abandoned',{reason:String(error.message??error).slice(0,140)});
+    throw error;
   }finally{
     if(child.exitCode===null && !child.signalCode){
       const exited=once(child,'exit');

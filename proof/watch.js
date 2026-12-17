@@ -20,6 +20,13 @@ export function watch(rows,profile){
   const matched=series.length===slots && tail.length===plan.postCap;
   const leak=matched && upstream && slope>=plan.minimumSlope && r2>=plan.minimumR2 &&
     series.at(-1)>=slots*plan.minFraction && tail.every(r=>r.peak>0 && r.errors>0);
-  const flat=matched && upstream && rows.every(r=>!r.errors && !r.busy && !r.queued && !r.peak);
+  const flat=matched && upstream && !unsettled(rows).length;
   return {slope,r2,leak,flat,upstream,matched};
+}
+// The cycles that kept an arm from being flat, so a failed comparison can be read, not guessed.
+// Kept out of the decision itself, which recorded evidence must recompute byte for byte.
+export function unsettled(rows,limit=5){
+  return rows.filter(r=>r.errors || r.busy || r.queued || r.peak).slice(0,limit)
+    .map(r=>({i:r.i,warmup:Boolean(r.warmup),errors:r.errors,busy:r.busy,queued:r.queued,peak:r.peak,
+      ...(r.failures?{failures:r.failures}:{})}));
 }

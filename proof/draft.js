@@ -4,9 +4,31 @@ import {binary} from '../src/binaries.js';
 import {patch} from './fix.js';
 import {git,hash} from './store.js';
 import {render} from './report.js';
+import {scan} from './scout.js';
+
+// The guard a target file already has before its dispatch, if Scout's semantic check accepts it
+// (any equivalent guard that passes the lifecycle regression). Comments are not compared.
+export function existingGuard(source){
+  const lines=source.replaceAll('\r\n','\n').split('\n');
+  const at=lines.findIndex(l=>/proxy\.web\(/.test(l));
+  if(at<1||scan(source).length)return null;
+  const guard=lines.slice(0,at).reverse().find(l=>l.trim()&&!l.trim().startsWith('//'));
+  return guard&&/^\s*if \(.*\) return;\s*$/.test(guard)?guard.trim():null;
+}
 
 const repo='YashasviThakur/slow-burn';
 export const GATE='SonarCloud Code Analysis';
+// Any GitHub App can publish a check run with this name. Only SonarQube Cloud's own app counts,
+// and only for this project (src/checks.js applies the same rule to main).
+export const SONAR_APP={id:12526,slug:'sonarqubecloud'};
+const PROJECT='YashasviThakur_slow-burn';
+export function isSonarRun(run,sha){
+  if(run.name!==GATE||run.head_sha!==sha||run.app?.id!==SONAR_APP.id||run.app?.slug!==SONAR_APP.slug)return false;
+  try{
+    const url=new URL(run.details_url??'');
+    return url.origin==='https://sonarcloud.io'&&url.searchParams.get('id')===PROJECT;
+  }catch{return false;}
+}
 function api(path,body){
   const response=execFileSync(binary('gh'),['api','repos/'+repo+path,...(body?['--method','POST','--input','-']:[])],
     {input:body?JSON.stringify(body):undefined,encoding:'utf8',timeout:30000});
@@ -27,7 +49,7 @@ async function checkRuns(call,sha){
   const all=[];
   for(let page=1;;page++){
     const data=call('/commits/'+sha+'/check-runs?check_name='+encodeURIComponent(GATE)+
-      '&per_page=100&page='+page);
+      '&app_id='+SONAR_APP.id+'&per_page=100&page='+page);
     const runs=data.check_runs??[];
     all.push(...runs);
     if(runs.length<100||all.length>=(data.total_count??all.length))return all;
@@ -37,7 +59,7 @@ export async function waitForGate(call,sha,{tries=45,every=20000,wait=pause}={})
   let lastError=null;
   for(let attempt=1;attempt<=tries;attempt++){
     try{
-      const runs=(await checkRuns(call,sha)).filter(item=>item.name===GATE&&item.head_sha===sha);
+      const runs=(await checkRuns(call,sha)).filter(item=>isSonarRun(item,sha));
       runs.sort((a,b)=>runTime(a)-runTime(b)||(a.id??0)-(b.id??0));
       const run=runs.at(-1);
       if(run?.status==='completed')
@@ -57,7 +79,7 @@ export async function draft(db,call=api,{ready=markReady,gate={}}={}){
     db.read('fixer.json').mode!=='Tirion'||meta.revision!==git('rev-parse','HEAD')||git('status','--porcelain')){
     throw Error('Only an unchanged, clean, live and verified run can create a draft');
   }
-  const {change,next}=patch(approval.source);
+  const {change,next}=patch(approval.source,approval.line??undefined);
   const file='example/forward.js';
   const current=hash(readFileSync(file,'utf8').replaceAll('\r\n','\n'));
   // Bind the candidate to the approval before any shortcut, so a stale or
@@ -67,6 +89,15 @@ export async function draft(db,call=api,{ready=markReady,gate={}}={}){
   if(current===change.candidate){
     // The same guard was already reviewed and merged. Nothing new to propose.
     const receipt={url:null,number:null,state:'already applied',head:null};
+    db.save('pull.json',receipt);
+    render(db);
+    return receipt;
+  }
+  // The example may already carry a reviewed guard from an earlier run's merged draft. Then a
+  // new verified candidate has nothing to change there: say so instead of failing.
+  const guard=current!==change.original?existingGuard(readFileSync(file,'utf8')):null;
+  if(guard){
+    const receipt={url:null,number:null,state:'already guarded',head:null,existing:guard,candidateGuard:change.source};
     db.save('pull.json',receipt);
     render(db);
     return receipt;

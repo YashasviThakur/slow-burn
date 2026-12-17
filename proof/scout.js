@@ -1,5 +1,26 @@
 import {Linter} from 'eslint';
 import {readFileSync} from 'node:fs';
+import {parseGuard,guarded} from './grammar.js';
+import {regression} from './fix.js';
+import {root} from './store.js';
+import {join} from 'node:path';
+
+// A dispatch counts as guarded when a statement before it in the same function is
+// `if (CONDITION) return;` and that condition, read in the guard grammar, passes the
+// lifecycle regression. So any equivalent guard is recognised, not only one spelling,
+// and a guard that does not actually protect the dispatch still leaves it flagged.
+function protectedBy(source,fn,node){
+  const body=fn.body?.type==='BlockStatement'?fn.body.body:[];
+  for(const statement of body){
+    if(statement.range[0]>=node.range[0])break;
+    if(statement.type!=='IfStatement'||statement.alternate)continue;
+    const consequent=statement.consequent.type==='BlockStatement'&&statement.consequent.body.length===1?
+      statement.consequent.body[0]:statement.consequent;
+    if(consequent.type!=='ReturnStatement'||consequent.argument)continue;
+    try{if(regression(guarded(parseGuard('if ('+source.getText(statement.test)+') return;'))))return true;}catch{}
+  }
+  return false;
+}
 
 // One rule for response lifecycle operations. A warning prioritises a trial,
 // never substitutes for measuring resources after a completed response.
@@ -14,8 +35,7 @@ export const rule={
       if(!fn)return;
       const before=source.text.slice(fn.range[0],node.range[0]);
       let op;
-      if(call==='proxy.web' && node.arguments[1]?.name==='res' &&
-        !/if\s*\(res\.destroyed(?:\s*\|\|\s*res\.writableEnded)?\)\s*return;/.test(before)){
+      if(call==='proxy.web' && node.arguments[1]?.name==='res' && !protectedBy(source,fn,node)){
         op='dispatch';
       }
       if(call==='eos' && source.getText(node.arguments[0])==='this.raw' &&
@@ -38,7 +58,7 @@ export function scout(){
     ['node_modules/fastify/lib/reply.js',[496]],['node_modules/h3/dist/index.mjs',[2361]]
   ];
   const rows=specs.map(([path,expected])=>{
-    const messages=scan(readFileSync(path,'utf8'));
+    const messages=scan(readFileSync(join(root,path),'utf8'));
     return {path,expected,lines:messages.map(m=>m.line),messages};
   });
   const hits=rows.reduce((n,r)=>n+r.lines.filter(line=>r.expected.includes(line)).length,0);
