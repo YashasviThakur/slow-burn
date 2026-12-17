@@ -92,3 +92,8 @@ test('members can only read and write their own files', () => {
     assert.throws(()=>scoped(db,'verifier').save('candidate.js','x'),/Access denied/);
   }finally{rmSync('runs/'+id,{recursive:true,force:true});}
 });
+
+test('the Windows directory-fsync allowance changes nothing on other platforms',async()=>{
+  const {allowWindowsDirectorySync}=await import('../proof/crew.js');
+  assert.equal(await allowWindowsDirectorySync('linux'),false);
+});

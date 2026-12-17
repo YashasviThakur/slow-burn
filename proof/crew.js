@@ -19,6 +19,8 @@
 // wall-clock deadline aborts an in-flight Tirion call through ctx.signal.
 import {cpSync,mkdirSync,symlinkSync,existsSync,readFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
+import {open} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 import {defineHarness} from '@future-agi/omega-sdk';
 import {root} from './store.js';
 
@@ -78,7 +80,30 @@ export function scoped(db,member){
     event:(stage,detail)=>db.event(stage,detail)};
 }
 
+// Omega 1.5.0's local sandbox fsyncs its ownership directory after writing the ownership file.
+// Windows refuses fsync on a directory handle (EPERM), so every agent process failed to start
+// there. NTFS journals directory metadata, so on Windows that one call is skipped: only an EPERM,
+// only from fsync, only on a handle that is a directory. File fsyncs are untouched.
+let directorySyncShim=false;
+export async function allowWindowsDirectorySync(platform=process.platform){
+  if(platform!=='win32'||directorySyncShim)return false;
+  const handle=await open(fileURLToPath(import.meta.url),'r');
+  const proto=Object.getPrototypeOf(handle);
+  await handle.close();
+  const sync=proto.sync;
+  proto.sync=async function(){
+    try{return await sync.call(this);}
+    catch(error){
+      if(error?.code==='EPERM'&&error.syscall==='fsync'&&(await this.stat()).isDirectory())return;
+      throw error;
+    }
+  };
+  directorySyncShim=true;
+  return true;
+}
+
 export async function openCrew(db){
+  await allowWindowsDirectorySync();
   const harness=await defineHarness({name:'slow-burn-crew',rootDir:db.file('crew'),sandbox:'local'}).start();
   const society=harness.defineSociety({name:'night-shift',members:MEMBERS});
   return {harness,society,handoffs:[],close:()=>harness.stop()};
