@@ -97,6 +97,12 @@ npm run export -- demo01                    # runs/demo01 -> evidence/demo01 (ad
 - 💸 **Capped spend.** At most four single-request turns, budget checked by Omega before each.
 - 🏠 **Loopback only.** It never load-tests anyone else's service.
 
+## 🧰 How it was built
+
+- 🛠️ **Tirion** is the main build tool for this project. It also works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`.
+- 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. Those commits carry Claude as author or co-author in the git history.
+- 🚦 **SonarQube Cloud** checks every pull request; the gate has to pass before anything is merged.
+
 ## 📍 Status
 
 ✅ Three-arm proof · offline mini proof in CI tests · kill-and-resume drills · live Tirion diagnosis and guard · Sonar gate check · draft PR flow
