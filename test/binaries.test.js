@@ -20,3 +20,7 @@ test('PATH is searched, but only its absolute entries', () => {
 });
 
 test('unknown names are refused', () => assert.throws(()=>binary('curl',{}),/Unknown/));
+
+test('no machine-specific Tirion fallback remains', () => {
+  assert.throws(()=>binary('tirion',{PATH:''},'win32',[]),/SLOW_BURN_TIRION/);
+});

@@ -16,14 +16,15 @@ test('the verifier promotes a guard that passes the frozen regression in a scrat
   const {change,next}=patch('if (res.destroyed || res.writableEnded) return;');
   const crew=await openCrew(db);
   try{
-    const proposed=await fixer(crew,db,async()=>({mode:'recorded policy',...change}));
+    const proposed=await fixer(crew,db,async()=>({mode:'recorded policy',...change,
+      case:{req:{complete:true,destroyed:true},res:{destroyed:true,writableEnded:false},forward:false}}));
     db.save('fixer.json',proposed);
     writeFileSync(db.file('candidate.js'),next);
     const receipt=await verifier(crew,db,id);
     assert.deepEqual(receipt.promotions,['promote']);
     assert.equal(db.read('fixer.omega.json').status,'stopped');
     ledger(crew,db);
-    assert.equal(db.read('crew.json').roster.length,4);
+    assert.equal(db.read('crew.json').roster.length,3); // Detective, Fixer, Verifier; Scout is a deterministic step, not a member
   }finally{await crew.close();rmSync('runs/'+id,{recursive:true,force:true});}
 });
 

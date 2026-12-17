@@ -1,5 +1,9 @@
-// The night crew as Omega agent processes. Each member runs inside an Omega harness with
-// its own budget (a breach kills the process), its own memory scope and a society roster.
+// Detective, Fixer and Verifier run as Omega agent processes, each with its own
+// budget and memory scope in a society roster. Scout is not a crew member: it is a
+// deterministic ESLint step in run.js, with no agent process and no budget.
+// Member spend is recorded after a call returns, so a budget breach stops the
+// process then; it cannot interrupt an in-flight external model call. The
+// pre-call protection is the reservation and budget check in fix.js turn().
 // The Verifier holds no model: it re-runs the frozen regression in a scratch copy of the
 // repository, and Omega's ground-truth receipt decides whether the Fixer's claim is promoted.
 import {cpSync,mkdirSync,symlinkSync,readFileSync,existsSync} from 'node:fs';
@@ -23,7 +27,6 @@ export function scratch(dir,id,repo=process.cwd()){
 }
 
 const MEMBERS=[
-  {name:'scout',duty:'Mark the dispatch line with the ESLint rule'},
   {name:'detective',duty:'Rank the cause from measured evidence'},
   {name:'fixer',duty:'Propose one guard line'},
   {name:'verifier',duty:'Re-run the frozen regression in a scratch copy'}

@@ -81,7 +81,8 @@ Re-run the same command to resume after a crash. Use a new name after code chang
 
 `runs/` stays out of git. When a night run ends, Slow Burn copies it into `evidence/<id>/` with a
 `MANIFEST.json` of every file and its SHA-256, and refuses to copy anything that looks like a
-credential. Review the folder and commit it. For any other run, copy it yourself:
+credential or a private machine path. It never overwrites an existing evidence folder on its
+own. Review the folder and commit it. For any other run, copy it yourself:
 
 ```bash
 npm run export -- demo01                    # runs/demo01 -> evidence/demo01 (add --replace to redo)
@@ -89,19 +90,19 @@ npm run export -- demo01                    # runs/demo01 -> evidence/demo01 (ad
 
 ## 🛡️ The rules the crew lives by
 
-- 🤖 **Tirion proposes, never grades itself.** Tools disabled, one predicate grammar, no generated code evaluated.
+- 🤖 **Tirion proposes, never grades itself.** Tools disabled, one predicate grammar. Raw model output never runs: only a grammar-checked predicate reconstructed from a fixed template is executed.
 - ✅ **Independent verifier.** The frozen `fixtures/forward.js` stays the "before" side; the candidate replays under fresh controls.
-- 👥 **A real Omega crew.** Detective, Fixer and a model-free Verifier run as Omega agent processes in a `night-shift` society, each with its own budget (a breach kills the process) and memory scope. The Verifier re-runs the frozen regression in a scratch copy, and Omega's ground-truth receipt must say `promote` before the candidate is measured. Receipts land in `runs/<id>/*.omega.json`.
-- 🚦 **SonarQube Cloud gate** must pass at the exact measured commit. The SB001 leak finding and Scout's report can be imported by a separate CI analysis ([how](docs/sonar-import.md)).
+- 👥 **A real Omega crew.** Detective, Fixer and a model-free Verifier run as Omega agent processes in a `night-shift` society, each with its own budget and memory scope. Scout is a deterministic ESLint step before them, not an agent process, and has no budget. Member spend is recorded after a call returns, so a budget breach stops the process then — it cannot interrupt an in-flight model call; the pre-call protection is the reservation and budget check before each Tirion turn. The Verifier re-runs the frozen regression in a scratch copy, and Omega's ground-truth receipt must say `promote` before the candidate is measured. Receipts land in `runs/<id>/*.omega.json`.
+- 🚦 **SonarQube Cloud gate** must pass at the exact measured commit before a draft is marked ready. The SB001 leak finding and Scout's report can be imported by a separate CI analysis ([how](docs/sonar-import.md)) — that import is prepared but has never run, is inert without secrets, and does not feed the gate the draft flow waits on.
 - 👤 **Human decides.** Draft PRs only, no automatic merges.
-- 💸 **Capped spend.** At most four single-request turns, budget checked by Omega before each.
+- 💸 **Capped spend.** At most four single-request turns. Each is reserved and budget-checked before it spawns, charged with actual recorded usage where available and an estimate where not.
 - 🏠 **Loopback only.** It never load-tests anyone else's service.
 
 ## 🧰 How it was built
 
 - 🛠️ **Tirion** is the main build tool for this project. It also works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`.
-- 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. Those commits carry Claude as author or co-author in the git history.
-- 🚦 **SonarQube Cloud** checks every pull request; the gate has to pass before anything is merged.
+- 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The pull requests were prepared with Claude Code; the commits on main are authored under the repository owner's account.
+- 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
 ## 📍 Status
 
@@ -115,5 +116,9 @@ npm run export -- demo01                    # runs/demo01 -> evidence/demo01 (ad
 **[🐛 The upstream issue](https://github.com/unjs/httpxy/issues/199)**
 
 Built for **Night Shift**: leave the crew running overnight, wake up to proof. ☀️
+
+MIT licensed — see [LICENSE](LICENSE). Tirion is found in the usual install locations or on
+PATH; set `SLOW_BURN_TIRION` to its absolute path anywhere else (there is no
+machine-specific fallback).
 
 </div>

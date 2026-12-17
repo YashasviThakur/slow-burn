@@ -44,3 +44,20 @@ test('only real Slow Burn runs can be exported',()=>{
   assert.throws(()=>exportRun('../x',{from,to}),/Invalid run ID/);
   assert.throws(()=>exportRun('missing',{from,to}),/No run named/);
 });
+
+test('the screen also flags private machine paths and common token shapes',()=>{
+  assert.ok(secretIn('{"path":"D:/SlowBurnTools/tirion/tirion.exe"}',{}));
+  assert.ok(secretIn('{"path":"C:\\\\Users\\\\someone\\\\slow-burn"}',{}));
+  assert.ok(secretIn('log at /Users/someone/slow-burn/runs/x',{}));
+  assert.ok(secretIn('log at /home/someone/slow-burn/runs/x',{}));
+  assert.ok(secretIn('key AKIAIOSFODNN7EXAMPLE here',{}));
+  assert.ok(secretIn('token xoxb-1234567890-abcdefghij',{}));
+  assert.ok(!secretIn('see https://github.com/YashasviThakur/slow-burn/pull/1',{}));
+  assert.ok(!secretIn('{"busy":6,"queue":35,"sha256":"'+'a'.repeat(64)+'"}',{}));
+});
+
+test('export refuses to overwrite existing evidence without explicit replace',()=>{
+  const {from,to}=fakeRun({'meta.json':'{"id":"night01"}'});
+  exportRun('night01',{from,to,env:{}});
+  assert.throws(()=>exportRun('night01',{from,to,env:{}}),/already exists.*--replace/);
+});

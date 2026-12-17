@@ -35,6 +35,8 @@ export function regression(fn){
 }
 // Tirion's own regression case, as data the checker understands. No generated code runs:
 // the case only sets four booleans and says whether the request should reach the upstream.
+// Raw model output never runs: only a grammar-checked predicate reconstructed
+// from the fixed template (src/repair.js predicate()) is ever executed.
 const sameKeys=(value,keys)=>Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
 const CASE_FIELDS={req:['complete','destroyed'],res:['destroyed','writableEnded']};
 export function checkCase(value){
@@ -98,8 +100,14 @@ export async function turn(db,label,prompt,budget){
   if(!labels.includes(label)||labels.filter(l=>db.has(l+'.reserved.json')).length>=plan.maxCalls)
     throw Error('Model request cap reached');
   const reserved=labels.filter(l=>db.has(l+'.reserved.json')).length;
+  // Charge actual recorded usage where we have it, and the per-call estimate for
+  // every reservation whose usage is unknown (including one interrupted by a crash).
+  const spentUsd=labels.reduce((sum,l)=>{
+    if(db.has(l+'.usage.json'))return sum+(db.read(l+'.usage.json').micros??0)/1e6;
+    return sum+(db.has(l+'.reserved.json')?0.05:0);
+  },0);
   const decision=budget({policy:{mode:'block',maxRunUsd:0.20},
-    spent:{inputTokens:0,outputTokens:0,totalTokens:0,usd:reserved*0.05},
+    spent:{inputTokens:0,outputTokens:0,totalTokens:0,usd:spentUsd},
     estimate:{inputTokens:20000,reservedOutputTokens:1200,totalTokens:21200,usd:0.05}});
   if(decision.status!=='ok')throw Error('Run budget exhausted');
   db.save(started,{at:new Date().toISOString(),promptHash:hash(prompt)});

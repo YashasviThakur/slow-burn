@@ -1,6 +1,7 @@
 // Copy a finished run from the git-ignored runs/ folder into evidence/<id>/ so it can be
 // committed with the repository. It writes a manifest of every file and refuses to copy
-// anything that looks like a credential.
+// anything that looks like a credential or a private machine path. It never
+// overwrites an existing evidence folder unless --replace is passed explicitly.
 import {readdirSync,readFileSync,statSync,existsSync,mkdirSync,copyFileSync,writeFileSync,rmSync} from 'node:fs';
 import {join,relative} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -8,7 +9,15 @@ import {fileURLToPath} from 'node:url';
 
 const SECRET_NAMES=['TIRION_VORTEX_TOKEN','FI_API_KEY','FI_SECRET_KEY','SONAR_TOKEN','GH_TOKEN','GITHUB_TOKEN'];
 const SECRET_SHAPES=[/\bgh[pousr]_[A-Za-z0-9]{20,}/,/\bgithub_pat_[A-Za-z0-9_]{20,}/,/\bsk-[A-Za-z0-9_-]{20,}/,
-  /Bearer\s+[A-Za-z0-9._~+/-]{20,}/,/-----BEGIN [A-Z ]*PRIVATE KEY-----/];
+  /Bearer\s+[A-Za-z0-9._~+/-]{20,}/,/-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+  /\bAKIA[0-9A-Z]{16}\b/,/\bxox[baprs]-[A-Za-z0-9-]{10,}/,/\bglpat-[A-Za-z0-9_-]{20,}/,
+  /\bnpm_[A-Za-z0-9]{20,}/,/\bAIza[A-Za-z0-9_-]{20,}/,
+  /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/];
+// Absolute paths from a private machine: Windows drive paths (but not URLs),
+// UNC shares, and per-user home directories on macOS/Linux. These leak the
+// recording machine's layout and username even when no credential is present.
+const PRIVATE_PATHS=[/(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"'<>]+/,/\\\\[^\s"'<>]+/,
+  /\/(?:Users|home)\/[^/\s"'<>]+\//];
 const LARGE=50*1024*1024;
 
 function walk(dir){
@@ -21,7 +30,8 @@ function walk(dir){
 
 export function secretIn(text,env=process.env){
   const values=SECRET_NAMES.map(name=>env[name]).filter(value=>value&&value.length>=8);
-  return values.some(value=>text.includes(value))||SECRET_SHAPES.some(shape=>shape.test(text));
+  return values.some(value=>text.includes(value))||SECRET_SHAPES.some(shape=>shape.test(text))||
+    PRIVATE_PATHS.some(shape=>shape.test(text));
 }
 
 export function exportRun(id,{from='runs',to='evidence',replace=false,env=process.env}={}){
@@ -36,7 +46,7 @@ export function exportRun(id,{from='runs',to='evidence',replace=false,env=proces
   for(const file of files){
     const size=statSync(file).size;
     if(size>LARGE)problems.push(relative(source,file)+' is larger than 50 MB');
-    else if(secretIn(readFileSync(file,'utf8'),env))problems.push(relative(source,file)+' looks like it holds a credential');
+    else if(secretIn(readFileSync(file,'utf8'),env))problems.push(relative(source,file)+' looks like it holds a credential or a private path');
   }
   if(problems.length)throw Error('Export stopped, nothing was copied:\n- '+problems.join('\n- '));
   if(existsSync(dest))rmSync(dest,{recursive:true});

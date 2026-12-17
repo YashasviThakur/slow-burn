@@ -29,11 +29,12 @@ function events(db){
 }
 const PHASES=['control','before','after'];
 
-// One line per crew member, taken only from what each one saved.
+// One line per step, taken only from what each one saved. Scout is a
+// deterministic ESLint step, not an Omega agent process like the others.
 export function crewLines(db,{scout,fix,pull}){
   const detective=optional(db,'detective');
   const verifier=optional(db,'verifier.omega');
-  const lines=['<strong>Scout</strong>: flagged '+plural(scout.flags,'line')+'; '+scout.hits+' matched the labels across four fixtures.'];
+  const lines=['<strong>Scout</strong> (deterministic ESLint step): flagged '+plural(scout.flags,'line')+'; '+scout.hits+' matched the labels across four fixtures.'];
   if(detective)lines.push('<strong>Detective</strong>: blamed '+esc(detective.hypothesis)+' with '+esc(detective.confidence)+' confidence'+
     (detective.origin==='deterministic'?', worked out from the measurements alone':', with a Tirion turn')+'.'+
     (detective.contradicting?.length?' Ruled out: '+esc(detective.contradicting.join('; '))+'.':''));
@@ -74,6 +75,7 @@ export function wentWrong(db,{arms,data,cost,pull}){
 export function attention(db,{meta,good,pull}){
   const asks=[];
   if(!good)asks.push('Hold the change and read the trace before trying again.');
+  else if(pull?.gate?.status==='passed'&&pull?.error)asks.push('SonarQube passed, but marking the draft ready failed. Open the draft and mark it ready yourself if the charts convince you.');
   else if(pull?.gate?.status==='passed')asks.push('The draft is ready for your review. Merge it only if the charts above convince you.');
   else if(pull?.url)asks.push('Review the draft, and wait for SonarQube to pass on it before merging.');
   else if(pull?.state==='already applied')asks.push('Nothing to merge: this guard is already on main.');
@@ -94,9 +96,16 @@ export function gateLine(pull){
   const gate=pull?.gate;
   if(!gate)return '';
   const link=gate.url?' <a href="'+esc(gate.url)+'">See the check</a>.':'';
-  if(gate.status==='passed')return ' SonarQube passed on the draft, so it is marked ready for your review. Merging stays with you.'+link;
-  if(gate.status==='failed')return ' SonarQube did not pass on the draft ('+esc(gate.conclusion)+'), so it stays a draft.'+link;
-  return ' SonarQube had not finished on the draft when the crew stopped waiting, so it stays a draft.';
+  const alreadyReady=pull.state==='ready for review';
+  if(gate.status==='passed')return pull.error
+    ? ' SonarQube passed on the draft, but marking it ready failed, so it is still a draft. Merging stays with you.'+link
+    : ' SonarQube passed on the draft, so it is marked ready for your review. Merging stays with you.'+link;
+  if(gate.status==='failed')return alreadyReady
+    ? ' SonarQube did not pass on the pull request ('+esc(gate.conclusion)+'). It was already marked ready before this check, so it is not a draft; do not merge on this result.'+link
+    : ' SonarQube did not pass on the draft ('+esc(gate.conclusion)+'), so it stays a draft.'+link;
+  return alreadyReady
+    ? ' SonarQube had not finished on the pull request when the crew stopped waiting. It was already marked ready before this check, so it is not a draft; wait for the check before merging.'
+    : ' SonarQube had not finished on the draft when the crew stopped waiting, so it stays a draft.';
 }
 export function render(db){
   const get=name=>db.read(name+'.json');

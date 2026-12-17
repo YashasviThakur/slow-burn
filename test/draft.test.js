@@ -58,3 +58,56 @@ test('the report states the gate result in plain words',()=>{
   assert.match(gateLine({gate:{status:'failed',conclusion:'failure'}}),/stays a draft/);
   assert.match(gateLine({gate:{status:'pending'}}),/had not finished/);
 });
+
+test('the latest check run decides, not a stale earlier one',async()=>{
+  const stale={name:GATE,head_sha:sha,status:'completed',conclusion:'failure',id:1,
+    started_at:'2026-12-17T10:00:00Z',completed_at:'2026-12-17T10:01:00Z',html_url:'https://example.test/old'};
+  const fresh={...stale,conclusion:'success',id:2,started_at:'2026-12-17T11:00:00Z',
+    completed_at:'2026-12-17T11:01:00Z',html_url:'https://example.test/new'};
+  const gate=await waitForGate(()=>({check_runs:[fresh,stale]}),sha,quick);
+  assert.equal(gate.status,'passed');
+  assert.equal(gate.url,'https://example.test/new');
+  // A newer run still in progress must not be masked by an older success.
+  const running={...fresh,status:'in_progress',conclusion:null,id:3,started_at:'2026-12-17T12:00:00Z',completed_at:null};
+  const pending=await waitForGate(()=>({check_runs:[fresh,running]}),sha,{tries:2,...quick});
+  assert.equal(pending.status,'pending');
+});
+
+test('check runs are paginated past the first hundred',async()=>{
+  const filler=Array.from({length:100},(_,i)=>({name:'other',head_sha:sha,status:'completed',conclusion:'success',id:i}));
+  const target={name:GATE,head_sha:sha,status:'completed',conclusion:'success',id:999,html_url:'https://example.test/gate'};
+  const pages=[];
+  const call=path=>{pages.push(path);
+    return path.includes('&page=1')?{total_count:101,check_runs:filler}:{total_count:101,check_runs:[target]};};
+  const gate=await waitForGate(call,sha,quick);
+  assert.equal(gate.status,'passed');
+  assert.equal(pages.length,2);
+});
+
+test('transient gh errors are retried, persistent ones surface as pending with the error',async()=>{
+  let calls=0;
+  const flaky=()=>{calls++;if(calls<3)throw Error('network unreachable');return run('completed','success');};
+  assert.equal((await waitForGate(flaky,sha,{tries:5,...quick})).status,'passed');
+  const down=await waitForGate(()=>{throw Error('gh exploded');},sha,{tries:3,...quick});
+  assert.equal(down.status,'pending');
+  assert.match(down.error,/gh exploded/);
+});
+
+test('a ready failure still saves an honest receipt',async()=>{
+  const db=fakeDb();
+  const receipt=await handOff(db,sequence(run('completed','success')).call,pr,'repair-x',
+    {ready:()=>{throw Error('GraphQL unavailable');},gate:quick,render:()=>{}});
+  assert.equal(receipt.state,'draft');
+  assert.match(receipt.error,/marking the draft ready failed/);
+  assert.equal(db.saved['pull.json'].state,'draft');
+  assert.match(gateLine(receipt),/still a draft/);
+});
+
+test('an already-ready PR with a failing gate is not reported as a draft',async()=>{
+  const db=fakeDb();
+  const receipt=await handOff(db,sequence(run('completed','failure')).call,{...pr,draft:false},'repair-x',
+    {ready:()=>{throw Error('must not be called');},gate:quick,render:()=>{}});
+  assert.equal(receipt.state,'ready for review');
+  assert.match(gateLine(receipt),/already marked ready/);
+  assert.doesNotMatch(gateLine(receipt),/stays a draft/);
+});

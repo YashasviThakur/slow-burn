@@ -9,9 +9,9 @@ const windows = {
   git: ['C:/Program Files/Git/cmd/git.exe'],
   gh: ['C:/Program Files/GitHub CLI/gh.exe',
     join(homedir(),'AppData/Local/Microsoft/WinGet/Packages/GitHub.cli_Microsoft.Winget.Source_8wekyb3d8bbwe/bin/gh.exe')],
-  tirion: [join(homedir(),'AppData/Local/Programs/tirion/tirion.exe'),
-    // The machine the evidence was recorded on; set SLOW_BURN_TIRION anywhere else.
-    'D:/SlowBurnTools/tirion/tirion.exe']
+  // No machine-specific fallback: set SLOW_BURN_TIRION to the absolute path of
+  // tirion.exe if it is not installed in the usual location or on PATH.
+  tirion: [join(homedir(),'AppData/Local/Programs/tirion/tirion.exe')]
 };
 
 export function binary(name, env=process.env, platform=process.platform, locations=null) {

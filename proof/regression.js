@@ -9,12 +9,16 @@ const {source,case:proposed}=db.read('fixer.json');
 const {next}=patch(source);
 const candidate=readFileSync(db.file('candidate.js'),'utf8');
 if(next!==candidate)throw Error('Candidate differs from approved template');
-// Only import the reconstructed, grammar-checked source, never a mutable worker file.
+// Only import the reconstructed, grammar-checked source, never a mutable worker
+// file and never raw model output.
 const repaired=await import('data:text/javascript;base64,'+Buffer.from(next).toString('base64'));
 const oldPass=regression(forward),newPass=regression(repaired.forward);
-// Tirion's own case, when the run has one (runs recorded before it was added do not).
-const testCase=proposed&&checkCase(proposed);
-const caseOld=testCase?runCase(forward,testCase):null,caseNew=testCase?runCase(repaired.forward,testCase):null;
+// Tirion's own case is required: a missing or null case fails verification
+// rather than silently passing. Runs recorded before cases existed must be
+// re-run, not waved through.
+if(!proposed)throw Error('Missing regression case in fixer.json: verification cannot pass without one');
+const testCase=checkCase(proposed);
+const caseOld=runCase(forward,testCase),caseNew=runCase(repaired.forward,testCase);
 console.log({oldPass,newPass,caseOld,caseNew});
 if(oldPass||!newPass)throw Error('Regression failed to discriminate');
-if(testCase&&(caseOld||!caseNew))throw Error('Proposed case failed to discriminate');
+if(caseOld||!caseNew)throw Error('Proposed case failed to discriminate');

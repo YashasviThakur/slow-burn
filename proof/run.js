@@ -127,6 +127,7 @@ else if(args.includes('--draft'))console.log(await draft(db));
 // The night run is the submitted log, but runs/ is git-ignored. Copy it into evidence/<id>/
 // whatever the outcome, so a failed night is kept as honestly as a good one.
 if(profile==='night'){
-  try{console.log('Evidence copied to',exportRun(id,{replace:true}).dest,'- review and commit it.');}
-  catch(e){console.error('Evidence export did not run:',e.message,'- fix that and run npm run export --',id);}
+  try{console.log('Evidence copied to',exportRun(id).dest,'- review and commit it.');}
+  catch(e){console.error('Evidence export did not run:',e.message,
+    '- review any existing evidence folder first, then run npm run export --',id,'(add --replace only to overwrite it deliberately)');}
 }

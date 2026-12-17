@@ -1,8 +1,10 @@
 # Importing Slow Burn's findings into SonarQube Cloud
 
-The main project uses SonarQube Cloud's automatic analysis, and its gate is the check on
-every pull request. Automatic analysis cannot read external reports, so the leak finding
-(SB001) and the Scout ESLint report are imported by a separate CI analysis instead.
+The main project uses SonarQube Cloud's automatic analysis, and its gate is the check
+the draft flow waits on. Automatic analysis cannot read external reports, so the leak
+finding (SB001) and the Scout ESLint report would be imported by a separate CI
+analysis instead. **That import is prepared but has never run**: it is inert until the
+secrets below exist, and its results do not feed the main project's quality gate.
 
 `.github/workflows/sonar-import.yml` runs a fresh mini proof and hands both reports to the
 scanner:
@@ -13,6 +15,8 @@ scanner:
   queue. It is empty when the control or growth proof fails.
 
 The workflow skips itself until it is set up, so it never changes the main gate.
+The analysis token is scoped to the scanner step only; checkout, install and proof
+steps never see it.
 
 ## Turning it on (owner only)
 

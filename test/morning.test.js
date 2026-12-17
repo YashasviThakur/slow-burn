@@ -21,7 +21,7 @@ test('the Morning Report names each crew member and what needs the reader',()=>{
   const page=text(readFileSync(db.file('morning.html'),'utf8'));
   for(const heading of ['The crew’s night','What went wrong tonight','Needs your attention','What this run can’t tell you'])
     assert.ok(page.includes(heading),heading);
-  assert.match(page,/Scout : flagged 3 lines; 3 matched/);
+  assert.match(page,/Scout \(deterministic ESLint step\): flagged 3 lines; 3 matched/);
   assert.match(page,/Fixer \(Tirion\): proposed one line/);
   assert.match(page,/Verifier : no Omega receipt in this run/);
   assert.match(page,/Review the draft, and wait for SonarQube/);

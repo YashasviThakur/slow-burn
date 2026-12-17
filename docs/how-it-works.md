@@ -86,7 +86,7 @@ flowchart LR
 | --- | --- | --- |
 | **Omega** | Runs the shift as checkpointed stages, journals results, resumes after interruption. | Incomplete stages restart with a fresh pool; finished results are hash-checked. |
 | **Tirion investigator** | Diagnoses the failure from measured counts. | Tool-disabled session; it sees evidence, not credentials. |
-| **Tirion fixer** | Proposes a small response-lifecycle predicate. | Isolated session; a strict parser converts only allowed conditions — no generated code is evaluated. |
+| **Tirion fixer** | Proposes a small response-lifecycle predicate. | Isolated session; a strict parser converts only allowed conditions. Raw model output never runs — only the grammar-checked predicate reconstructed from a fixed template is executed. |
 | **Verifier** | Replays the candidate against fresh controls under two timings. | Never given to the candidate worker; held-out trials stay held out. |
 | **SonarQube Cloud** | Quality gate on the committed code. | Exact-revision match required; a stale or missing verdict blocks review. |
 | **Human** | Reviews the Morning Report and decides. | No automatic merges, ever. |
@@ -205,7 +205,7 @@ This uses two model turns. Omega measures the failure and the capacity
 control, sends the counts to a Tirion investigator, then sends the diagnosis
 to an isolated Tirion fixer. Both sessions have tools disabled. A strict
 parser converts a small set of allowed response-lifecycle conditions into a
-predicate. No generated code is evaluated. The verifier checks a completed
+predicate. Raw model output never runs; only the grammar-checked predicate reconstructed from a fixed template is executed. The verifier checks a completed
 request and a closed response, then replays the candidate under two timings.
 Open `runs/case01/morning.html` for the trace and the proposed guard.
 
@@ -265,7 +265,7 @@ Keep runs private until the logs have been reviewed.
 The three-arm proof (`npm run proof`) writes its own `morning.html`. Under the charts
 it reads like a note left for the morning shift, built only from the saved files:
 
-- **The crew's night:** one line each for Scout, Detective, Fixer, Verifier and SonarQube.
+- **The crew's night:** one line each for Scout (a deterministic ESLint step, not an agent process), Detective, Fixer, Verifier and SonarQube.
 - **What went wrong tonight:** restarts, rejected Tirion turns, fresh target segments,
   control alarms, failed requests, missing cost records and a failed gate. A clean night
   says so, without claiming that nothing happened between samples.
@@ -298,8 +298,10 @@ runs/             # generated evidence (git-ignored, never auto-pushed)
 - **The agent never grades itself.** Tirion proposes; an independent verifier
   replays against fresh controls; SonarQube gates committed code; a human
   decides.
-- **No generated code is evaluated.** The fixer can only express a small set
-  of allowed response-lifecycle conditions, converted by a strict parser.
+- **Raw model output never runs.** The fixer can only express a small set
+  of allowed response-lifecycle conditions, converted by a strict parser into
+  a predicate reconstructed from a fixed template; that reconstruction is the
+  only thing executed.
 - **Least privilege.** Candidate workers never receive the verifier, held-out
   trials, repository credentials or the gate token. Use a separate isolated
   workspace for generated candidates.
