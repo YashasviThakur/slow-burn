@@ -1,0 +1,1 @@
+{"name":"slow-burn","private":true,"type":"module","version":"0.1.0","engines":{"node":">=24"},"scripts":{"test":"node --test"},"dependencies":{"@future-agi/omega-core":"1.5.0","@future-agi/omega-memory":"1.5.0","@future-agi/omega-sdk":"1.5.0","httpxy":"0.5.6"}}

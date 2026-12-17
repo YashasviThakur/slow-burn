@@ -1,0 +1,11 @@
+node_modules/
+runs/
+.env*
+!.env.example
+.scannerwork/
+coverage/
+*.log
+*.pem
+*.key
+.tirion/
+.omega/
