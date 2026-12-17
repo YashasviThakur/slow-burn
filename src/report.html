@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow Burn • Morning report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c161e;color:#f7f4ea;font:16px/1.5 "Segoe UI",sans-serif}
+main{width:min(1080px,92%);margin:auto;padding:34px 0 58px}
+header,footer,.between{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+header,footer,summary,small{font:12px/1.5 Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:#a2b7c6}
+header{padding-bottom:24px;border-bottom:1px solid #35434d}
+strong,summary,a{color:#ffbb65}strong{font-size:16px}strong:before{content:'◒';margin-right:9px;font-size:20px}
+h1{font:normal clamp(38px,5vw,68px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:38px 0 12px}
+p{margin:0;color:#b9cbd6;max-width:760px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin:32px 0}
+article{padding:24px;background:#13232e;border:1px solid #293e4a;border-radius:12px}
+svg{width:100%;display:block;margin:15px 0}svg text{fill:#b6c7d0;font:12px Consolas,monospace}
+input{accent-color:#ffbb65;width:100%;cursor:pointer}
+output,b{color:#76e0c9}h2{font-size:21px;line-height:1.25;margin:13px 0 8px}
+hr{border:0;border-top:1px solid #35434d;margin:20px 0}
+table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}
+td,th{padding:13px 9px;border-bottom:1px solid #2e424f}
+th{font-size:12px;font-weight:500;color:#a2b7c6;text-transform:uppercase;letter-spacing:1px}
+td{font:14px Consolas,monospace}td:first-child{font:600 15px "Segoe UI",sans-serif}
+details{padding:20px 0}summary{cursor:pointer}pre{overflow:auto;color:#a2b7c6}
+footer{letter-spacing:0;text-transform:none}footer span{overflow-wrap:anywhere}
+@media(max-width:760px){.grid{grid-template-columns:1fr}article{padding:16px}header{font-size:10px}}
+</style></head><body><main>
+<header><strong>Slow Burn</strong><span>Morning report &nbsp; / &nbsp; Local replay</span><span id="run"></span></header>
+<h1 id="headline"></h1><p id="intro"></p>
+<div class="grid"><article>
+<div class="between"><small>Busy sockets</small><output id="position"></output></div>
+<svg viewBox="0 0 480 200" role="img" aria-label="Busy sockets after each cancellation" id="plot"></svg>
+<label for="scrub">Inspect each cancellation</label><input type="range" id="scrub" min="1" max="4" value="4">
+<div class="between"><span style="color:#ffbb65" id="before"></span><b id="after"></b></div>
+</article><section>
+<small>01 &nbsp; / &nbsp; The control</small>
+<h2 id="control"></h2><p id="why"></p><hr>
+<small>02 &nbsp; / &nbsp; Review decision</small>
+<h2 id="decision"></h2><p>Review the middleware guard against <a href="https://github.com/unjs/httpxy/issues/199">httpxy #199</a>. This local experiment uses four slots. The upstream project is unchanged.</p>
+</section></div>
+<div class="between"><h2>Request ledger</h2><small id="recovery"></small></div>
+<div style="overflow:auto"><table><thead><tr><th>Experiment</th><th>Busy / limit</th><th>Direct</th><th>Normal</th><th>Slow</th><th>Verdict</th></tr></thead><tbody id="ledger"></tbody></table></div>
+<details><summary>Inspect Omega trace · UTC</summary><pre id="trace"></pre></details>
+<footer><span>SHA-256 · summary.json<br><span id="hash"></span></span><span>Local checks only · Cloud gate unverified</span></footer>
+</main><script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const set=(id,s)=>$(id).textContent=s;
+const [base,larger,guard]=data.results;
+set('run',data.id);
+set('headline',data.confirmed?'The next request got through.':'The evidence is incomplete.');
+set('intro',data.confirmed?'Four cancellations stalled the original proxy. The guarded proxy served both normal and slow requests in two timing trials.':'Check the request ledger and trace before trusting this candidate.');
+set('control',larger.normal==='ok'?'More capacity kept the proxy running.':'The larger pool failed its probe.');
+set('why','The pool grew from '+base.maxSockets+' to '+larger.maxSockets+' slots. After four cancellations, '+larger.residual+' sockets remained busy. A passing request alone cannot prove a repair.');
+set('decision',data.confirmed?'Guard passed locally. Review required.':'Hold for investigation.');
+set('hash',data.digest);
+set('recovery',data.trace.some(e=>e.detail==='resume')?'Omega resumed from checkpoint':'Single workflow run');
+set('trace',data.trace.map(e=>[e.time,e.stage.padEnd(12),e.detail].join('   ')).join('\n'));
+data.results.forEach((r,i)=>{
+ const row=$('ledger').insertRow();
+ for(const v of [['Original','Double pool','Guard','Guard · alternate'][i],r.residual+' / '+r.maxSockets,r.direct,r.normal,r.slow,r.verdict])row.insertCell().textContent=v;
+ row.lastChild.style.color=r.verdict==='PASS'?'#76e0c9':'#ffbb65';
+});
+function draw(){
+ const n=Number($('scrub').value);
+ set('position',n+' of 4 cancellations');
+ let chart='';
+ for(let i=0;i<=4;i++){
+   const y=172-38*i;
+   chart+='<path stroke="#344b59" d="M30 '+y+' H458"/><text x="5" y="'+(y+4)+'">'+i+'</text>';
+ }
+ for(const [r,key,name,color] of [[base,'before','Original','#ffbb65'],[guard,'after','Guard','#76e0c9']]){
+   const pts=r.samples.slice(0,n).map((s,i)=>[40+134*i,172-38*s.busy]);
+   chart+='<polyline stroke="'+color+'" fill="none" stroke-width="3" points="'+pts.join(' ')+'"/>';
+   for(const [x,y] of pts) chart+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"/>';
+   set(key,name+' · '+r.samples[n-1].busy+' busy');
+ }
+ $('plot').innerHTML=chart;
+}
+$('scrub').oninput=draw;draw();
+</script></body></html>

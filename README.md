@@ -21,3 +21,7 @@ dispatches, not deliveries to the upstream. Each case uses a fresh local pool.
 Omega checkpoints and journals each stage. Incomplete stages get a new pool on restart.
 Finished results are cached, so use a new name to measure code changes.
 These are deterministic workflow tools. No live AI repair or remote quality gate yet.
+
+Open the generated morning.html in your browser. Drag the slider to inspect
+each measured cancellation and expand the timeline to see restart boundaries.
+The SHA-256 fingerprint refers to the adjacent summary.json.

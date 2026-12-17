@@ -2,6 +2,7 @@ import {FileWorkflowRunStore, workflowRunStoreToolJournal, AgentWorkflowRunner, 
   defineWorkflow, inputStep, outputStep, tool, toolStep} from '@future-agi/omega-core';
 import {mkdirSync, existsSync, readFileSync, writeFileSync, renameSync, appendFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {report} from './report.js';
 import {trial, verdict} from './lab.js';
 
 const id = process.argv[2] ?? 'shift-' + Date.now();
@@ -63,6 +64,8 @@ const confirmed = base.normal==='timeout' && base.direct==='ok' && base.warm==='
   guard.verdict==='PASS' && alternate.verdict==='PASS';
 save('summary.json',{id,confirmed,results});
 log('summary',confirmed ? 'Regression reproduced. Guard passed both timings.' : 'Inconclusive');
-console.log(join(dir,'summary.json'));
+report(dir);
+console.log(join(dir,'morning.html'));
 if (!confirmed) process.exitCode=1;
+
 
