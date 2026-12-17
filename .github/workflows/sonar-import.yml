@@ -1,0 +1,64 @@
+# Imports Slow Burn's own findings into SonarQube Cloud: the Scout ESLint report and the
+# SB001 resource-retention issue from a fresh mini proof.
+#
+# It does nothing until two settings exist, so the working automatic-analysis gate on the
+# main project is never touched:
+#   - secret   SONAR_TOKEN         a SonarQube Cloud analysis token
+#   - variable SONAR_CI_PROJECT    key of a separate project with automatic analysis off
+#   - variable SONAR_ORGANIZATION  the SonarQube Cloud organization key
+# See docs/sonar-import.md.
+name: Sonar import
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_CI_PROJECT: ${{ vars.SONAR_CI_PROJECT }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+    steps:
+      - name: Not set up yet
+        if: env.SONAR_TOKEN == '' || env.SONAR_CI_PROJECT == '' || env.SONAR_ORGANIZATION == ''
+        run: echo "Sonar import is off. Add SONAR_TOKEN, SONAR_CI_PROJECT and SONAR_ORGANIZATION to turn it on (docs/sonar-import.md)."
+
+      - uses: actions/checkout@v4
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        with:
+          node-version-file: .nvmrc
+
+      - name: Fresh mini proof
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        run: |
+          npm ci --ignore-scripts
+          npm install --no-save --ignore-scripts @sonar/scan@5.1.0
+          npm run proof -- sonar-ci
+
+      # The official npm scanner at a fixed version, installed above without install scripts,
+      # so no third-party action or on-demand download runs with the token.
+      - name: Scan and import
+        if: env.SONAR_TOKEN != '' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
+        run: >
+          ./node_modules/.bin/sonar-scanner-npm
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.projectKey="$SONAR_CI_PROJECT"
+          -Dsonar.organization="$SONAR_ORGANIZATION"
+          -Dsonar.sources=.
+          -Dsonar.exclusions='node_modules/**,runs/**/*.jsonl,runs/**/crew/**'
+          -Dsonar.eslint.reportPaths=runs/sonar-ci/eslint.json
+          -Dsonar.externalIssuesReportPaths=runs/sonar-ci/sonar-external.json
