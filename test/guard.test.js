@@ -34,3 +34,8 @@ test('dispatches a complete request once and returns the proxy result', () => {
   assert.strictEqual(calls[0][1], res);
   assert.strictEqual(calls[0][2], options);
 });
+
+test('an ended response is never dispatched even before destruction',()=>{
+  const proxy={web(){assert.fail('unexpected dispatch');}};
+  forward(proxy,{complete:true},{destroyed:false,writableEnded:true},{});
+});

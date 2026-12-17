@@ -29,7 +29,7 @@ function probe(url, arrived) {
 
 // Fixed loopback-only regression fixture. The client closes the downstream
 // response before dispatch. No caller-provided addresses or traffic parameters.
-export async function trial(mode, alternate = false, profile = "replay", record = () => {}) {
+export async function trial(mode, alternate = false, profile = "replay", record = () => {}, candidate = forward) {
   if (!['baseline','larger','guard'].includes(mode)) throw Error('Unknown case');
   const maxSockets = mode === 'larger' ? capacity * 2 : capacity;
   const agent = new http.Agent({keepAlive:true, maxSockets});
@@ -51,7 +51,7 @@ export async function trial(mode, alternate = false, profile = "replay", record 
     }
     try {
       const options = { target, agent };
-      if (mode === 'guard') await forward(proxy,req,res,options);
+      if (mode === 'guard') await candidate(proxy,req,res,options);
       else await proxy.web(req,res,options);
     } catch { res.destroy(); }
   });

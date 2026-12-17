@@ -26,7 +26,7 @@ footer{letter-spacing:0;text-transform:none}footer span{overflow-wrap:anywhere}
 </style></head><body><main>
 <header><strong>Slow Burn</strong><span>Morning report &nbsp; / &nbsp; Local replay</span><span id="run"></span></header>
 <h1 id="headline"></h1><p id="intro"></p>
-<div class="grid"><article>
+<section id="repair" hidden><hr><small>Tirion · proposed guard</small><h2 id="source"></h2><p id="diagnosis"></p></section><div class="grid"><article>
 <div class="between"><small>Busy sockets</small><output id="position"></output></div>
 <svg viewBox="0 0 480 200" role="img" aria-label="Busy sockets after each cancellation" id="plot"></svg>
 <label for="scrub">Inspect each cancellation</label><input type="range" id="scrub" min="1" max="4" value="4">
@@ -47,13 +47,18 @@ const $=id=>document.getElementById(id);
 const set=(id,s)=>$(id).textContent=s;
 const [base,larger,guard]=data.results;
 set('run',data.id);
+if (data.repair) {
+  $('repair').hidden=false;
+  set('source',data.repair.source);
+  set('diagnosis',data.repair.diagnosis);
+}
 set('headline',data.confirmed?'The next request got through.':'The evidence is incomplete.');
 set('intro',data.confirmed?'Four cancellations stalled the original proxy. The guarded proxy served both normal and slow requests in two timing trials.':'Check the request ledger and trace before trusting this candidate.');
 set('control',larger.normal==='ok'?'More capacity kept the proxy running.':'The larger pool failed its probe.');
 set('why','The pool grew from '+base.maxSockets+' to '+larger.maxSockets+' slots. After four cancellations, '+larger.residual+' sockets remained busy. A passing request alone cannot prove a repair.');
 set('decision',data.confirmed?'Guard passed locally. Review required.':'Hold for investigation.');
 set('hash',data.digest);
-if(data.review) set('gate',data.review.ok?'Cloud gate OK · '+data.review.revision.slice(0,9):'HOLD · '+(data.review.reason||data.review.status));
+if(data.review) set('gate',data.review.ok?'Harness gate OK · '+data.review.revision.slice(0,9):'HOLD · '+(data.review.reason||data.review.status));
 set('recovery',data.trace.some(e=>e.detail==='resume')?'Omega resumed from checkpoint':'Single workflow run');
 set('trace',data.trace.map(e=>[e.time,e.stage.padEnd(12),e.detail].join('   ')).join('\n'));
 data.results.forEach((r,i)=>{
@@ -79,4 +84,3 @@ function draw(){
 }
 $('scrub').oninput=draw;draw();
 </script></body></html>
-

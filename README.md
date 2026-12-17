@@ -20,7 +20,7 @@ The client disconnects after middleware starts. The late counter measures proxyR
 dispatches, not deliveries to the upstream. Each case uses a fresh local pool.
 Omega checkpoints and journals each stage. Incomplete stages get a new pool on restart.
 Finished results are cached, so use a new name to measure code changes.
-These are deterministic workflow tools. No live AI repair or remote quality gate yet.
+Replay is deterministic. See the separate live workflow below.
 
 Open the generated morning.html in your browser. Drag the slider to inspect
 each measured cancellation and expand the timeline to see restart boundaries.
@@ -47,8 +47,7 @@ No automatic merges. Use a new name for each new revision.
 ## Current limits
 
 The guard is a reference implementation based on the original issue.
-Omega is running deterministic tools. Live Tirion authorship, SonarQube
-configuration and a logged unattended agent shift remain to be demonstrated.
+A logged six-hour unattended agent shift remains to be demonstrated.
 Use a separate isolated workspace for generated candidates. Never give a
 candidate worker the verifier, held-out trials, repository credentials or gate token.
 
@@ -56,3 +55,17 @@ Without SONAR_TOKEN, review reads the GitHub check through an authenticated gh C
 Only the SonarQube Cloud app on this project, main and the measured commit can
 approve. A neutral check or missing verdict keeps the report on hold.
 Tirion wrote test/guard.test.js in a tool-disabled session. Reviewed before execution.
+
+### Live investigation and repair
+
+Run node src/cli.js case01 live with a configured Tirion installation (paths in src/binaries.js).
+This uses two model turns. Omega measures the failure and capacity control, sends the
+counts to a Tirion investigator, then sends the diagnosis to an isolated Tirion fixer.
+Both sessions have tools disabled. A strict parser converts a small set of allowed
+response lifecycle conditions into a predicate. No generated code is evaluated.
+The verifier checks a completed request and a closed response, then replays the
+candidate under two timings. Open runs/case01/morning.html for the trace and proposed guard.
+A live result is a proposal. The GitHub gate covers committed code only.
+
+On December 17 the livepilot run proposed a destroyed-or-ended response guard.
+It passed both trials and was reviewed before inclusion in src/guard.js.
