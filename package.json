@@ -22,6 +22,8 @@
     "eval": "node eval/run.js",
     "health": "node proof/health.js",
     "queue": "node proof/queue.js",
+    "night": "node proof/supervise.js",
+    "redteam": "node proof/redteam.js",
     "sonar:loop": "node proof/sonar-loop.js",
     "h3": "node proof/h3-run.js",
     "verify:shift": "node proof/verify-shift.js"

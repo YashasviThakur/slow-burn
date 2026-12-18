@@ -29,7 +29,7 @@ export function isSonarRun(run,sha){
     return url.origin==='https://sonarcloud.io'&&url.searchParams.get('id')===PROJECT;
   }catch{return false;}
 }
-function api(path,body){
+export function api(path,body){
   const response=execFileSync(binary('gh'),['api','repos/'+repo+path,...(body?['--method','POST','--input','-']:[])],
     {input:body?JSON.stringify(body):undefined,encoding:'utf8',timeout:30000});
   return JSON.parse(response);

@@ -1,14 +1,15 @@
 // The night's work queue: each target is reproduced, repaired and verified (or honestly given up
 // on) in turn, sharing the crew's lesson memory. A failed target does not stop the queue, and
 // rerunning the same id skips targets already finished and resumes the rest.
-// Usage: node proof/queue.js <id> [--live] [--night]
+// Usage: node proof/queue.js <id> [--live] [--night] [--draft]
+// With --draft each verified live repair ends as a draft pull request for the gate and a person.
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
 import {store,lock,root} from './store.js';
 
 const args=process.argv.slice(2);
 const id=args[0]??'queue-'+Date.now();
-const flags=args.includes('--live')?['--live']:[];
+const flags=['--live','--draft'].filter(f=>args.includes(f));
 const db=store(id);
 process.on('exit',lock(db));
 const memory=join(root,'runs','memory','lessons.jsonl');

@@ -87,5 +87,9 @@ export function enumerate(maxLiterals=2){
     if(a.field===b.field)continue;
     add([[a],[b]]);add([[a,b]]);
   }
+  if(maxLiterals>=3)for(const a of lits)for(const b of lits)for(const c of lits){
+    if(new Set([a.field,b.field,c.field]).size<3)continue;
+    add([[a],[b],[c]]);add([[a,b],[c]]);add([[a,b,c]]);
+  }
   return out;
 }
