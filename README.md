@@ -79,7 +79,7 @@ npm run queue -- night02            # offline replay of both targets; add --live
   (`runs/memory/`) and not verified again on a later run.
 - **Sonar loop:** `npm run sonar:loop -- s1 --pr N [--open]` hands open findings to Tirion and opens a
   draft PR that the gate judges. It cannot edit tests, the verifier, the grammar, fixtures or CI. It is
-  unit-tested with stand-ins and **has not yet run against real findings**.
+  unit-tested with stand-ins and has run live on one real finding ([draft PR 23](https://github.com/YashasviThakur/slow-burn/pull/23): gate passed, 0 new issues). Findings in HTML are skipped.
 
 ## ▶️ Judge quick-start (< 5 min, no accounts or tokens)
 
