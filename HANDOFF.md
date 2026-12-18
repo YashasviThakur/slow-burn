@@ -11,35 +11,30 @@ Open [the PDF](evidence/Morning-Report.pdf). This is the actual accelerated proo
 | 50–85 s | Show Scout, actual Tirion work and the restricted evidence packet. The issue reporter gets credit. |
 | 85–115 s | Show the one-line draft, the same test red and green, and a zero-residual guarded replay. |
 | 115–135 s | Show the real mid-Fixer kill, resume and single reservation. Label the drill separately. |
-| 135–170 s | Show the actual overnight log, verified main SHA, passing Sonar gate and the review decision. Only use overnight numbers once measured. |
+| 135–170 s | Show the actual overnight log, verified main SHA, passing Sonar gate and the review decision. Overnight numbers are in `evidence/night01/`. |
 
-## Remaining work
+## Current state (18 Dec 2026)
 
-- Run the logged six-hour unattended night shift (`npm run preflight` first, then
-  `npm run proof -- <id> --live --night` on AC power, lid open). Do not overlap runs.
-  A night run copies itself into `evidence/<id>/` when it ends and refuses to
-  overwrite an existing folder; review it before committing, or export manually
-  with `npm run export -- <id>` (`--replace` only to overwrite deliberately).
-- Keep one backup night in reserve if the first run fails, and leave the final
-  day for the demo recording, a fresh-checkout dry run and submission with buffer.
-- Tirion must be in a usual install location or on PATH, or set
-  `SLOW_BURN_TIRION` to its absolute path. There is no machine-specific fallback.
-- If the Sonar import experiment has no verified gate change, use the already
-  working Scout + GitHub check path. No unsupported claims.
+- `night01` (256 slots, pinned `4dc6715`) **completed**: control 0 busy / 0 failed; original 256 of 256 busy,
+  queue 35, 35 failed, upstream healthy; repaired 0 / 0 / 0. Evidence in [`evidence/night01/`](evidence/night01/),
+  report [PDF](evidence/night01-Morning-Report.pdf). Ends at human review.
+- `shift01` (four-slot guarded endurance): 36 windows, 4,320 probes, `npm run verify:shift`.
+- Do not start another long run unless the owner asks.
 
-## Nominal live sequence
+## Remaining work (owner decisions)
 
-| Time from start | Work |
-|---|---|
-| 0–1 h | Source, pin and limit checks. Warm-up, control traffic and direct health probes. |
-| 1–2 h | Finish most control cycles with matched scheduling. |
-| 2–3 h | At about 2 h 12 min retire the control process. Begin cancellations in a new pool. |
-| 3–4 h | Original arm continues. Watch busy slots and retained work. |
-| 4–5 h | Around 4 h 22 min check the predicted cap, then tail pressure. Run Detective, Fixer, same regression and begin guarded replay. |
-| 5–6 h | Guarded traffic under identical conditions. |
-| 6–6 h 36 min plus overhead | Finish guarded cycles, tail probes, review receipt, draft if enabled and evidence export. |
+- Approve publishing the repository; scan history and assets for secrets first.
+- Record the demo video (3 minutes at most; ask the owner for a style first). Script: [final audit](docs/final-audit.md).
+- Feedback form and submission; target 23 Dec 20:00 IST (deadline 23:59).
 
-This is three serial arms of 264 nominal 30-second cycles. The 2 h 10 min prediction is relative to the original arm. Reject any incomplete arm or control failure. A six-hour duration alone does not establish qualification.
+## Known traps
+
+- SonarQube Cloud main gate can fail on duplication when large generated HTML is committed (it did with the
+  night report; stored as `morning.html.txt`). Automatic analysis ignored `sonar.cpd.exclusions` in
+  `sonar-project.properties`. Check main's gate after every merge.
+- Windows CI runners are timing-flaky under load (crash drills, mini proof reporting `inconclusive`). Re-run
+  the failed job; do not weaken the tests.
+- The exporter omits Omega's `crew/promotion/decisions.jsonl` (local temp path, hash-chained) and records its hash.
 
 ## Sonar import decision
 
