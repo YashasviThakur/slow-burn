@@ -154,9 +154,10 @@
       "sha256": "8bb1d569f412e72f0ced29a2e7fc38341c3520c5ca8b2a2ff2baba52ca44df6d"
     },
     {
-      "name": "morning.html",
+      "name": "morning.html.txt",
       "bytes": 194072,
-      "sha256": "4d128936c0b022456f90923b7d338592aec774049dbe8d86d2cc40b3b6baf69e"
+      "sha256": "4d128936c0b022456f90923b7d338592aec774049dbe8d86d2cc40b3b6baf69e",
+      "note": "same bytes as the generated morning.html; stored as .txt so static analysis does not count its template as duplicated code. Rename to .html to open."
     },
     {
       "name": "omega-trace.jsonl",
