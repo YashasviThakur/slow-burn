@@ -251,7 +251,8 @@ live Tirion diagnosis and guard · Sonar gate check · draft PR flow ([PR #1](ht
 raw log and per-window hashes in [`evidence/shift01/`](evidence/shift01/), re-checkable with `npm run verify:shift`
 (this run soaks the *guarded* proxy; it is endurance evidence, not the leak experiment) ·
 256-slot preflight passed · **256-slot live night `night01`: control 0, original 256 busy / queue 35 / 35 failed, repaired 0** ([`evidence/night01/`](evidence/night01/))
-⏳ Demo video · public repo (owner's decision)
+✅ Public repo (19 Dec)
+⏳ Demo video
 
 <div align="center">
 
