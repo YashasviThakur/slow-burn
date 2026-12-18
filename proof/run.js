@@ -12,11 +12,13 @@ import {exportRun} from './export.js';
 import {render} from './report.js';
 import {openCrew,detective,fixer,verifier,ledger,scoped} from './crew.js';
 import {sonarExports} from './sonar.js';
+import {openLessons,asHistory} from './memory.js';
 
 const args=process.argv.slice(2);
 const id=args[0]??'mini-'+Date.now();
 const live=args.includes('--live');
 const profile=args.includes('--night')?'night':'mini';
+const memoryFile=args.includes('--memory')?args[args.indexOf('--memory')+1]:'';
 const db=store(id);
 const meta={...environment(profile),id,profile,live,policy:plan.profiles[profile],seed:plan.seed};
 if(!global.gc)throw Error('Use npm run proof -- name');
@@ -64,7 +66,9 @@ const stages={
     const decision=get('detective');
     if(decision.decision&&decision.decision!=='repair')
       return {mode:'not attempted',reason:'The Detective abstained ('+decision.hypothesis+', '+decision.confidence+')',attempts:[]};
-    const history=[],attempts=[];
+    const lessons=memoryFile?openLessons(memoryFile):null;
+    const recalled=lessons?.recall('httpxy')??[];
+    const history=asHistory(recalled),attempts=[];
     const limit=live?plan.maxAttempts:1;
     for(let attempt=1;attempt<=limit;attempt++){
       let proposal=readOrQuarantine(db,'proposal-'+attempt+'.json');
@@ -85,6 +89,10 @@ const stages={
         if(proposal.reason==='Model request cap reached'||proposal.reason==='Run budget exhausted')break;
         continue;
       }
+      if(recalled.some(l=>l.guard===proposal.source)){
+        db.event('verifier','candidate '+attempt+' was already rejected in an earlier run; not re-verified');
+        continue;
+      }
       const {next}=patch(proposal.source,proposal.line);
       db.save('staged.json',proposal);
       db.save('candidate-'+attempt+'.js',next);
@@ -103,6 +111,8 @@ const stages={
       if(verdict.passed)return {...proposal,attempt,verified:true,verification:'verify-'+attempt+'.json',attempts,history};
       db.event('verifier','rejected candidate '+attempt);
       history.push(lesson(attempt,proposal,verdict));
+      lessons?.remember({target:'httpxy',guard:proposal.source,
+        visibleFailed:verdict.lifecycle?.visibleFailed??null,heldoutFailed:verdict.lifecycle?.heldoutFailed??null});
     }
     return {mode:'found, not fixed',attempts,history};
   },
