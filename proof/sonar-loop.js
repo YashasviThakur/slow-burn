@@ -1,7 +1,8 @@
 // Close the SonarQube loop: read the open findings on a pull request (or main), let Tirion propose
 // a replacement for the few lines around each one, put it on a new branch as a draft PR, and let
 // the gate decide. Nothing is merged and the proposed code is never executed on this machine.
-// Usage: node proof/sonar-loop.js <id> [--pr N] [--open]     (without --open: propose only)
+// Usage: node proof/sonar-loop.js <id> [--pr N] [--open] [--findings file.json]
+// Without --open it only proposes. The file is [{path,line,rule,message}].
 // With SONAR_TOKEN set the agent sees rule and message; without it only file and line, which
 // GitHub's check annotations expose.
 import {readFileSync,writeFileSync} from 'node:fs';
@@ -71,10 +72,11 @@ function api(path,body,method){
     {input:body?JSON.stringify(body):undefined,encoding:'utf8',timeout:30000}));
 }
 
-export async function run(db,{pr=null,open=false,call=api,get=fetch,token=process.env.SONAR_TOKEN,
+export async function run(db,{pr=null,open=false,given=null,call=api,get=fetch,token=process.env.SONAR_TOKEN,
   propose=async(label,text,view)=>(await turn(db,label,text,evaluateSpendBudget,{check:t=>checkReplacement(t,view)})).text,
   sha=pr?call('/pulls/'+pr).head.sha:git('rev-parse','HEAD'),read=path=>readFileSync(join(root,path),'utf8'),gate={}}={}){
-  const all=await findings({pr,token,sha,call,get});
+  // Findings copied from the SonarQube page can stand in for the API when there is no token.
+  const all=given??await findings({pr,token,sha,call,get});
   const chosen=all.filter(f=>editable(f.path)).slice(0,plan.maxCalls-1);
   const report={sha,found:all.length,skipped:all.filter(f=>!editable(f.path)).map(f=>f.path+':'+f.line),changes:[]};
   const files={};
@@ -116,6 +118,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const id=args[0]??'sonar-'+Date.now();
   const db={...store(id),id};
   process.on('exit',lock(db));
-  const report=await run(db,{pr:args.includes('--pr')?Number(args[args.indexOf('--pr')+1]):null,open:args.includes('--open')});
+  const report=await run(db,{pr:args.includes('--pr')?Number(args[args.indexOf('--pr')+1]):null,open:args.includes('--open'),
+    given:args.includes('--findings')?JSON.parse(readFileSync(args[args.indexOf('--findings')+1],'utf8')):null});
   console.log(JSON.stringify(report,null,2));
 }

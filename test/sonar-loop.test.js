@@ -40,3 +40,11 @@ test('findings become a draft pull request that waits for the gate',async()=>{
   assert.equal(report.pull.gate.status,'pending');
   assert.ok(!posts.some(p=>/merge/.test(p.path)));
 });
+
+test('findings given by hand replace the API',async()=>{
+  const report=await run({save(){}},{sha:'b'.repeat(40),read:()=>source,token:undefined,
+    call:()=>{throw Error('must not be called');},
+    given:[{path:'src/x.js',line:3,rule:'r',message:'m'}],propose:async()=>'{"abstain":true,"reason":"n"}'});
+  assert.equal(report.found,1);
+  assert.match(report.changes[0].outcome,/abstained/);
+});
