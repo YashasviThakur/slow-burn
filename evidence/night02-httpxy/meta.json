@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "httpxy": "b81fd733d77e3adecccb3385efe83d91100ca9c9",
+  "module": "ab46d4a92edc158d4cf30aa4a2cfbe2f66c8f1731f51be2107bddd3e00f9d4a5",
+  "node": "v26.2.0",
+  "nodeMatchesPlan": true,
+  "os": "win32 10.0.26300 x64",
+  "machine": {
+    "cpus": 16,
+    "cpu": "AMD Ryzen 7 7435HS",
+    "memoryGb": 24
+  },
+  "lock": "7536e978430663bf7f42555d3cdd0e65b100976c0356756fbf32832b28a005ad",
+  "plan": "2963c5abd4da51ded2f0cec2872926352627b14ac3156d26d542d2dcb660759a",
+  "integrity": "sha512-iqc3nOxvNb5FxbhJozt8wNmHgjlmk4zzba512jMEXVwHCEBCbGAj49eGfy5PI8ts3/LFSFq8siiSNqwfY1AlfQ==",
+  "revision": "8185d2b142f564770e6d1abf06320373a8e1981b",
+  "dirty": false,
+  "id": "night02-httpxy",
+  "profile": "night",
+  "live": true,
+  "policy": {
+    "slots": 256,
+    "interval": 30000,
+    "warmup": 5
+  },
+  "seed": 172026
+}

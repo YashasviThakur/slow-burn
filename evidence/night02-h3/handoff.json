@@ -1,0 +1,22 @@
+{
+  "id": "night02-h3",
+  "target": "h3",
+  "merge": false,
+  "status": "human review",
+  "retained": {
+    "control": 0,
+    "original": 20,
+    "repaired": 0
+  },
+  "repair": "if (res.destroyed) return next();",
+  "mode": "Tirion",
+  "attempts": [
+    {
+      "attempt": 1,
+      "mode": "Tirion",
+      "source": "if (res.destroyed) return;",
+      "verified": true
+    }
+  ],
+  "recalledLessons": 0
+}

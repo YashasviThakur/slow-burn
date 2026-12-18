@@ -1,0 +1,31 @@
+{
+  "mode": "Tirion",
+  "attempt": 1,
+  "path": "fixtures/forward.js",
+  "source": "if (res.destroyed || res.writableEnded || res.closed) return;",
+  "line": 3,
+  "original": "55b990e333900a429b0c9bfa89c9a2213de5c58494fd84c1154959f15243d0fb",
+  "candidate": "15eeb69496e0414368d937b699437945257720bd9a9a3d23f971d410e8816c8b",
+  "oldPass": false,
+  "newPass": true,
+  "case": {
+    "forward": false,
+    "req": {
+      "complete": true,
+      "destroyed": false,
+      "readableAborted": false
+    },
+    "res": {
+      "destroyed": true,
+      "writableEnded": false,
+      "closed": true,
+      "headersSent": false
+    }
+  },
+  "rationale": "Skip dispatch when the response has been destroyed, ended, or closed. Request completion and destruction alone do not reliably mean the client cannot receive a response; headers sent alone also does not mean the response is finished.",
+  "evidence": [
+    "The original arm dispatched 256 times after client close, while the control dispatched zero times.",
+    "Busy slots grew from 1 to 256 in the original arm while remaining at zero in the control."
+  ],
+  "confidence": "medium"
+}

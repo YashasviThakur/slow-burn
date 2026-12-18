@@ -1,0 +1,17 @@
+{
+  "file": "after-1797597022716.jsonl",
+  "segment": 1797597022716,
+  "os": {
+    "type": "Windows process handles",
+    "soft": null
+  },
+  "decision": {
+    "slope": 0,
+    "r2": 0,
+    "leak": false,
+    "flat": true,
+    "upstream": true,
+    "matched": true
+  },
+  "breaks": []
+}

@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "run": "night02-h3",
+  "exportedAt": "2026-12-18T14:50:08.525Z",
+  "files": [
+    {
+      "name": "after.json",
+      "bytes": 237,
+      "sha256": "fa01c2c8e11c3eb2a77eb2c8abf1afe214fbe4d3faa2d25ec63b595736d3d20f"
+    },
+    {
+      "name": "before.json",
+      "bytes": 248,
+      "sha256": "316d12568bdab6bbb2605ceb22a81ccf601939870dc8167a02317dacb04934f2"
+    },
+    {
+      "name": "candidate.js",
+      "bytes": 33,
+      "sha256": "89e8dc2de1b0850253bb9c881b437b1c955f90f98beba24c66d0fed4826223b5"
+    },
+    {
+      "name": "control.json",
+      "bytes": 238,
+      "sha256": "a155e6f362906486ac9163690c2851e68a26f48d49713505066a8dc6ba52f93b"
+    },
+    {
+      "name": "crew.json",
+      "bytes": 1166,
+      "sha256": "101d951dc4c89463b0c8a9ef5e9be1fe56cb70b0d94f3d12fad08a9948b1bb81"
+    },
+    {
+      "name": "crew/artifacts/76/76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6",
+      "bytes": 19,
+      "sha256": "76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+    },
+    {
+      "name": "crew/artifacts/f6/f6712633572548d40af6b1c98d75de3f0dd8aa57bf3f7157e26fd3660aff03a7",
+      "bytes": 55,
+      "sha256": "f6712633572548d40af6b1c98d75de3f0dd8aa57bf3f7157e26fd3660aff03a7"
+    },
+    {
+      "name": "crew/memory/events.jsonl",
+      "bytes": 1971,
+      "sha256": "8bd8c4cca334e0dede61e2e5d73eda9bcdcc39c034832ff78759d7a6e68032c8"
+    },
+    {
+      "name": "crew/memory/events.jsonl.anchor.json",
+      "bytes": 165,
+      "sha256": "930e5e7dce45c65db70ce1cc2a0d97711c171aa568a3f10716330d8b8b9d9ab8"
+    },
+    {
+      "name": "crew/process/kernel.snapshot.json",
+      "bytes": 7016,
+      "sha256": "a5b5bc225f8bcb83b483f1251a46733b46e234fc656cf8c32de7e54a5840925f"
+    },
+    {
+      "name": "crew/society/by-id/c52f31032ab7bc31e2545cb2ce6c2e99d8b587629022d705d06a54c386be6f75.jsonl",
+      "bytes": 11433,
+      "sha256": "99d098c9f40e57f372ff8b0115c75621ba79b41bd02edb7535f2eef1f1fc74aa"
+    },
+    {
+      "name": "crew/society/by-id/c52f31032ab7bc31e2545cb2ce6c2e99d8b587629022d705d06a54c386be6f75.snapshot.json",
+      "bytes": 12172,
+      "sha256": "ad9e428dece22aa88bba70468b48721763bc2570420d778fdc9b9bbbbc33acb2"
+    },
+    {
+      "name": "fixer.json",
+      "bytes": 294,
+      "sha256": "a3b14247ece9503d1ae4c61f24ccecaeb160c6e8ed21e949611616d5c3af40cd"
+    },
+    {
+      "name": "fixer.omega.json",
+      "bytes": 534,
+      "sha256": "ceb6ae19846568ceca630482a02991767f23a1557f50acd5ac63c8b53d63de4d"
+    },
+    {
+      "name": "handoff.json",
+      "bytes": 404,
+      "sha256": "f8f8c36339746db608cd34267bbf18c988d52d61e0b366aadf29df675f34242a"
+    },
+    {
+      "name": "meta.json",
+      "bytes": 58,
+      "sha256": "4997a4f5e475fa8e1e13c7042e4174b3d8b21b89c9d168d460f181c0670d68f6"
+    },
+    {
+      "name": "staged.json",
+      "bytes": 44,
+      "sha256": "56b9c4ae39695ea512ae65f3b1a6281f61a5e925879da33a00a05bd7c0b6cc13"
+    },
+    {
+      "name": "trace.jsonl",
+      "bytes": 987,
+      "sha256": "7cd9469d05bfcdfb4e9a31db82394bd575d2ba4fddc55eb793b4cb9f1e4a761c"
+    },
+    {
+      "name": "try1.reserved.json",
+      "bytes": 122,
+      "sha256": "aad7de065cc3d3c0d68306e52a0fd393ed5ffb1f88e0e19f8453aa98af040089"
+    },
+    {
+      "name": "try1.turn.json",
+      "bytes": 104,
+      "sha256": "2aa9394c8875563be84a42ecbca46ea19cf9b098bf075c5aff6b786c4658efe0"
+    },
+    {
+      "name": "try1.usage.json",
+      "bytes": 20,
+      "sha256": "e04fc65ad778c33bc5249a5dfa4f4a7cb04612f60fce23fd276a7383105fa622"
+    },
+    {
+      "name": "verifier.omega.json",
+      "bytes": 642,
+      "sha256": "d3dd61b709ac713636b2ef73f1c8f722fd0b6da4bdb608dd81b758d63f9a1520"
+    },
+    {
+      "name": "verify-1.json",
+      "bytes": 1756,
+      "sha256": "852f68c7dd187384090cc93af3b4fc6780ab55781a680b722ebd9c24b18f6369"
+    }
+  ],
+  "omitted": [
+    {
+      "name": "crew/promotion/decisions.jsonl",
+      "reason": "private machine path in a hash-chained file",
+      "bytes": 4640,
+      "sha256": "4b1bd2cf93fa5c770512cc9cddece36f533867e4aa657ea07d535d5895f3f696"
+    }
+  ],
+  "meta": {
+    "id": "night02-h3",
+    "target": "h3",
+    "live": true
+  },
+  "handoff": {
+    "id": "night02-h3",
+    "target": "h3",
+    "merge": false,
+    "status": "human review",
+    "retained": {
+      "control": 0,
+      "original": 20,
+      "repaired": 0
+    },
+    "repair": "if (res.destroyed) return next();",
+    "mode": "Tirion",
+    "attempts": [
+      {
+        "attempt": 1,
+        "mode": "Tirion",
+        "source": "if (res.destroyed) return;",
+        "verified": true
+      }
+    ],
+    "recalledLessons": 0
+  }
+}
