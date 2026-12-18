@@ -25,6 +25,9 @@ duplicate model calls; SonarCloud gate on main.
    emits a warning annotation and a job summary saying nothing was imported. Looking green was misleading.
 3. README status section and limits corrected (they still said the 6 h run was "planned 19 Dec").
 
+## Update after night01 (finished 18 Dec 09:39 IST)
+The 256-slot night ran on `4dc6715` and completed: control 0 busy / 0 failed; original 256 of 256 busy, queue 35, 35 failed, upstream healthy; repaired 0 / 0 / 0 over 256 cancellations. Fixer attempt 1 passed verification (7 / 7 lifecycle, 0 held-out failures). Evidence: `evidence/night01/` (46 files, hashes re-checked, 0 mismatches). Weaknesses 2 and 3 below are resolved as written; the rest stand. The exporter refused the run at first because Omega's `crew/promotion/decisions.jsonl` records a local temp path; it is now omitted with its hash in the manifest rather than edited (it is hash-chained).
+
 ## Brutally honest weaknesses (highest cost first)
 1. **Not qualified yet.** Repo is private, no demo video, feedback form not done. Anything else is moot
    until these are done. Publishing needs the owner's explicit approval.

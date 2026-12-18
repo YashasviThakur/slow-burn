@@ -1,0 +1,57 @@
+{
+  "schema": 3,
+  "society": "night-shift",
+  "roster": [
+    {
+      "role": "detective",
+      "status": "active"
+    },
+    {
+      "role": "fixer",
+      "status": "active"
+    },
+    {
+      "role": "verifier",
+      "status": "active"
+    }
+  ],
+  "events": 18,
+  "handoffs": [
+    {
+      "workItemId": "night-shift-work-1",
+      "to": "detective",
+      "label": "detective",
+      "description": "Rank the cause of the measured busy-slot growth",
+      "assignee": "agent_process_2afa158c-c460-4ea6-9519-120942496572",
+      "process": "agent_process_3592ae8b-0f2e-41a3-a9ff-862ca1916cd2",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-04923cf593b4c6f1aebb0548fc98ae56d3d1f26e3ed62fbc6f690f9bf39f6a35"
+      ]
+    },
+    {
+      "workItemId": "night-shift-work-2",
+      "to": "fixer",
+      "label": "fixer",
+      "description": "Propose a repair, attempt 1",
+      "assignee": "agent_process_85dd7bbd-4742-4fdd-9514-c42cf37ec23f",
+      "process": "agent_process_dfa081ce-6276-495c-916f-04ee3715f89f",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-045ea30126c5a44431fa5658c6eecb54e5adf4a848e3abb9df8d554c2536d533"
+      ]
+    },
+    {
+      "workItemId": "night-shift-work-3",
+      "to": "verifier",
+      "label": "verifier",
+      "description": "Verify candidate 1 independently",
+      "assignee": "agent_process_a4ff84dd-460f-43be-8d46-f2015144b1ee",
+      "process": "agent_process_3f69a2d2-f0a5-4f11-bc72-d37fc9097730",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+      ]
+    }
+  ]
+}

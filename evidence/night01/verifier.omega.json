@@ -1,0 +1,30 @@
+{
+  "schema": 3,
+  "member": "verifier",
+  "label": "verifier",
+  "workItemId": "night-shift-work-3",
+  "processId": "agent_process_3f69a2d2-f0a5-4f11-bc72-d37fc9097730",
+  "status": "stopped",
+  "endReason": "main returned",
+  "spend": {
+    "costUsd": 0,
+    "tokens": 0,
+    "wallMs": 0,
+    "sandboxCpuMs": 0,
+    "sandboxStorageBytes": 0,
+    "realtimeMinutes": 0
+  },
+  "receipts": [
+    {
+      "id": "gtr_1802e852-456d-4351-9314-7e31b24aa16b",
+      "status": "passed"
+    }
+  ],
+  "promotions": [
+    "promote"
+  ],
+  "artifacts": [
+    "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+  ],
+  "error": null
+}

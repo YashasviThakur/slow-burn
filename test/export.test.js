@@ -61,3 +61,18 @@ test('export refuses to overwrite existing evidence without explicit replace',()
   exportRun('night01',{from,to,env:{}});
   assert.throws(()=>exportRun('night01',{from,to,env:{}}),/already exists.*--replace/);
 });
+
+test('only Omega\'s hash-chained promotion log may be omitted for a private path, with its hash recorded',()=>{
+  const log='{"cwd":"C:\\\\Users\\\\someone\\\\AppData\\\\Local\\\\Temp\\\\omega-sbx-x"}\n';
+  const {from,to}=fakeRun({'meta.json':'{}','crew/promotion/decisions.jsonl':log});
+  const r=exportRun('night01',{from,to,env:{}});
+  assert.equal(r.files,1);
+  const m=JSON.parse(readFileSync(join(to,'night01','MANIFEST.json'),'utf8'));
+  assert.deepEqual(m.omitted.map(o=>o.name),['crew/promotion/decisions.jsonl']);
+  assert.equal(m.omitted[0].sha256.length,64);
+  assert.ok(!existsSync(join(to,'night01','crew/promotion/decisions.jsonl')));
+  const bad=fakeRun({'meta.json':'{}','crew/promotion/decisions.jsonl':log+'token ghp_'+'a'.repeat(30)});
+  assert.throws(()=>exportRun('night01',{...bad,env:{}}),/decisions\.jsonl looks like/);
+  const other=fakeRun({'meta.json':'{}','trace.jsonl':log});
+  assert.throws(()=>exportRun('night01',{...other,env:{}}),/trace\.jsonl looks like/);
+});

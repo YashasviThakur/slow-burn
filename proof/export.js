@@ -19,6 +19,14 @@ const SECRET_SHAPES=[/\bgh[pousr]_[A-Za-z0-9]{20,}/,/\bgithub_pat_[A-Za-z0-9_]{2
 const PRIVATE_PATHS=[/(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"'<>]+/,/\\\\[^\s"'<>]+/,
   /\/(?:Users|home)\/[^/\s"'<>]+\//];
 const LARGE=50*1024*1024;
+// Omega's own promotion log records its sandbox's temp path (so the OS username). It is hash-chained,
+// so it cannot be redacted without breaking the chain. It may be left out only for a private path, never
+// for a credential, and its hash goes in the manifest so the omission is accountable.
+const OMIT_FOR_PRIVATE_PATH=['crew/promotion/decisions.jsonl'];
+const hasSecret=(text,env)=>{
+  const values=SECRET_NAMES.map(name=>env[name]).filter(value=>value&&value.length>=8);
+  return values.some(value=>text.includes(value))||SECRET_SHAPES.some(shape=>shape.test(text));
+};
 
 function walk(dir){
   return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
@@ -42,15 +50,20 @@ export function exportRun(id,{from='runs',to='evidence',replace=false,env=proces
     throw Error('Run '+id+' has no meta.json or shift.json, so it is not a Slow Burn run');
   if(existsSync(dest)&&!replace)throw Error(dest+' already exists. Pass --replace to overwrite it.');
   const files=walk(source);
-  const problems=[];
-  for(const file of files){
-    const size=statSync(file).size;
-    if(size>LARGE)problems.push(relative(source,file)+' is larger than 50 MB');
-    else if(secretIn(readFileSync(file,'utf8'),env))problems.push(relative(source,file)+' looks like it holds a credential or a private path');
+  const problems=[],omitted=[];
+  for(const file of files.slice()){
+    const size=statSync(file).size,name=relative(source,file).split('\\').join('/');
+    if(size>LARGE){problems.push(name+' is larger than 50 MB');continue;}
+    const text=readFileSync(file,'utf8');
+    if(!secretIn(text,env))continue;
+    if(OMIT_FOR_PRIVATE_PATH.includes(name)&&!hasSecret(text,env)){
+      omitted.push({name,reason:'private machine path in a hash-chained file',bytes:size,sha256:createHash('sha256').update(readFileSync(file)).digest('hex')});
+      files.splice(files.indexOf(file),1);
+    }else problems.push(name+' looks like it holds a credential or a private path');
   }
   if(problems.length)throw Error('Export stopped, nothing was copied:\n- '+problems.join('\n- '));
   if(existsSync(dest))rmSync(dest,{recursive:true});
-  const manifest={schema:1,run:id,exportedAt:new Date().toISOString(),files:[]};
+  const manifest={schema:1,run:id,exportedAt:new Date().toISOString(),files:[],omitted};
   for(const file of files){
     const name=relative(source,file).split('\\').join('/');
     mkdirSync(join(dest,name,'..'),{recursive:true});
