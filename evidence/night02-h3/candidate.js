@@ -1,0 +1,1 @@
+if (res.destroyed) return next();

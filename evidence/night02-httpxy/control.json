@@ -1,0 +1,17 @@
+{
+  "file": "control-1797581167697.jsonl",
+  "segment": 1797581167697,
+  "os": {
+    "type": "Windows process handles",
+    "soft": null
+  },
+  "decision": {
+    "slope": 0,
+    "r2": 0,
+    "leak": false,
+    "flat": true,
+    "upstream": true,
+    "matched": true
+  },
+  "breaks": []
+}

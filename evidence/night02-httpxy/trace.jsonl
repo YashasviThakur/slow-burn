@@ -1,0 +1,30 @@
+{"schema":2,"at":"2026-12-18T07:50:41.586Z","stage":"omega","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:50:41.743Z","stage":"scout","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:50:42.330Z","stage":"scout","detail":"complete"}
+{"schema":2,"at":"2026-12-18T07:50:42.424Z","stage":"control","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:50:42.947Z","stage":"control","detail":"new segment 1797580242430"}
+{"schema":2,"at":"2026-12-18T08:06:07.635Z","stage":"lock","detail":"took over a stale lock from pid 41404"}
+{"schema":2,"at":"2026-12-18T08:06:07.652Z","stage":"omega","detail":"resume"}
+{"schema":2,"at":"2026-12-18T08:06:07.693Z","stage":"control","detail":"start"}
+{"schema":2,"at":"2026-12-18T08:06:07.940Z","stage":"control","detail":"new segment 1797581167697"}
+{"schema":2,"at":"2026-12-18T10:18:04.304Z","stage":"control","detail":"{\"slope\":0,\"r2\":0,\"leak\":false,\"flat\":true,\"upstream\":true,\"matched\":true}"}
+{"schema":2,"at":"2026-12-18T10:18:04.322Z","stage":"control","detail":"complete"}
+{"schema":2,"at":"2026-12-18T10:18:04.366Z","stage":"before","detail":"start"}
+{"schema":2,"at":"2026-12-18T10:18:04.762Z","stage":"before","detail":"new segment 1797589084369"}
+{"schema":2,"at":"2026-12-18T12:30:01.291Z","stage":"before","detail":"{\"slope\":1,\"r2\":1,\"leak\":true,\"flat\":false,\"upstream\":true,\"matched\":true} unsettled [{\"i\":5,\"warmup\":false,\"errors\":0,\"busy\":1,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":6,\"warmup\":false,\"errors\":0,\"busy\":2,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":7,\"warmup\":false,\"errors\":0,\"busy\":3,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":8,\"warmup\":false,\"errors\":0,\"busy\":4,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":9,\"warmup\":false,\"errors\":0,\"busy\":5,\"queued\":0,\"peak\":0,\"failures\":{}}]"}
+{"schema":2,"at":"2026-12-18T12:30:01.328Z","stage":"before","detail":"complete"}
+{"schema":2,"at":"2026-12-18T12:30:01.358Z","stage":"detective","detail":"start"}
+{"schema":2,"at":"2026-12-18T12:30:01.537Z","stage":"detective","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-18T12:30:10.144Z","stage":"detective","detail":"validated output"}
+{"schema":2,"at":"2026-12-18T12:30:10.350Z","stage":"detective","detail":"complete"}
+{"schema":2,"at":"2026-12-18T12:30:10.375Z","stage":"fixer","detail":"start"}
+{"schema":2,"at":"2026-12-18T12:30:10.442Z","stage":"try1","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-18T12:30:20.662Z","stage":"try1","detail":"validated output"}
+{"schema":2,"at":"2026-12-18T12:30:20.719Z","stage":"fixer","detail":"candidate staged"}
+{"schema":2,"at":"2026-12-18T12:30:22.687Z","stage":"fixer","detail":"complete"}
+{"schema":2,"at":"2026-12-18T12:30:22.713Z","stage":"after","detail":"start"}
+{"schema":2,"at":"2026-12-18T12:30:22.942Z","stage":"after","detail":"new segment 1797597022716"}
+{"schema":2,"at":"2026-12-18T14:42:19.409Z","stage":"after","detail":"{\"slope\":0,\"r2\":0,\"leak\":false,\"flat\":true,\"upstream\":true,\"matched\":true}"}
+{"schema":2,"at":"2026-12-18T14:42:19.424Z","stage":"after","detail":"complete"}
+{"schema":2,"at":"2026-12-18T14:42:19.452Z","stage":"handoff","detail":"start"}
+{"schema":2,"at":"2026-12-18T14:42:19.536Z","stage":"handoff","detail":"complete"}

@@ -13,6 +13,9 @@ the proxy forwards its request leaves an upstream socket taken for good. Short t
 
 Raw data and hashes: [evidence/night01](../evidence/night01/) · [report PDF](../evidence/night01-Morning-Report.pdf)
 
+A second night ([night02](../evidence/night02/)) was killed on purpose mid-run, resumed, and reached the same result:
+256 busy before, 0 after, with a guard of the same three checks in another order.
+
 ## Why believe the fix
 
 - The Fixer (Tirion) may only write a guard in a small grammar. Its text never runs.

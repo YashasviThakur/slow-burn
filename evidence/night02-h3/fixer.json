@@ -1,0 +1,15 @@
+{
+  "mode": "Tirion",
+  "source": "if (res.destroyed) return;",
+  "line": "if (res.destroyed) return next();",
+  "verified": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "mode": "Tirion",
+      "source": "if (res.destroyed) return;",
+      "verified": true
+    }
+  ],
+  "recalled": 0
+}

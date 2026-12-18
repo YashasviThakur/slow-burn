@@ -1,0 +1,3 @@
+{
+  "source": "if (res.destroyed) return;"
+}

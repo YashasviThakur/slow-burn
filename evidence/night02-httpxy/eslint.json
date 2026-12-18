@@ -1,0 +1,54 @@
+[
+  {
+    "filePath": "fixtures/forward.js",
+    "messages": [
+      {
+        "ruleId": "burn/lifecycle",
+        "severity": 1,
+        "message": "Review response lifecycle before dispatch.",
+        "line": 3,
+        "column": 10,
+        "nodeType": "CallExpression",
+        "messageId": "risk",
+        "endLine": 3,
+        "endColumn": 38
+      }
+    ]
+  },
+  {
+    "filePath": "src/guard.js",
+    "messages": []
+  },
+  {
+    "filePath": "node_modules/fastify/lib/reply.js",
+    "messages": [
+      {
+        "ruleId": "burn/lifecycle",
+        "severity": 1,
+        "message": "Review response lifecycle before repeated completion subscription.",
+        "line": 496,
+        "column": 3,
+        "nodeType": "CallExpression",
+        "messageId": "risk",
+        "endLine": 508,
+        "endColumn": 5
+      }
+    ]
+  },
+  {
+    "filePath": "node_modules/h3/dist/index.mjs",
+    "messages": [
+      {
+        "ruleId": "burn/lifecycle",
+        "severity": 1,
+        "message": "Review response lifecycle before late close subscription.",
+        "line": 2361,
+        "column": 9,
+        "nodeType": "CallExpression",
+        "messageId": "risk",
+        "endLine": 2361,
+        "endColumn": 32
+      }
+    ]
+  }
+]

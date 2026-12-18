@@ -1,0 +1,5 @@
+{
+  "text": "{\"guard\":\"if (res.destroyed) return;\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 5659
+}
