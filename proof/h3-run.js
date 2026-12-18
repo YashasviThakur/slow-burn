@@ -1,5 +1,5 @@
 // Three arms and a repair for the h3 target, with the same crew, spend cap and grammar.
-// Usage: node proof/h3-run.js <id> [--live] [--memory <file>]
+// Usage: node proof/h3-run.js <id> [--live] [--draft] [--memory <file>]
 // Each stage is saved; rerunning the same id resumes without repeating finished work.
 import {mkdirSync,cpSync,symlinkSync,existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
@@ -9,6 +9,7 @@ import {turn} from './fix.js';
 import {parseGuard} from './grammar.js';
 import {trial,render} from './h3.js';
 import {openLessons,asHistory} from './memory.js';
+import {draftH3} from './h3-draft.js';
 import {openCrew,fixer,verifier,ledger,scoped} from './crew.js';
 
 const args=process.argv.slice(2);
@@ -113,3 +114,6 @@ const handoff=await stage('handoff',()=>({id,target:'h3',merge:false,
   repair:repair.line??null,mode:repair.mode,attempts:repair.attempts??[],recalledLessons:recalled.length}));
 console.log(handoff.status,JSON.stringify(handoff.retained),handoff.repair??'');
 if(handoff.status!=='human review')process.exitCode=1;
+// Only a live model candidate that passed verification is ever proposed.
+else if(args.includes('--draft')&&handoff.mode==='Tirion')
+  console.log(await draftH3({...db,id},repair.source));

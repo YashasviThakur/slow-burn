@@ -7,6 +7,7 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {verify,render} from '../proof/h3.js';
 import {openLessons} from '../proof/memory.js';
+import {draftH3} from '../proof/h3-draft.js';
 
 test('the h3 leak reproduces and only a correct guard passes verification',{timeout:120000},async()=>{
   assert.ok((await verify('')).results[0].observed.retained===10,'unguarded middleware never settles');
@@ -55,4 +56,24 @@ test('the h3 pipeline runs through the Omega crew to human review',{timeout:1800
   assert.equal(handoff.status,'human review');
   assert.equal(handoff.merge,false);
   rmSync('runs/'+id,{recursive:true,force:true});
+});
+
+test('a verified h3 repair becomes a one-line draft that waits for the gate',async()=>{
+  const posts=[],saved={};
+  const db={id:'t',save:(n,v)=>{saved[n]=v;},event:()=>{}};
+  const revision='a'.repeat(40);
+  const call=(path,body)=>{
+    if(body)posts.push({path,body});
+    if(path.startsWith('/pulls?'))return [];
+    if(path==='/git/ref/heads/main')return {object:{sha:revision}};
+    if(path.startsWith('/git/commits/'))return {tree:{sha:'t'}};
+    if(path==='/pulls')return {state:'open',draft:true,number:1,html_url:'u',head:{sha:'b'.repeat(40)}};
+    if(path.includes('check-runs'))return {check_runs:[]};
+    return {sha:'s'};
+  };
+  const receipt=await draftH3(db,'if (res.destroyed) return;',{call,revision,clean:true,gate:{tries:1}});
+  assert.match(posts.find(p=>p.path==='/git/trees').body.tree[0].content,/\{\n  if \(res\.destroyed\) return next\(\);\n/);
+  assert.equal(receipt.state,'draft');
+  assert.equal(receipt.gate.status,'pending');
+  assert.ok(!posts.some(p=>/merge/.test(p.path)));
 });

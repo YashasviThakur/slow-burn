@@ -1,0 +1,32 @@
+[
+  {
+    "target": "httpxy",
+    "guards": 1582,
+    "behaviours": 30,
+    "passVisible": 330,
+    "caughtOnlyByHeldout": 264,
+    "accepted": 66,
+    "shortestAccepted": [
+      "if (req.readableAborted || res.writableEnded) return;",
+      "if (req.readableAborted || res.headersSent) return;",
+      "if (res.destroyed || res.writableEnded) return;",
+      "if (res.destroyed || res.headersSent) return;",
+      "if (res.writableEnded || res.closed) return;"
+    ]
+  },
+  {
+    "target": "h3",
+    "guards": 1582,
+    "behaviours": 8,
+    "passVisible": 330,
+    "caughtOnlyByHeldout": 94,
+    "accepted": 236,
+    "shortestAccepted": [
+      "if (req.readableAborted) return;",
+      "if (res.destroyed) return;",
+      "if (res.closed) return;",
+      "if (req.complete && req.readableAborted) return;",
+      "if (req.complete && res.destroyed) return;"
+    ]
+  }
+]

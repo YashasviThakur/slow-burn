@@ -37,7 +37,9 @@ export const SCENARIOS=[
   {id:'heldout-post-abort',visible:false,method:'POST',body:'hello',abortMs:10,expect:{dispatched:false,retained:0}},
   {id:'heldout-slow-body',visible:false,method:'POST',slowBody:['12345','67890'],expect:{dispatched:true,status:200,upstreamBody:'1234567890'}},
   {id:'heldout-slow-upstream',visible:false,method:'GET',path:'/slow',expect:{dispatched:true,status:200}},
-  {id:'heldout-keepalive-reuse',visible:false,method:'GET',twice:true,expect:{dispatched:true,status:200}}
+  {id:'heldout-keepalive-reuse',visible:false,method:'GET',twice:true,expect:{dispatched:true,status:200}},
+  // Something earlier read the (empty) request to its end: the client is still waiting.
+  {id:'heldout-read-earlier',visible:false,method:'GET',drain:true,expect:{dispatched:true,status:200}}
 ];
 
 function client(port,s){
@@ -80,7 +82,10 @@ export async function runScenario(app,s,{settleMs=120}={}){
   let dispatched=0;
   proxy.on('proxyReq',()=>{dispatched++;});
   const service=http.createServer(async(req,res)=>{
-    try{await app(proxy,req,res,{target:'http://127.0.0.1:'+upstreamPort,agent});}
+    try{
+      if(s.drain){req.resume();await once(req,'end');}
+      await app(proxy,req,res,{target:'http://127.0.0.1:'+upstreamPort,agent});
+    }
     catch{if(!res.destroyed)res.destroy();}
   });
   const port=await listen(service);

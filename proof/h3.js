@@ -37,12 +37,13 @@ function send(port,{cancel,method='GET',body}){
 
 // `count` requests through one server. Retention is the number of requests whose middleware
 // promise is still unsettled after every client has finished.
-export async function trial({source='',cancel=false,count=20,method='GET',body}={}){
+export async function trial({source='',cancel=false,count=20,method='GET',body,drain=false,wrap=guardedMiddleware(source)}={}){
   let started=0,settled=0;
   const series=[],statuses=[];
-  const step=h3.fromNodeMiddleware(guardedMiddleware(source));
+  const step=h3.fromNodeMiddleware(wrap);
   const app=h3.createApp();
   app.use(h3.defineEventHandler(async event=>{
+    if(drain)await h3.readRawBody(event);
     await sleep(35);
     started++;
     try{await step(event);}finally{settled++;}
@@ -62,15 +63,18 @@ export async function trial({source='',cancel=false,count=20,method='GET',body}=
 }
 
 // Independent verification. The first two checks are the ones the Fixer is told about.
-export async function verify(source){
-  const checks=[
+export const CHECKS=[
+    // id, visible to the Fixer, how to drive it, what must hold
     ['visible-abort',true,{cancel:true,count:10},r=>r.started===10&&r.retained===0],
     ['visible-normal',true,{count:5},r=>r.ok===5&&r.retained===0],
     ['heldout-post-abort',false,{cancel:true,count:5,method:'POST',body:'hello'},r=>r.retained===0],
-    ['heldout-post-normal',false,{count:5,method:'POST',body:'hello'},r=>r.ok===5&&r.retained===0]
-  ];
+    ['heldout-post-normal',false,{count:5,method:'POST',body:'hello'},r=>r.ok===5&&r.retained===0],
+    // A body parser ran first: the request stream is finished but the client is still waiting.
+    ['heldout-body-read-earlier',false,{count:5,method:'POST',body:'hello',drain:true},r=>r.ok===5&&r.retained===0]
+];
+export async function verify(source){
   const results=[];
-  for(const [id,visible,options,pass] of checks){
+  for(const [id,visible,options,pass] of CHECKS){
     const observed=await trial({source,...options});
     results.push({id,visible,passed:pass(observed),failures:pass(observed)?[]:['retained '+observed.retained+', answered '+observed.ok],observed});
   }

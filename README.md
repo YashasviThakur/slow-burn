@@ -81,6 +81,25 @@ npm run queue -- night02            # offline replay of both targets; add --live
   draft PR that the gate judges. It cannot edit tests, the verifier, the grammar, fixtures or CI. It is
   unit-tested with stand-ins and has run live on one real finding ([draft PR 23](https://github.com/YashasviThakur/slow-burn/pull/23): gate passed, 0 new issues). Findings in HTML are skipped.
 
+## 🛡️ We attacked our own verifier
+
+`npm run redteam` runs every guard the grammar admits (1,582) against both verifiers
+([results](evidence/redteam.json)). A guard's result depends only on where it skips, so the real
+verifier runs once per distinct behaviour.
+
+| Target | Pass what the Fixer is told | Then rejected by hidden checks | Accepted |
+|---|---:|---:|---:|
+| httpxy | 330 | 264 | 66 |
+| h3 | 330 | 94 | 236 |
+
+The first attack found a hole in our own checks: guards using `req.destroyed` passed, although they
+drop a live request whose body was already read. Both verifiers gained that case. "Accepted" means
+these checks pass, not that the guard is proven correct. Runs recorded before this change used the
+smaller check set.
+
+`npm run night -- <id> --live --night --draft` restarts a queue that dies without a person, and ends a
+verified repair as a draft pull request that the Sonar gate judges. A rebooted machine is not covered.
+
 ## ▶️ Judge quick-start (< 5 min, no accounts or tokens)
 
 ![Animated terminal: clone, install, test, run the three-arm proof, open the morning report](assets/quickstart-terminal.svg)
