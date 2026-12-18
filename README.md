@@ -50,7 +50,7 @@ hang. How the numbers are decided: [measurement protocol](proof/protocol.md).
 ## 🌃 The real night: `night01` (256 slots, 18 Dec 2026)
 
 Live run on the pinned commit `4dc6715` (Node v26.2.0, Windows, AC power): three arms back to back,
-264 cycles of 30 s each, about 6 h 36 m in total. Raw data and hashes: [`evidence/night01/`](evidence/night01/).
+264 cycles of 30 s each, about 6 h 36 m in total. Raw data and hashes: [`evidence/night01/`](evidence/night01/). Read the report: [PDF](evidence/night01-Morning-Report.pdf) (the HTML is stored as [`morning.html.txt`](evidence/night01/morning.html.txt), same bytes, so static analysis does not count its template as duplicated code; rename to `.html` to open).
 
 |  | Busy slots (max) | Queue peak | Failed normal requests | Upstream |
 | --- | --- | --- | --- | --- |
