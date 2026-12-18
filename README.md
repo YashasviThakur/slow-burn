@@ -15,7 +15,7 @@
 
 </div>
 
-**[Read the one-page judge report](docs/judge-report.md)**
+**[▶️ Watch the complete demo, 2 min 34 s](docs/slow-burn-demo.mp4)** · **[Read the one-page judge report](docs/judge-report.md)**
 
 A client hangs up. A socket is never returned. The pool quietly fills —
 until every healthy request waits forever, with no error logged
@@ -252,7 +252,7 @@ raw log and per-window hashes in [`evidence/shift01/`](evidence/shift01/), re-ch
 (this run soaks the *guarded* proxy; it is endurance evidence, not the leak experiment) ·
 256-slot preflight passed · **256-slot live night `night01`: control 0, original 256 busy / queue 35 / 35 failed, repaired 0** ([`evidence/night01/`](evidence/night01/))
 ✅ Public repo (19 Dec)
-⏳ Demo video
+✅ Demo video ([docs/slow-burn-demo.mp4](docs/slow-burn-demo.mp4))
 
 <div align="center">
 
