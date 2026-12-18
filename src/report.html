@@ -15,6 +15,7 @@ strong:before{content:'';display:inline-block;width:11px;height:11px;border-radi
 background:radial-gradient(circle at 35% 35%,#ffe3b3,#ff8a4c 65%,#b34a12);box-shadow:0 0 14px 2px rgba(255,138,76,.55)}
 a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 h1{font:400 clamp(38px,5vw,62px)/1.08 Georgia,serif;letter-spacing:-.015em;margin:38px 0 12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 p{margin:0;color:var(--muted);max-width:760px}
 .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin:32px 0}
 article{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
@@ -36,17 +37,17 @@ article{background:#fff;border-color:#b9c6d2}p,td,header,footer,small{color:#334
 input{display:none}h1{font-size:30px;margin:16px 0 8px}*{print-color-adjust:exact}}
 </style></head><body><main>
 <header><strong>Slow Burn</strong><span>Morning report &nbsp; / &nbsp; Local replay</span><span id="run"></span></header>
-<h1 id="headline"></h1><p id="intro"></p>
-<section id="repair" hidden><hr><small>Tirion · proposed guard</small><h2 id="source"></h2><p id="diagnosis"></p></section><div class="grid"><article>
+<h1 id="headline"><span class="sr-only">Report headline</span></h1><p id="intro"></p>
+<section id="repair" hidden><hr><small>Tirion · proposed guard</small><h2 id="source"><span class="sr-only">Proposed guard source</span></h2><p id="diagnosis"></p></section><div class="grid"><article>
 <div class="between"><small>Busy sockets</small><output id="position"></output></div>
 <svg viewBox="0 0 480 200" role="img" aria-label="Busy sockets after each cancellation" id="plot"></svg>
 <label for="scrub">Inspect each cancellation</label><input type="range" id="scrub" min="1" max="4" value="4">
 <div class="between"><span style="color:#ffb454" id="before"></span><b id="after"></b></div>
 </article><section>
 <small>01 &nbsp; / &nbsp; The control</small>
-<h2 id="control"></h2><p id="why"></p><hr>
+<h2 id="control"><span class="sr-only">Control result</span></h2><p id="why"></p><hr>
 <small>02 &nbsp; / &nbsp; Review decision</small>
-<h2 id="decision"></h2><p>Review the middleware guard against <a href="https://github.com/unjs/httpxy/issues/199">httpxy #199</a>. This local experiment uses four slots. The upstream project is unchanged.</p>
+<h2 id="decision"><span class="sr-only">Review decision</span></h2><p>Review the middleware guard against <a href="https://github.com/unjs/httpxy/issues/199">httpxy #199</a>. This local experiment uses four slots. The upstream project is unchanged.</p>
 </section></div>
 <div class="between"><h2>Request ledger</h2><small id="recovery"></small></div>
 <div style="overflow:auto"><table><thead><tr><th>Experiment</th><th>Busy / limit</th><th>Direct</th><th>Normal</th><th>Slow</th><th>Verdict</th></tr></thead><tbody id="ledger"></tbody></table></div>
