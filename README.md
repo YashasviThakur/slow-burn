@@ -65,6 +65,22 @@ lab upstream keep-alive, and a known upstream bug. An earlier 27 s launch was in
 such in `segments.json`. One Omega internal log (`crew/promotion/decisions.jsonl`) holds the local temp path,
 so it is left out of the export and listed with its hash under `omitted` in the manifest.
 
+## 🧺 A second target, a work queue and a Sonar loop
+
+```bash
+npm run queue -- night02            # offline replay of both targets; add --live for Tirion
+```
+
+- **h3 1.15.11:** a node middleware that returns without `next()` for an already-gone client leaves its
+  promise unsettled forever (measured: control 0 retained, original 20 of 20, repaired 0). The repair is a
+  different shape, `if (res.destroyed) return next();`. Reproduced here on a small fixture; it is not a
+  reported upstream bug. This target uses a compact in-process measurement, not the long soak protocol.
+- **Lesson memory:** guards the Verifier rejects are kept in Omega's hash-chained event log
+  (`runs/memory/`) and not verified again on a later run.
+- **Sonar loop:** `npm run sonar:loop -- s1 --pr N [--open]` hands open findings to Tirion and opens a
+  draft PR that the gate judges. It cannot edit tests, the verifier, the grammar, fixtures or CI. It is
+  unit-tested with stand-ins and **has not yet run against real findings**.
+
 ## ▶️ Judge quick-start (< 5 min, no accounts or tokens)
 
 ![Animated terminal: clone, install, test, run the three-arm proof, open the morning report](assets/quickstart-terminal.svg)

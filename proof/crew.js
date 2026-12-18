@@ -175,11 +175,11 @@ export async function fixer(crew,db,propose,{attempt=1}={}){
 
 // Returns {passed, report, receipt}. `report` is the full Verifier report, kept by the
 // supervisor; callers pass only lifecycle.feedback(report.lifecycle) to the Fixer.
-export async function verifier(crew,db,id,{attempt=1}={}){
+export async function verifier(crew,db,id,{attempt=1,prepare=dir=>scratch(dir,id),command=['proof/regression.js',id]}={}){
   let report=null;
   const {receipt}=await member(crew,db,'verifier','Verify candidate '+attempt+' independently',async ctx=>{
-    scratch(ctx.workspace.rootDir,id);
-    const check=await ctx.verify([process.execPath,'proof/regression.js',id]);
+    prepare(ctx.workspace.rootDir);
+    const check=await ctx.verify([process.execPath,...command]);
     const file=join(ctx.workspace.rootDir,'runs',id,'verification.json');
     report=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null;
     ctx.memory.append({text:'Independent verification: '+check.status,
