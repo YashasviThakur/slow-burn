@@ -8,6 +8,7 @@ import {once} from 'node:events';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {basename} from 'node:path';
 import * as h3 from 'h3';
 import {middleware} from '../fixtures/h3-middleware.js';
 import {parseGuard,predicateOf} from './grammar.js';
@@ -80,7 +81,8 @@ export async function verify(source){
 
 // Run by the Omega Verifier inside its scratch copy: node proof/h3.js <run id>
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
-  const dir='runs/'+process.argv[2]+'/';
+  // A run id, never a path.
+  const dir='runs/'+basename(process.argv[2])+'/';
   const staged=JSON.parse(readFileSync(dir+'staged.json','utf8'));
   const before=await trial({cancel:true,count:10});
   const lifecycle=await verify(staged.source);
