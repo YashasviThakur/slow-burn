@@ -30,30 +30,38 @@ function send(port,{cancel,method='GET',body}){
     const timer=setTimeout(()=>{done('timeout');request.destroy();},1500);
     request.on('error',()=>done('cancelled'));
     request.on('close',()=>clearTimeout(timer));
+    if(cancel)cancel(()=>{request.destroy();done('cancelled');});
     request.end(body);
-    if(cancel)setTimeout(()=>{request.destroy();done('cancelled');},10);
   });
 }
 
 // `count` requests through one server. Retention is the number of requests whose middleware
 // promise is still unsettled after every client has finished.
 export async function trial({source='',cancel=false,count=20,method='GET',body,drain=false,wrap=guardedMiddleware(source)}={}){
-  let started=0,settled=0;
+  let started=0,settled=0,cancelClient,startedRequest;
   const series=[],statuses=[];
   const step=h3.fromNodeMiddleware(wrap);
   const app=h3.createApp();
   app.use(h3.defineEventHandler(async event=>{
     if(drain)await h3.readRawBody(event);
-    await sleep(35);
+    if(cancel){
+      const closed=once(event.node.res,'close');
+      cancelClient();
+      await closed;
+    }else await sleep(35);
     started++;
-    try{await step(event);}finally{settled++;}
+    const pending=step(event);
+    startedRequest();
+    try{await pending;}finally{settled++;}
   }));
   const server=http.createServer(h3.toNodeListener(app));
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
   try{
     for(let i=0;i<count;i++){
-      statuses.push(await send(server.address().port,{cancel,method,body}));
+      const startedPromise=new Promise(resolve=>{startedRequest=resolve;});
+      statuses.push(await send(server.address().port,{cancel:cancel?fn=>{cancelClient=fn;}:null,method,body}));
+      await startedPromise;
       await sleep(60);
       series.push(started-settled);
     }
