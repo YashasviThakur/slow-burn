@@ -15,7 +15,7 @@
 
 </div>
 
-**[▶️ Watch the complete demo, 2 min 34 s](docs/slow-burn-demo.mp4)** · **[Read the one-page judge report](docs/judge-report.md)**
+**[▶️ Watch the complete demo, 2 min 49 s](docs/slow-burn-demo.mp4)** · **[Read the one-page judge report](docs/judge-report.md)**
 
 A client hangs up. A socket is never returned. The pool quietly fills —
 until every healthy request waits forever, with no error logged
