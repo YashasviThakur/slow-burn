@@ -1,0 +1,19 @@
+{
+  "id": "night02",
+  "targets": [
+    {
+      "name": "h3",
+      "run": "night02-h3",
+      "finished": true,
+      "exit": 0,
+      "status": "human review"
+    },
+    {
+      "name": "httpxy",
+      "run": "night02-httpxy",
+      "finished": true,
+      "exit": 0,
+      "status": "human review"
+    }
+  ]
+}

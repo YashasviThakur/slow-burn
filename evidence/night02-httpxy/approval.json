@@ -1,0 +1,24 @@
+{
+  "id": "night02-httpxy",
+  "schema": 3,
+  "status": "human review",
+  "reason": null,
+  "source": "if (res.destroyed || res.writableEnded || res.closed) return;",
+  "line": 3,
+  "revision": "8185d2b142f564770e6d1abf06320373a8e1981b",
+  "merge": false,
+  "candidate": "15eeb69496e0414368d937b699437945257720bd9a9a3d23f971d410e8816c8b",
+  "inputs": {
+    "meta.json": "ee43b41ee75114eedbfd39a2a2fb927e90000cfa5ece5eca525860ceeec62738",
+    "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+    "detective.json": "0a79011b8c5e3264fc398f70f23ffcd23a19f78ca1a2db536a428cc7fb90d3a9",
+    "fixer.json": "2e5bb51ae70268431b238658a857ce8e9202e4f50f8bbbba822497413b7ba81e",
+    "staged.json": "d9dce922378c9898b3931f0cfac71ceb01d4a836911ccd669ab9f128f81e3ea6",
+    "control.json": "01d0670116be18639afe31e3e9c19e707286be543f7c818894580ef5a59360d4",
+    "before.json": "4f63c59a6e38afaf1cd365557e255dd25af97edcf9753ba3b5ff9e23a4b1316e",
+    "after.json": "98cce9e96d33ce5e4a46efbf710a653e849c58ae3329523e94afcbf582a56f4d",
+    "candidate.js": "15eeb69496e0414368d937b699437945257720bd9a9a3d23f971d410e8816c8b",
+    "verify-1.json": "4963828600774b353fbde5822d7c133e79d8fbba65a4a1a42dc3b48684c34bd2"
+  },
+  "digest": "1e397b1cd4f7fd169c969d151fabcd2366bfdec4f69394446f9eb7b538f379ab"
+}

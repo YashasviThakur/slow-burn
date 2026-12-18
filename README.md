@@ -14,6 +14,8 @@
 
 </div>
 
+**[Read the one-page judge report](docs/judge-report.md)**
+
 A client hangs up. A socket is never returned. The pool quietly fills —
 until every healthy request waits forever, with no error logged
 ([unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199)).

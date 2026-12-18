@@ -1,0 +1,45 @@
+{
+  "schema": 3,
+  "society": "night-shift",
+  "roster": [
+    {
+      "role": "detective",
+      "status": "active"
+    },
+    {
+      "role": "fixer",
+      "status": "active"
+    },
+    {
+      "role": "verifier",
+      "status": "active"
+    }
+  ],
+  "events": 14,
+  "handoffs": [
+    {
+      "workItemId": "night-shift-work-1",
+      "to": "fixer",
+      "label": "fixer",
+      "description": "Propose a repair, attempt 1",
+      "assignee": "agent_process_0290b6d4-784a-4e17-9e19-7be9b61fdae0",
+      "process": "agent_process_fe13b287-8761-4927-b4de-b9c33dab0c28",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-f6712633572548d40af6b1c98d75de3f0dd8aa57bf3f7157e26fd3660aff03a7"
+      ]
+    },
+    {
+      "workItemId": "night-shift-work-2",
+      "to": "verifier",
+      "label": "verifier",
+      "description": "Verify candidate 1 independently",
+      "assignee": "agent_process_0205e858-7504-4b63-9a72-1090acf1a417",
+      "process": "agent_process_ee5294bf-5a5a-42f3-828b-fcdc3deed318",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+      ]
+    }
+  ]
+}

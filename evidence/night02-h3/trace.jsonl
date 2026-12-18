@@ -1,0 +1,12 @@
+{"schema":2,"at":"2026-12-18T07:49:50.049Z","stage":"control","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:49:52.390Z","stage":"control","detail":"complete"}
+{"schema":2,"at":"2026-12-18T07:49:52.394Z","stage":"before","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:49:54.069Z","stage":"before","detail":"complete"}
+{"schema":2,"at":"2026-12-18T07:49:54.075Z","stage":"fixer","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:49:54.311Z","stage":"try1","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-18T07:50:17.425Z","stage":"try1","detail":"validated output"}
+{"schema":2,"at":"2026-12-18T07:50:21.796Z","stage":"fixer","detail":"complete"}
+{"schema":2,"at":"2026-12-18T07:50:21.799Z","stage":"after","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:50:23.474Z","stage":"after","detail":"complete"}
+{"schema":2,"at":"2026-12-18T07:50:23.477Z","stage":"handoff","detail":"start"}
+{"schema":2,"at":"2026-12-18T07:50:23.483Z","stage":"handoff","detail":"complete"}

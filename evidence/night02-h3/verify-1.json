@@ -1,0 +1,97 @@
+{
+  "attempt": 1,
+  "passed": true,
+  "lifecycle": {
+    "passed": true,
+    "total": 4,
+    "visibleFailed": 0,
+    "heldoutFailed": 0,
+    "results": [
+      {
+        "id": "visible-abort",
+        "visible": true,
+        "passed": true,
+        "failures": [],
+        "observed": {
+          "count": 10,
+          "started": 10,
+          "settled": 10,
+          "retained": 0,
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ok": 0
+        }
+      },
+      {
+        "id": "visible-normal",
+        "visible": true,
+        "passed": true,
+        "failures": [],
+        "observed": {
+          "count": 5,
+          "started": 5,
+          "settled": 5,
+          "retained": 0,
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ok": 5
+        }
+      },
+      {
+        "id": "heldout-post-abort",
+        "visible": false,
+        "passed": true,
+        "failures": [],
+        "observed": {
+          "count": 5,
+          "started": 5,
+          "settled": 5,
+          "retained": 0,
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ok": 0
+        }
+      },
+      {
+        "id": "heldout-post-normal",
+        "visible": false,
+        "passed": true,
+        "failures": [],
+        "observed": {
+          "count": 5,
+          "started": 5,
+          "settled": 5,
+          "retained": 0,
+          "series": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "ok": 5
+        }
+      }
+    ]
+  }
+}
