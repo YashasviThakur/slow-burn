@@ -13,6 +13,7 @@ import {render} from './report.js';
 import {openCrew,detective,fixer,verifier,ledger,scoped} from './crew.js';
 import {sonarExports} from './sonar.js';
 import {openLessons,asHistory} from './memory.js';
+import {leakBefore,leakAfter} from './leaktest.js';
 
 const args=process.argv.slice(2);
 const id=args[0]??'mini-'+Date.now();
@@ -69,6 +70,7 @@ const stages={
     const lessons=memoryFile?openLessons(memoryFile):null;
     const recalled=lessons?.recall('httpxy')??[];
     const history=asHistory(recalled),attempts=[];
+    leakBefore(db,'httpxy');
     const limit=live?plan.maxAttempts:1;
     for(let attempt=1;attempt<=limit;attempt++){
       let proposal=readOrQuarantine(db,'proposal-'+attempt+'.json');
@@ -108,6 +110,7 @@ const stages={
         db.save('verify-'+attempt+'.json',verdict);
       }
       attempts.at(-1).verified=verdict.passed;
+      if(verdict.passed)leakAfter(db,'httpxy',proposal.source);
       if(verdict.passed)return {...proposal,attempt,verified:true,verification:'verify-'+attempt+'.json',attempts,history};
       db.event('verifier','rejected candidate '+attempt);
       history.push(lesson(attempt,proposal,verdict));
@@ -128,7 +131,7 @@ const stages={
       candidate.oldPass===false&&candidate.newPass===true;
     // The receipt binds the decision to the exact evidence it rests on.
     const files=['meta.json','packet.json','detective.json','fixer.json','staged.json','control.json','before.json',
-      'after.json','candidate.js',...(candidate.verification?[candidate.verification]:[])];
+      'after.json','candidate.js','leakcheck.mjs','leak-before.json','leak-after.json',...(candidate.verification?[candidate.verification]:[])];
     const inputs=Object.fromEntries(files.filter(f=>db.has(f)).map(f=>[f,hash(readFileSync(db.file(f)))]));
     const body={id,schema:3,status:accepted?'human review':valid()?'found, not fixed':'inconclusive',
       reason:accepted?null:candidate.reason??candidate.mode??null,

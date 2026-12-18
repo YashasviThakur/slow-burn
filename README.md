@@ -11,6 +11,7 @@
 <img alt="Tirion fixer" src="https://img.shields.io/badge/Fixer-Tirion-8957e5">
 <img alt="SonarQube Cloud gate" src="https://img.shields.io/badge/Gate-SonarQube_Cloud-4e9bcd">
 <img alt="Night Shift hackathon" src="https://img.shields.io/badge/Night_Shift-Hackathon-e3b341">
+<a href="https://sonarcloud.io/summary/new_code?id=YashasviThakur_slow-burn"><img alt="Live SonarQube Cloud quality gate" src="https://sonarcloud.io/api/project_badges/measure?project=YashasviThakur_slow-burn&metric=alert_status"></a>
 
 </div>
 
@@ -113,6 +114,7 @@ npm ci --ignore-scripts        # Node 24 or newer; the night run needs 26.2.0 (.
 npm test                       # full suite incl. offline mini proof, about a minute
 npm run proof -- judge01       # three-arm replay, about a minute
 npm run regression -- judge01  # same test: red on original, green on guard
+npm run judge                  # pull the plug mid-run and watch it resume
 ```
 
 Open `runs/judge01/morning.html`. Expected: control flat at 0, original
@@ -121,6 +123,10 @@ climbs to 6/6 busy with a growing queue, guarded arm back to 0 — ending at
 evidence; reuse a name only to resume the same run.
 
 ## 🌙 How the night crew works
+
+Before the Fixer is asked, the run saves a small leak test (`runs/<id>/leakcheck.mjs`) that must fail on the
+original code; the same file must pass on the verified guard (`leak-before.json`, `leak-after.json`). The
+`night01` and `night02` evidence was recorded before this step existed and does not contain it.
 
 ![Animated pipeline: Omega checkpoints, soak, Tirion fixes, verifier replays, morning report](assets/crew-pipeline.svg)
 
@@ -165,6 +171,9 @@ call cap and an estimated spend policy, not a provider billing ceiling.
 ## 🔌 Pull the plug (crash-recovery demo)
 
 ![Animation: killed mid-stage, the shift resumes from Omega checkpoints](assets/pull-the-plug.svg)
+
+**One command for judges** (offline, no tokens): `npm run judge` starts a proof run, kills it during the leak
+measurement, starts it again, and checks that finished work was not repeated.
 
 ```bash
 npm run drill            # SIGKILL mid-measurement; resumes, finished stages not repeated
@@ -229,6 +238,9 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 
 - 🛠️ **Tirion** is the main build tool for this project. It also works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`.
 - 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The pull requests were prepared with Claude Code; the commits on main are authored under the repository owner's account.
+- 🧑‍💻 **OpenAI Codex** also helped with the code, including integration work.
+- 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
+- ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
 ## 📍 Status (18 Dec 2026, after night01)
