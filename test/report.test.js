@@ -14,6 +14,9 @@ test('offline report binds scrubber to measured values and flags incomplete evid
   writeFileSync(join(dir,'trace.jsonl'),JSON.stringify({stage:'omega',detail:'resume',time:'00:00'}));
   report(dir);
   const html=readFileSync(join(dir,'morning.html'),'utf8');
+  for (const [id,label] of [['headline','Report headline'],['source','Proposed guard source'],['control','Control result'],['decision','Review decision']]) {
+    assert.ok(html.includes(`id="${id}"><span class="sr-only">${label}</span>`));
+  }
   const nodes={};
   const document={getElementById(id){
     return nodes[id]??={value:4,insertRow:()=>({insertCell:()=>({}),lastChild:{style:{}}})};
