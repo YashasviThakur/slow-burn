@@ -47,6 +47,24 @@ hang. How the numbers are decided: [measurement protocol](proof/protocol.md).
 [recorded `proof03` report](evidence/morning.html) ·
 [evidence, scorecard and limits](docs/evidence-and-limits.md)
 
+## 🌃 The real night: `night01` (256 slots, 18 Dec 2026)
+
+Live run on the pinned commit `4dc6715` (Node v26.2.0, Windows, AC power): three arms back to back,
+264 cycles of 30 s each, about 6 h 36 m in total. Raw data and hashes: [`evidence/night01/`](evidence/night01/).
+
+|  | Busy slots (max) | Queue peak | Failed normal requests | Upstream |
+| --- | --- | --- | --- | --- |
+| ✅ Control, no cancellations | 0 | 0 | 0 | healthy |
+| ❌ Original proxy | **256 of 256** | **35** | **35** | healthy |
+| ✅ Tirion's guard (256 cancellations) | 0 | 0 | 0 | healthy |
+
+The Detective ranked the dispatch line as the cause from measured counts; the Fixer's first attempt, `if (res.destroyed || res.closed || res.writableEnded) return;`, passed independent
+verification (frozen regression red→green, 7 / 7 lifecycle checks, 0 held-out failures). Two Tirion turns,
+about $0.013 estimated. Ends at **human review, no merge**. Caveats: one machine, one seed, a 3 h
+lab upstream keep-alive, and a known upstream bug. An earlier 27 s launch was interrupted and is recorded as
+such in `segments.json`. One Omega internal log (`crew/promotion/decisions.jsonl`) holds the local temp path,
+so it is left out of the export and listed with its hash under `omitted` in the manifest.
+
 ## ▶️ Judge quick-start (< 5 min, no accounts or tokens)
 
 ![Animated terminal: clone, install, test, run the three-arm proof, open the morning report](assets/quickstart-terminal.svg)
@@ -144,8 +162,8 @@ evidence folder. Review it, then commit. For any other run:
   fix space is deliberately constrained to response-lifecycle predicates.
 - **Accelerated ≠ overnight.** `proof03` is six slots at ~1.1 s cycles. The
   256-slot, 30 s-cycle night profile is the same protocol at real scale —
-  and the full 256-slot night run is **still to be demonstrated**
-  (the separate four-slot endurance run in [`evidence/shift01/`](evidence/shift01/) is not that experiment). We will not label the mini run as the night.
+  the 256-slot night is shown separately above (`night01`); the four-slot endurance run in
+  [`evidence/shift01/`](evidence/shift01/) is not that experiment. We will not label the mini run as the night.
 - **Assumptions that matter.** The local upstream keeps idle connections
   open (60 s mini / 3 h night); stock keepalive can release slots before
   saturation. A 450 ms client deadline bounds the claim — a bounded timeout
@@ -176,15 +194,15 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 - 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The pull requests were prepared with Claude Code; the commits on main are authored under the repository owner's account.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
-## 📍 Status (18 Dec 2026)
+## 📍 Status (18 Dec 2026, after night01)
 
 ✅ Three-arm proof (`proof03`, recorded above) · offline mini proof in tests · kill-and-resume drills ·
 live Tirion diagnosis and guard · Sonar gate check · draft PR flow ([PR #1](https://github.com/YashasviThakur/slow-burn/pull/1), one line, human review) ·
 **original four-slot endurance run: 36 windows, 4,320 / 4,320 probes passed, 6 h 10 m, longest gap between probes 18.59 s** —
 raw log and per-window hashes in [`evidence/shift01/`](evidence/shift01/), re-checkable with `npm run verify:shift`
 (this run soaks the *guarded* proxy; it is endurance evidence, not the leak experiment) ·
-256-slot preflight passed (256 busy, queue 35)
-⏳ The 256-slot control / original / repaired night run (not yet run) · demo video · public repo
+256-slot preflight passed · **256-slot live night `night01`: control 0, original 256 busy / queue 35 / 35 failed, repaired 0** ([`evidence/night01/`](evidence/night01/))
+⏳ Demo video · public repo (owner's decision)
 
 <div align="center">
 

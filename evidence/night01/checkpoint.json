@@ -1,0 +1,1568 @@
+{
+  "id": "workflow_checkpoint_e7fd0ee5-5837-44fb-ad21-ba7d182dd772",
+  "phase": "finished",
+  "superstep": 8,
+  "createdAt": "2026-12-18T04:09:34.939Z",
+  "completedNodeIds": [
+    "input",
+    "scout",
+    "control",
+    "before",
+    "detective",
+    "fixer",
+    "after",
+    "handoff",
+    "final"
+  ],
+  "scheduledNodeIds": [
+    "input",
+    "scout",
+    "control",
+    "before",
+    "detective",
+    "fixer",
+    "after",
+    "handoff",
+    "final"
+  ],
+  "matchedEdgeIds": [
+    "input-scout",
+    "scout-control",
+    "control-before",
+    "before-detective",
+    "detective-fixer",
+    "fixer-after",
+    "after-handoff",
+    "handoff-final"
+  ],
+  "nextNodeIds": [],
+  "state": {
+    "input": {
+      "id": "night01"
+    },
+    "nodes": {
+      "input": {
+        "id": "night01"
+      },
+      "scout": {
+        "id": "tool_call_4a24f260-6310-4ec5-910f-c00003be772d",
+        "name": "scout",
+        "ok": true,
+        "content": {
+          "rows": [
+            {
+              "path": "fixtures/forward.js",
+              "expected": [
+                3
+              ],
+              "lines": [
+                3
+              ],
+              "messages": [
+                {
+                  "ruleId": "burn/lifecycle",
+                  "severity": 1,
+                  "message": "Review response lifecycle before dispatch.",
+                  "line": 3,
+                  "column": 10,
+                  "nodeType": "CallExpression",
+                  "messageId": "risk",
+                  "endLine": 3,
+                  "endColumn": 38
+                }
+              ]
+            },
+            {
+              "path": "src/guard.js",
+              "expected": [],
+              "lines": [],
+              "messages": []
+            },
+            {
+              "path": "node_modules/fastify/lib/reply.js",
+              "expected": [
+                496
+              ],
+              "lines": [
+                496
+              ],
+              "messages": [
+                {
+                  "ruleId": "burn/lifecycle",
+                  "severity": 1,
+                  "message": "Review response lifecycle before repeated completion subscription.",
+                  "line": 496,
+                  "column": 3,
+                  "nodeType": "CallExpression",
+                  "messageId": "risk",
+                  "endLine": 508,
+                  "endColumn": 5
+                }
+              ]
+            },
+            {
+              "path": "node_modules/h3/dist/index.mjs",
+              "expected": [
+                2361
+              ],
+              "lines": [
+                2361
+              ],
+              "messages": [
+                {
+                  "ruleId": "burn/lifecycle",
+                  "severity": 1,
+                  "message": "Review response lifecycle before late close subscription.",
+                  "line": 2361,
+                  "column": 9,
+                  "nodeType": "CallExpression",
+                  "messageId": "risk",
+                  "endLine": 2361,
+                  "endColumn": 32
+                }
+              ]
+            }
+          ],
+          "hits": 3,
+          "flags": 3,
+          "expected": 3,
+          "precision": 1
+        },
+        "metadata": {
+          "durationMs": 291,
+          "annotations": {
+            "idempotent": true
+          }
+        }
+      },
+      "control": {
+        "id": "tool_call_f88f4cb2-90b6-4442-8400-3271b2968e44",
+        "name": "control",
+        "ok": true,
+        "content": {
+          "file": "control-1797543196921.jsonl",
+          "segment": 1797543196921,
+          "os": {
+            "type": "Windows process handles",
+            "soft": null
+          },
+          "decision": {
+            "slope": 0,
+            "r2": 0,
+            "leak": false,
+            "flat": true,
+            "upstream": true,
+            "matched": true
+          },
+          "breaks": []
+        },
+        "metadata": {
+          "durationMs": 7916599,
+          "annotations": {
+            "idempotent": true
+          }
+        }
+      },
+      "before": {
+        "id": "tool_call_e96b40d9-8e07-4a26-8732-9a8674b857dc",
+        "name": "before",
+        "ok": true,
+        "content": {
+          "file": "before-1797551113554.jsonl",
+          "segment": 1797551113554,
+          "os": {
+            "type": "Windows process handles",
+            "soft": null
+          },
+          "decision": {
+            "slope": 1,
+            "r2": 1,
+            "leak": true,
+            "flat": false,
+            "upstream": true,
+            "matched": true
+          },
+          "breaks": [
+            {
+              "i": 5,
+              "warmup": false,
+              "errors": 0,
+              "busy": 1,
+              "queued": 0,
+              "peak": 0,
+              "failures": {}
+            },
+            {
+              "i": 6,
+              "warmup": false,
+              "errors": 0,
+              "busy": 2,
+              "queued": 0,
+              "peak": 0,
+              "failures": {}
+            },
+            {
+              "i": 7,
+              "warmup": false,
+              "errors": 0,
+              "busy": 3,
+              "queued": 0,
+              "peak": 0,
+              "failures": {}
+            },
+            {
+              "i": 8,
+              "warmup": false,
+              "errors": 0,
+              "busy": 4,
+              "queued": 0,
+              "peak": 0,
+              "failures": {}
+            },
+            {
+              "i": 9,
+              "warmup": false,
+              "errors": 0,
+              "busy": 5,
+              "queued": 0,
+              "peak": 0,
+              "failures": {}
+            }
+          ]
+        },
+        "metadata": {
+          "durationMs": 7917081,
+          "annotations": {
+            "idempotent": true
+          }
+        }
+      },
+      "detective": {
+        "id": "tool_call_6251544c-65ff-49e4-9e4a-a4abfe6c2bc1",
+        "name": "detective",
+        "ok": true,
+        "content": {
+          "schema": 3,
+          "origin": "Tirion",
+          "hypothesis": "dispatch",
+          "confidence": "high",
+          "decision": "repair",
+          "supporting": [
+            "dispatches after client close in original: 256",
+            "busy-slot growth in original: slope 1.00, R² 1.00"
+          ],
+          "contradicting": [
+            "capacity: control arm flat",
+            "upstream: direct upstream probes healthy",
+            "none: dispatches after client close in original: 256",
+            "none: busy-slot growth in original: slope 1.00, R² 1.00"
+          ],
+          "alternatives": [
+            "capacity",
+            "upstream",
+            "none",
+            "unknown"
+          ],
+          "consistent": [
+            "dispatch"
+          ],
+          "facts": [
+            "direct upstream probes healthy",
+            "control arm flat",
+            "dispatches after client close in original: 256",
+            "busy-slot growth in original: slope 1.00, R² 1.00",
+            "normal-request failures in original: 35"
+          ],
+          "model": {
+            "leading": "dispatch",
+            "ranking": [
+              "dispatch",
+              "unknown",
+              "capacity",
+              "upstream",
+              "none"
+            ],
+            "confidence": "high",
+            "evidence": [
+              "Original busy count rose from 1 to 256, then stayed at 256; slope was 1 and R² was 1.",
+              "Original queue rose to 35 after busy reached 256, with 35 normal errors and 256 late events.",
+              "Control busy and queue counts stayed at 0, with no normal errors or late events.",
+              "Direct upstream health was true in both arms."
+            ],
+            "agreed": true
+          }
+        },
+        "metadata": {
+          "durationMs": 9171,
+          "annotations": {
+            "idempotent": true
+          }
+        }
+      },
+      "fixer": {
+        "id": "tool_call_f4422b0c-693a-491c-8ada-121a6ba5a2f8",
+        "name": "fixer",
+        "ok": true,
+        "content": {
+          "mode": "Tirion",
+          "attempt": 1,
+          "path": "fixtures/forward.js",
+          "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+          "line": 3,
+          "original": "55b990e333900a429b0c9bfa89c9a2213de5c58494fd84c1154959f15243d0fb",
+          "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+          "oldPass": false,
+          "newPass": true,
+          "case": {
+            "forward": false,
+            "req": {
+              "complete": false,
+              "destroyed": true,
+              "readableAborted": true
+            },
+            "res": {
+              "destroyed": true,
+              "writableEnded": false,
+              "closed": true,
+              "headersSent": false
+            }
+          },
+          "rationale": "Skip dispatch when the response is destroyed, closed, or already ended. Do not reject solely because the request body is complete or its stream is destroyed, or because headers were sent. The unguarded function dispatches the regression case; the guard returns before dispatch.",
+          "evidence": [
+            "The original arm recorded 256 dispatches after client close and busy-slot growth with slope 1.00 and R² 1.00.",
+            "The control arm recorded no late dispatches or normal errors."
+          ],
+          "confidence": "medium",
+          "verified": true,
+          "verification": "verify-1.json",
+          "attempts": [
+            {
+              "attempt": 1,
+              "mode": "Tirion",
+              "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+              "reason": null,
+              "verified": true
+            }
+          ],
+          "history": []
+        },
+        "metadata": {
+          "durationMs": 17792,
+          "annotations": {
+            "idempotent": true
+          }
+        }
+      },
+      "after": {
+        "id": "tool_call_30f672b2-fc84-42e5-8801-d6a09c5f6e8d",
+        "name": "after",
+        "ok": true,
+        "content": {
+          "file": "after-1797559057705.jsonl",
+          "segment": 1797559057705,
+          "os": {
+            "type": "Windows process handles",
+            "soft": null
+          },
+          "decision": {
+            "slope": 0,
+            "r2": 0,
+            "leak": false,
+            "flat": true,
+            "upstream": true,
+            "matched": true
+          },
+          "breaks": []
+        },
+        "metadata": {
+          "durationMs": 7917033,
+          "annotations": {
+            "idempotent": true
+          }
+        }
+      },
+      "handoff": {
+        "id": "tool_call_06c689ce-c927-4542-bbc4-fb05139b82f3",
+        "name": "handoff",
+        "ok": true,
+        "content": {
+          "id": "night01",
+          "schema": 3,
+          "status": "human review",
+          "reason": null,
+          "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+          "line": 3,
+          "revision": "4dc6715626e02d4c0ed6428173bc23b7d0cf72a8",
+          "merge": false,
+          "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+          "inputs": {
+            "meta.json": "8bb1d569f412e72f0ced29a2e7fc38341c3520c5ca8b2a2ff2baba52ca44df6d",
+            "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+            "detective.json": "f91b64b2e3b2404c8b8a7b2f17c25c20ca752d179090261db301ebd0b3986400",
+            "fixer.json": "bcbbe0b2163000e31e729305ea5ae82095910f265b8f28c94cb852ffee018e28",
+            "staged.json": "8e6de7e6003244a2a624d18e7d6289b94a99a5ecff1a91ae8676d6be0cc88538",
+            "control.json": "7930f793d12c3a5ffe20f9d62216c70145814fe87935c91128e365ea55fd59f7",
+            "before.json": "95b8ac21a3ec1b010647973b203dbec90e4c274eb044bac2d24b12df1846c07e",
+            "after.json": "d5b0ca53978d9cb70854ef5a20a37e1cfff9bed43306d41f1d5c449d7f09b886",
+            "candidate.js": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "verify-1.json": "7966e47dee3eb119457c95817d4b5185246eeef72c76a92162d554fce3fa5aaa"
+          },
+          "digest": "e1f8684f68dd7c531ec3def1e6cc8bba1b51421a93e2bff9a0d56a72fbc013bc"
+        },
+        "metadata": {
+          "durationMs": 113,
+          "annotations": {
+            "idempotent": true
+          }
+        }
+      },
+      "final": {
+        "id": "night01",
+        "schema": 3,
+        "status": "human review",
+        "reason": null,
+        "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+        "line": 3,
+        "revision": "4dc6715626e02d4c0ed6428173bc23b7d0cf72a8",
+        "merge": false,
+        "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+        "inputs": {
+          "meta.json": "8bb1d569f412e72f0ced29a2e7fc38341c3520c5ca8b2a2ff2baba52ca44df6d",
+          "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+          "detective.json": "f91b64b2e3b2404c8b8a7b2f17c25c20ca752d179090261db301ebd0b3986400",
+          "fixer.json": "bcbbe0b2163000e31e729305ea5ae82095910f265b8f28c94cb852ffee018e28",
+          "staged.json": "8e6de7e6003244a2a624d18e7d6289b94a99a5ecff1a91ae8676d6be0cc88538",
+          "control.json": "7930f793d12c3a5ffe20f9d62216c70145814fe87935c91128e365ea55fd59f7",
+          "before.json": "95b8ac21a3ec1b010647973b203dbec90e4c274eb044bac2d24b12df1846c07e",
+          "after.json": "d5b0ca53978d9cb70854ef5a20a37e1cfff9bed43306d41f1d5c449d7f09b886",
+          "candidate.js": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+          "verify-1.json": "7966e47dee3eb119457c95817d4b5185246eeef72c76a92162d554fce3fa5aaa"
+        },
+        "digest": "e1f8684f68dd7c531ec3def1e6cc8bba1b51421a93e2bff9a0d56a72fbc013bc"
+      }
+    },
+    "steps": [
+      {
+        "nodeId": "input",
+        "kind": "input",
+        "status": "succeeded",
+        "superstep": 0,
+        "startedAt": "2026-12-17T20:54:06.537Z",
+        "endedAt": "2026-12-17T20:54:06.544Z",
+        "input": {
+          "id": "night01"
+        },
+        "output": {
+          "id": "night01"
+        }
+      },
+      {
+        "nodeId": "scout",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 1,
+        "startedAt": "2026-12-17T20:54:06.556Z",
+        "endedAt": "2026-12-17T20:54:06.891Z",
+        "input": {
+          "id": "night01"
+        },
+        "output": {
+          "id": "tool_call_4a24f260-6310-4ec5-910f-c00003be772d",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "rows": [
+              {
+                "path": "fixtures/forward.js",
+                "expected": [
+                  3
+                ],
+                "lines": [
+                  3
+                ],
+                "messages": [
+                  {
+                    "ruleId": "burn/lifecycle",
+                    "severity": 1,
+                    "message": "Review response lifecycle before dispatch.",
+                    "line": 3,
+                    "column": 10,
+                    "nodeType": "CallExpression",
+                    "messageId": "risk",
+                    "endLine": 3,
+                    "endColumn": 38
+                  }
+                ]
+              },
+              {
+                "path": "src/guard.js",
+                "expected": [],
+                "lines": [],
+                "messages": []
+              },
+              {
+                "path": "node_modules/fastify/lib/reply.js",
+                "expected": [
+                  496
+                ],
+                "lines": [
+                  496
+                ],
+                "messages": [
+                  {
+                    "ruleId": "burn/lifecycle",
+                    "severity": 1,
+                    "message": "Review response lifecycle before repeated completion subscription.",
+                    "line": 496,
+                    "column": 3,
+                    "nodeType": "CallExpression",
+                    "messageId": "risk",
+                    "endLine": 508,
+                    "endColumn": 5
+                  }
+                ]
+              },
+              {
+                "path": "node_modules/h3/dist/index.mjs",
+                "expected": [
+                  2361
+                ],
+                "lines": [
+                  2361
+                ],
+                "messages": [
+                  {
+                    "ruleId": "burn/lifecycle",
+                    "severity": 1,
+                    "message": "Review response lifecycle before late close subscription.",
+                    "line": 2361,
+                    "column": 9,
+                    "nodeType": "CallExpression",
+                    "messageId": "risk",
+                    "endLine": 2361,
+                    "endColumn": 32
+                  }
+                ]
+              }
+            ],
+            "hits": 3,
+            "flags": 3,
+            "expected": 3,
+            "precision": 1
+          },
+          "metadata": {
+            "durationMs": 291,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "control",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 2,
+        "startedAt": "2026-12-17T21:33:16.902Z",
+        "endedAt": "2026-12-17T23:45:13.517Z",
+        "input": {
+          "id": "tool_call_4a24f260-6310-4ec5-910f-c00003be772d",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "rows": [
+              {
+                "path": "fixtures/forward.js",
+                "expected": [
+                  3
+                ],
+                "lines": [
+                  3
+                ],
+                "messages": [
+                  {
+                    "ruleId": "burn/lifecycle",
+                    "severity": 1,
+                    "message": "Review response lifecycle before dispatch.",
+                    "line": 3,
+                    "column": 10,
+                    "nodeType": "CallExpression",
+                    "messageId": "risk",
+                    "endLine": 3,
+                    "endColumn": 38
+                  }
+                ]
+              },
+              {
+                "path": "src/guard.js",
+                "expected": [],
+                "lines": [],
+                "messages": []
+              },
+              {
+                "path": "node_modules/fastify/lib/reply.js",
+                "expected": [
+                  496
+                ],
+                "lines": [
+                  496
+                ],
+                "messages": [
+                  {
+                    "ruleId": "burn/lifecycle",
+                    "severity": 1,
+                    "message": "Review response lifecycle before repeated completion subscription.",
+                    "line": 496,
+                    "column": 3,
+                    "nodeType": "CallExpression",
+                    "messageId": "risk",
+                    "endLine": 508,
+                    "endColumn": 5
+                  }
+                ]
+              },
+              {
+                "path": "node_modules/h3/dist/index.mjs",
+                "expected": [
+                  2361
+                ],
+                "lines": [
+                  2361
+                ],
+                "messages": [
+                  {
+                    "ruleId": "burn/lifecycle",
+                    "severity": 1,
+                    "message": "Review response lifecycle before late close subscription.",
+                    "line": 2361,
+                    "column": 9,
+                    "nodeType": "CallExpression",
+                    "messageId": "risk",
+                    "endLine": 2361,
+                    "endColumn": 32
+                  }
+                ]
+              }
+            ],
+            "hits": 3,
+            "flags": 3,
+            "expected": 3,
+            "precision": 1
+          },
+          "metadata": {
+            "durationMs": 291,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "output": {
+          "id": "tool_call_f88f4cb2-90b6-4442-8400-3271b2968e44",
+          "name": "control",
+          "ok": true,
+          "content": {
+            "file": "control-1797543196921.jsonl",
+            "segment": 1797543196921,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 0,
+              "r2": 0,
+              "leak": false,
+              "flat": true,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": []
+          },
+          "metadata": {
+            "durationMs": 7916599,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_f88f4cb2-90b6-4442-8400-3271b2968e44",
+          "name": "control",
+          "ok": true,
+          "content": {
+            "file": "control-1797543196921.jsonl",
+            "segment": 1797543196921,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 0,
+              "r2": 0,
+              "leak": false,
+              "flat": true,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": []
+          },
+          "metadata": {
+            "durationMs": 7916599,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "before",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 3,
+        "startedAt": "2026-12-17T23:45:13.528Z",
+        "endedAt": "2026-12-18T01:57:10.645Z",
+        "input": {
+          "id": "tool_call_f88f4cb2-90b6-4442-8400-3271b2968e44",
+          "name": "control",
+          "ok": true,
+          "content": {
+            "file": "control-1797543196921.jsonl",
+            "segment": 1797543196921,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 0,
+              "r2": 0,
+              "leak": false,
+              "flat": true,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": []
+          },
+          "metadata": {
+            "durationMs": 7916599,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "output": {
+          "id": "tool_call_e96b40d9-8e07-4a26-8732-9a8674b857dc",
+          "name": "before",
+          "ok": true,
+          "content": {
+            "file": "before-1797551113554.jsonl",
+            "segment": 1797551113554,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 1,
+              "r2": 1,
+              "leak": true,
+              "flat": false,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": [
+              {
+                "i": 5,
+                "warmup": false,
+                "errors": 0,
+                "busy": 1,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 6,
+                "warmup": false,
+                "errors": 0,
+                "busy": 2,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 7,
+                "warmup": false,
+                "errors": 0,
+                "busy": 3,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 8,
+                "warmup": false,
+                "errors": 0,
+                "busy": 4,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 9,
+                "warmup": false,
+                "errors": 0,
+                "busy": 5,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 7917081,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_e96b40d9-8e07-4a26-8732-9a8674b857dc",
+          "name": "before",
+          "ok": true,
+          "content": {
+            "file": "before-1797551113554.jsonl",
+            "segment": 1797551113554,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 1,
+              "r2": 1,
+              "leak": true,
+              "flat": false,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": [
+              {
+                "i": 5,
+                "warmup": false,
+                "errors": 0,
+                "busy": 1,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 6,
+                "warmup": false,
+                "errors": 0,
+                "busy": 2,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 7,
+                "warmup": false,
+                "errors": 0,
+                "busy": 3,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 8,
+                "warmup": false,
+                "errors": 0,
+                "busy": 4,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 9,
+                "warmup": false,
+                "errors": 0,
+                "busy": 5,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 7917081,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "detective",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 4,
+        "startedAt": "2026-12-18T01:57:10.653Z",
+        "endedAt": "2026-12-18T01:57:19.851Z",
+        "input": {
+          "id": "tool_call_e96b40d9-8e07-4a26-8732-9a8674b857dc",
+          "name": "before",
+          "ok": true,
+          "content": {
+            "file": "before-1797551113554.jsonl",
+            "segment": 1797551113554,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 1,
+              "r2": 1,
+              "leak": true,
+              "flat": false,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": [
+              {
+                "i": 5,
+                "warmup": false,
+                "errors": 0,
+                "busy": 1,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 6,
+                "warmup": false,
+                "errors": 0,
+                "busy": 2,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 7,
+                "warmup": false,
+                "errors": 0,
+                "busy": 3,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 8,
+                "warmup": false,
+                "errors": 0,
+                "busy": 4,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              },
+              {
+                "i": 9,
+                "warmup": false,
+                "errors": 0,
+                "busy": 5,
+                "queued": 0,
+                "peak": 0,
+                "failures": {}
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 7917081,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "output": {
+          "id": "tool_call_6251544c-65ff-49e4-9e4a-a4abfe6c2bc1",
+          "name": "detective",
+          "ok": true,
+          "content": {
+            "schema": 3,
+            "origin": "Tirion",
+            "hypothesis": "dispatch",
+            "confidence": "high",
+            "decision": "repair",
+            "supporting": [
+              "dispatches after client close in original: 256",
+              "busy-slot growth in original: slope 1.00, R² 1.00"
+            ],
+            "contradicting": [
+              "capacity: control arm flat",
+              "upstream: direct upstream probes healthy",
+              "none: dispatches after client close in original: 256",
+              "none: busy-slot growth in original: slope 1.00, R² 1.00"
+            ],
+            "alternatives": [
+              "capacity",
+              "upstream",
+              "none",
+              "unknown"
+            ],
+            "consistent": [
+              "dispatch"
+            ],
+            "facts": [
+              "direct upstream probes healthy",
+              "control arm flat",
+              "dispatches after client close in original: 256",
+              "busy-slot growth in original: slope 1.00, R² 1.00",
+              "normal-request failures in original: 35"
+            ],
+            "model": {
+              "leading": "dispatch",
+              "ranking": [
+                "dispatch",
+                "unknown",
+                "capacity",
+                "upstream",
+                "none"
+              ],
+              "confidence": "high",
+              "evidence": [
+                "Original busy count rose from 1 to 256, then stayed at 256; slope was 1 and R² was 1.",
+                "Original queue rose to 35 after busy reached 256, with 35 normal errors and 256 late events.",
+                "Control busy and queue counts stayed at 0, with no normal errors or late events.",
+                "Direct upstream health was true in both arms."
+              ],
+              "agreed": true
+            }
+          },
+          "metadata": {
+            "durationMs": 9171,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_6251544c-65ff-49e4-9e4a-a4abfe6c2bc1",
+          "name": "detective",
+          "ok": true,
+          "content": {
+            "schema": 3,
+            "origin": "Tirion",
+            "hypothesis": "dispatch",
+            "confidence": "high",
+            "decision": "repair",
+            "supporting": [
+              "dispatches after client close in original: 256",
+              "busy-slot growth in original: slope 1.00, R² 1.00"
+            ],
+            "contradicting": [
+              "capacity: control arm flat",
+              "upstream: direct upstream probes healthy",
+              "none: dispatches after client close in original: 256",
+              "none: busy-slot growth in original: slope 1.00, R² 1.00"
+            ],
+            "alternatives": [
+              "capacity",
+              "upstream",
+              "none",
+              "unknown"
+            ],
+            "consistent": [
+              "dispatch"
+            ],
+            "facts": [
+              "direct upstream probes healthy",
+              "control arm flat",
+              "dispatches after client close in original: 256",
+              "busy-slot growth in original: slope 1.00, R² 1.00",
+              "normal-request failures in original: 35"
+            ],
+            "model": {
+              "leading": "dispatch",
+              "ranking": [
+                "dispatch",
+                "unknown",
+                "capacity",
+                "upstream",
+                "none"
+              ],
+              "confidence": "high",
+              "evidence": [
+                "Original busy count rose from 1 to 256, then stayed at 256; slope was 1 and R² was 1.",
+                "Original queue rose to 35 after busy reached 256, with 35 normal errors and 256 late events.",
+                "Control busy and queue counts stayed at 0, with no normal errors or late events.",
+                "Direct upstream health was true in both arms."
+              ],
+              "agreed": true
+            }
+          },
+          "metadata": {
+            "durationMs": 9171,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "fixer",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 5,
+        "startedAt": "2026-12-18T01:57:19.860Z",
+        "endedAt": "2026-12-18T01:57:37.678Z",
+        "input": {
+          "id": "tool_call_6251544c-65ff-49e4-9e4a-a4abfe6c2bc1",
+          "name": "detective",
+          "ok": true,
+          "content": {
+            "schema": 3,
+            "origin": "Tirion",
+            "hypothesis": "dispatch",
+            "confidence": "high",
+            "decision": "repair",
+            "supporting": [
+              "dispatches after client close in original: 256",
+              "busy-slot growth in original: slope 1.00, R² 1.00"
+            ],
+            "contradicting": [
+              "capacity: control arm flat",
+              "upstream: direct upstream probes healthy",
+              "none: dispatches after client close in original: 256",
+              "none: busy-slot growth in original: slope 1.00, R² 1.00"
+            ],
+            "alternatives": [
+              "capacity",
+              "upstream",
+              "none",
+              "unknown"
+            ],
+            "consistent": [
+              "dispatch"
+            ],
+            "facts": [
+              "direct upstream probes healthy",
+              "control arm flat",
+              "dispatches after client close in original: 256",
+              "busy-slot growth in original: slope 1.00, R² 1.00",
+              "normal-request failures in original: 35"
+            ],
+            "model": {
+              "leading": "dispatch",
+              "ranking": [
+                "dispatch",
+                "unknown",
+                "capacity",
+                "upstream",
+                "none"
+              ],
+              "confidence": "high",
+              "evidence": [
+                "Original busy count rose from 1 to 256, then stayed at 256; slope was 1 and R² was 1.",
+                "Original queue rose to 35 after busy reached 256, with 35 normal errors and 256 late events.",
+                "Control busy and queue counts stayed at 0, with no normal errors or late events.",
+                "Direct upstream health was true in both arms."
+              ],
+              "agreed": true
+            }
+          },
+          "metadata": {
+            "durationMs": 9171,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "output": {
+          "id": "tool_call_f4422b0c-693a-491c-8ada-121a6ba5a2f8",
+          "name": "fixer",
+          "ok": true,
+          "content": {
+            "mode": "Tirion",
+            "attempt": 1,
+            "path": "fixtures/forward.js",
+            "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+            "line": 3,
+            "original": "55b990e333900a429b0c9bfa89c9a2213de5c58494fd84c1154959f15243d0fb",
+            "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "oldPass": false,
+            "newPass": true,
+            "case": {
+              "forward": false,
+              "req": {
+                "complete": false,
+                "destroyed": true,
+                "readableAborted": true
+              },
+              "res": {
+                "destroyed": true,
+                "writableEnded": false,
+                "closed": true,
+                "headersSent": false
+              }
+            },
+            "rationale": "Skip dispatch when the response is destroyed, closed, or already ended. Do not reject solely because the request body is complete or its stream is destroyed, or because headers were sent. The unguarded function dispatches the regression case; the guard returns before dispatch.",
+            "evidence": [
+              "The original arm recorded 256 dispatches after client close and busy-slot growth with slope 1.00 and R² 1.00.",
+              "The control arm recorded no late dispatches or normal errors."
+            ],
+            "confidence": "medium",
+            "verified": true,
+            "verification": "verify-1.json",
+            "attempts": [
+              {
+                "attempt": 1,
+                "mode": "Tirion",
+                "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+                "reason": null,
+                "verified": true
+              }
+            ],
+            "history": []
+          },
+          "metadata": {
+            "durationMs": 17792,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_f4422b0c-693a-491c-8ada-121a6ba5a2f8",
+          "name": "fixer",
+          "ok": true,
+          "content": {
+            "mode": "Tirion",
+            "attempt": 1,
+            "path": "fixtures/forward.js",
+            "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+            "line": 3,
+            "original": "55b990e333900a429b0c9bfa89c9a2213de5c58494fd84c1154959f15243d0fb",
+            "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "oldPass": false,
+            "newPass": true,
+            "case": {
+              "forward": false,
+              "req": {
+                "complete": false,
+                "destroyed": true,
+                "readableAborted": true
+              },
+              "res": {
+                "destroyed": true,
+                "writableEnded": false,
+                "closed": true,
+                "headersSent": false
+              }
+            },
+            "rationale": "Skip dispatch when the response is destroyed, closed, or already ended. Do not reject solely because the request body is complete or its stream is destroyed, or because headers were sent. The unguarded function dispatches the regression case; the guard returns before dispatch.",
+            "evidence": [
+              "The original arm recorded 256 dispatches after client close and busy-slot growth with slope 1.00 and R² 1.00.",
+              "The control arm recorded no late dispatches or normal errors."
+            ],
+            "confidence": "medium",
+            "verified": true,
+            "verification": "verify-1.json",
+            "attempts": [
+              {
+                "attempt": 1,
+                "mode": "Tirion",
+                "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+                "reason": null,
+                "verified": true
+              }
+            ],
+            "history": []
+          },
+          "metadata": {
+            "durationMs": 17792,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "after",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 6,
+        "startedAt": "2026-12-18T01:57:37.687Z",
+        "endedAt": "2026-12-18T04:09:34.750Z",
+        "input": {
+          "id": "tool_call_f4422b0c-693a-491c-8ada-121a6ba5a2f8",
+          "name": "fixer",
+          "ok": true,
+          "content": {
+            "mode": "Tirion",
+            "attempt": 1,
+            "path": "fixtures/forward.js",
+            "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+            "line": 3,
+            "original": "55b990e333900a429b0c9bfa89c9a2213de5c58494fd84c1154959f15243d0fb",
+            "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "oldPass": false,
+            "newPass": true,
+            "case": {
+              "forward": false,
+              "req": {
+                "complete": false,
+                "destroyed": true,
+                "readableAborted": true
+              },
+              "res": {
+                "destroyed": true,
+                "writableEnded": false,
+                "closed": true,
+                "headersSent": false
+              }
+            },
+            "rationale": "Skip dispatch when the response is destroyed, closed, or already ended. Do not reject solely because the request body is complete or its stream is destroyed, or because headers were sent. The unguarded function dispatches the regression case; the guard returns before dispatch.",
+            "evidence": [
+              "The original arm recorded 256 dispatches after client close and busy-slot growth with slope 1.00 and R² 1.00.",
+              "The control arm recorded no late dispatches or normal errors."
+            ],
+            "confidence": "medium",
+            "verified": true,
+            "verification": "verify-1.json",
+            "attempts": [
+              {
+                "attempt": 1,
+                "mode": "Tirion",
+                "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+                "reason": null,
+                "verified": true
+              }
+            ],
+            "history": []
+          },
+          "metadata": {
+            "durationMs": 17792,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "output": {
+          "id": "tool_call_30f672b2-fc84-42e5-8801-d6a09c5f6e8d",
+          "name": "after",
+          "ok": true,
+          "content": {
+            "file": "after-1797559057705.jsonl",
+            "segment": 1797559057705,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 0,
+              "r2": 0,
+              "leak": false,
+              "flat": true,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": []
+          },
+          "metadata": {
+            "durationMs": 7917033,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_30f672b2-fc84-42e5-8801-d6a09c5f6e8d",
+          "name": "after",
+          "ok": true,
+          "content": {
+            "file": "after-1797559057705.jsonl",
+            "segment": 1797559057705,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 0,
+              "r2": 0,
+              "leak": false,
+              "flat": true,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": []
+          },
+          "metadata": {
+            "durationMs": 7917033,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "handoff",
+        "kind": "tool",
+        "status": "succeeded",
+        "superstep": 7,
+        "startedAt": "2026-12-18T04:09:34.760Z",
+        "endedAt": "2026-12-18T04:09:34.908Z",
+        "input": {
+          "id": "tool_call_30f672b2-fc84-42e5-8801-d6a09c5f6e8d",
+          "name": "after",
+          "ok": true,
+          "content": {
+            "file": "after-1797559057705.jsonl",
+            "segment": 1797559057705,
+            "os": {
+              "type": "Windows process handles",
+              "soft": null
+            },
+            "decision": {
+              "slope": 0,
+              "r2": 0,
+              "leak": false,
+              "flat": true,
+              "upstream": true,
+              "matched": true
+            },
+            "breaks": []
+          },
+          "metadata": {
+            "durationMs": 7917033,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "output": {
+          "id": "tool_call_06c689ce-c927-4542-bbc4-fb05139b82f3",
+          "name": "handoff",
+          "ok": true,
+          "content": {
+            "id": "night01",
+            "schema": 3,
+            "status": "human review",
+            "reason": null,
+            "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+            "line": 3,
+            "revision": "4dc6715626e02d4c0ed6428173bc23b7d0cf72a8",
+            "merge": false,
+            "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "inputs": {
+              "meta.json": "8bb1d569f412e72f0ced29a2e7fc38341c3520c5ca8b2a2ff2baba52ca44df6d",
+              "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+              "detective.json": "f91b64b2e3b2404c8b8a7b2f17c25c20ca752d179090261db301ebd0b3986400",
+              "fixer.json": "bcbbe0b2163000e31e729305ea5ae82095910f265b8f28c94cb852ffee018e28",
+              "staged.json": "8e6de7e6003244a2a624d18e7d6289b94a99a5ecff1a91ae8676d6be0cc88538",
+              "control.json": "7930f793d12c3a5ffe20f9d62216c70145814fe87935c91128e365ea55fd59f7",
+              "before.json": "95b8ac21a3ec1b010647973b203dbec90e4c274eb044bac2d24b12df1846c07e",
+              "after.json": "d5b0ca53978d9cb70854ef5a20a37e1cfff9bed43306d41f1d5c449d7f09b886",
+              "candidate.js": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+              "verify-1.json": "7966e47dee3eb119457c95817d4b5185246eeef72c76a92162d554fce3fa5aaa"
+            },
+            "digest": "e1f8684f68dd7c531ec3def1e6cc8bba1b51421a93e2bff9a0d56a72fbc013bc"
+          },
+          "metadata": {
+            "durationMs": 113,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "toolResult": {
+          "id": "tool_call_06c689ce-c927-4542-bbc4-fb05139b82f3",
+          "name": "handoff",
+          "ok": true,
+          "content": {
+            "id": "night01",
+            "schema": 3,
+            "status": "human review",
+            "reason": null,
+            "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+            "line": 3,
+            "revision": "4dc6715626e02d4c0ed6428173bc23b7d0cf72a8",
+            "merge": false,
+            "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "inputs": {
+              "meta.json": "8bb1d569f412e72f0ced29a2e7fc38341c3520c5ca8b2a2ff2baba52ca44df6d",
+              "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+              "detective.json": "f91b64b2e3b2404c8b8a7b2f17c25c20ca752d179090261db301ebd0b3986400",
+              "fixer.json": "bcbbe0b2163000e31e729305ea5ae82095910f265b8f28c94cb852ffee018e28",
+              "staged.json": "8e6de7e6003244a2a624d18e7d6289b94a99a5ecff1a91ae8676d6be0cc88538",
+              "control.json": "7930f793d12c3a5ffe20f9d62216c70145814fe87935c91128e365ea55fd59f7",
+              "before.json": "95b8ac21a3ec1b010647973b203dbec90e4c274eb044bac2d24b12df1846c07e",
+              "after.json": "d5b0ca53978d9cb70854ef5a20a37e1cfff9bed43306d41f1d5c449d7f09b886",
+              "candidate.js": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+              "verify-1.json": "7966e47dee3eb119457c95817d4b5185246eeef72c76a92162d554fce3fa5aaa"
+            },
+            "digest": "e1f8684f68dd7c531ec3def1e6cc8bba1b51421a93e2bff9a0d56a72fbc013bc"
+          },
+          "metadata": {
+            "durationMs": 113,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        }
+      },
+      {
+        "nodeId": "final",
+        "kind": "output",
+        "status": "succeeded",
+        "superstep": 8,
+        "startedAt": "2026-12-18T04:09:34.925Z",
+        "endedAt": "2026-12-18T04:09:34.931Z",
+        "input": {
+          "id": "night01",
+          "schema": 3,
+          "status": "human review",
+          "reason": null,
+          "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+          "line": 3,
+          "revision": "4dc6715626e02d4c0ed6428173bc23b7d0cf72a8",
+          "merge": false,
+          "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+          "inputs": {
+            "meta.json": "8bb1d569f412e72f0ced29a2e7fc38341c3520c5ca8b2a2ff2baba52ca44df6d",
+            "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+            "detective.json": "f91b64b2e3b2404c8b8a7b2f17c25c20ca752d179090261db301ebd0b3986400",
+            "fixer.json": "bcbbe0b2163000e31e729305ea5ae82095910f265b8f28c94cb852ffee018e28",
+            "staged.json": "8e6de7e6003244a2a624d18e7d6289b94a99a5ecff1a91ae8676d6be0cc88538",
+            "control.json": "7930f793d12c3a5ffe20f9d62216c70145814fe87935c91128e365ea55fd59f7",
+            "before.json": "95b8ac21a3ec1b010647973b203dbec90e4c274eb044bac2d24b12df1846c07e",
+            "after.json": "d5b0ca53978d9cb70854ef5a20a37e1cfff9bed43306d41f1d5c449d7f09b886",
+            "candidate.js": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "verify-1.json": "7966e47dee3eb119457c95817d4b5185246eeef72c76a92162d554fce3fa5aaa"
+          },
+          "digest": "e1f8684f68dd7c531ec3def1e6cc8bba1b51421a93e2bff9a0d56a72fbc013bc"
+        },
+        "output": {
+          "id": "night01",
+          "schema": 3,
+          "status": "human review",
+          "reason": null,
+          "source": "if (res.destroyed || res.closed || res.writableEnded) return;",
+          "line": 3,
+          "revision": "4dc6715626e02d4c0ed6428173bc23b7d0cf72a8",
+          "merge": false,
+          "candidate": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+          "inputs": {
+            "meta.json": "8bb1d569f412e72f0ced29a2e7fc38341c3520c5ca8b2a2ff2baba52ca44df6d",
+            "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+            "detective.json": "f91b64b2e3b2404c8b8a7b2f17c25c20ca752d179090261db301ebd0b3986400",
+            "fixer.json": "bcbbe0b2163000e31e729305ea5ae82095910f265b8f28c94cb852ffee018e28",
+            "staged.json": "8e6de7e6003244a2a624d18e7d6289b94a99a5ecff1a91ae8676d6be0cc88538",
+            "control.json": "7930f793d12c3a5ffe20f9d62216c70145814fe87935c91128e365ea55fd59f7",
+            "before.json": "95b8ac21a3ec1b010647973b203dbec90e4c274eb044bac2d24b12df1846c07e",
+            "after.json": "d5b0ca53978d9cb70854ef5a20a37e1cfff9bed43306d41f1d5c449d7f09b886",
+            "candidate.js": "df1811f8e692cb5dcd28be0e87b3d07ff7caa61eb624af74effee347ded343af",
+            "verify-1.json": "7966e47dee3eb119457c95817d4b5185246eeef72c76a92162d554fce3fa5aaa"
+          },
+          "digest": "e1f8684f68dd7c531ec3def1e6cc8bba1b51421a93e2bff9a0d56a72fbc013bc"
+        }
+      }
+    ],
+    "toolJournalRunId": "workflow_lineage_227be025-972a-4ade-b0c6-5d3b288f8df2"
+  },
+  "graphFingerprint": "ea185857c835f2ee1c9b4f01580b2bab19ad402faab36f74664eafe8125bd6d6"
+}
