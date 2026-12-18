@@ -71,7 +71,9 @@ test('a verified h3 repair becomes a one-line draft that waits for the gate',asy
     if(path.includes('check-runs'))return {check_runs:[]};
     return {sha:'s'};
   };
-  const receipt=await draftH3(db,'if (res.destroyed) return;',{call,revision,clean:true,gate:{tries:1}});
+  const receipt=await draftH3(db,'if (res.destroyed) return;',{call,revision,clean:true,gate:{tries:1},
+    // The example may already carry the guard once a draft is merged, so start from the unguarded form.
+    read:()=>readFileSync('example/h3-middleware.js','utf8').replace(/^ *if \(res\.destroyed\) return next\(\);\r?\n/m,'')});
   assert.match(posts.find(p=>p.path==='/git/trees').body.tree[0].content,/\{\n  if \(res\.destroyed\) return next\(\);\n/);
   assert.equal(receipt.state,'draft');
   assert.equal(receipt.gate.status,'pending');
