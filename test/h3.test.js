@@ -55,6 +55,8 @@ test('the h3 pipeline runs through the Omega crew to human review',{timeout:1800
   assert.deepEqual(handoff.retained,{control:0,original:20,repaired:0});
   assert.equal(handoff.status,'human review');
   assert.equal(handoff.merge,false);
+  const leak=name=>JSON.parse(readFileSync('runs/'+id+'/'+name+'.json','utf8')).passed;
+  assert.deepEqual([leak('leak-before'),leak('leak-after')],[false,true]);
   rmSync('runs/'+id,{recursive:true,force:true});
 });
 

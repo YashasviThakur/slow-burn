@@ -9,6 +9,7 @@ import {turn} from './fix.js';
 import {parseGuard} from './grammar.js';
 import {trial,render} from './h3.js';
 import {openLessons,asHistory} from './memory.js';
+import {leakBefore,leakAfter} from './leaktest.js';
 import {draftH3} from './h3-draft.js';
 import {openCrew,fixer,verifier,ledger,scoped} from './crew.js';
 
@@ -69,6 +70,7 @@ const repair=await stage('fixer',async()=>{
   const crew=await openCrew(db);
   const history=asHistory(recalled),attempts=[];
   try{
+    leakBefore(db,'h3');
     const limit=live?plan.maxAttempts:1;
     for(let attempt=1;attempt<=limit;attempt++){
       let proposal;
@@ -96,6 +98,7 @@ const repair=await stage('fixer',async()=>{
       const checked=await verifier(crew,db,id,{attempt,prepare:scratch,command:['proof/h3.js',id]});
       db.save('verify-'+attempt+'.json',{attempt,passed:checked.passed,lifecycle:checked.report?.lifecycle??null});
       attempts.at(-1).verified=checked.passed;
+      if(checked.passed)leakAfter(db,'h3',proposal.source);
       if(checked.passed)return {...proposal,line:render(proposal.source),verified:true,attempts,recalled:recalled.length};
       const l=checked.report?.lifecycle;
       const lesson={target:'h3',guard:proposal.source,visibleFailed:l?.visibleFailed??null,heldoutFailed:l?.heldoutFailed??null};
