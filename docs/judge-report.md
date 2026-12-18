@@ -28,7 +28,7 @@ A second night ([night02](../evidence/night02/)) was killed on purpose mid-run, 
 
 - A SonarQube finding became an agent-written pull request that passed the gate ([PR 23](https://github.com/YashasviThakur/slow-burn/pull/23)).
 - A queue killed mid-run restarted by itself and finished both targets; the h3 repair opened
-  [PR 25](https://github.com/YashasviThakur/slow-burn/pull/25), which passed the gate and waits for a person.
+  [PR 25](https://github.com/YashasviThakur/slow-burn/pull/25), which passed the gate; a person merged it later.
 
 ## Limits
 
