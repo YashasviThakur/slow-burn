@@ -1,5 +1,7 @@
 # Slow Burn — Muse handoff / progress record
 
+> Historical handoff (17 Dec). The night run has since completed; current state is in [HANDOFF.md](../HANDOFF.md).
+
 > **Purpose:** one place that records what each workstream did, what is
 > verified, and what still blocks submission. Coordinator finalises this
 > file; each workstream fills its own section and does not edit others'.

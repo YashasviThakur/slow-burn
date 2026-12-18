@@ -24,11 +24,10 @@ to diagnose and propose a constrained fix, then replays the candidate under
 fresh controls to prove it — all checkpointed by Omega so the shift survives
 being killed mid-job. In the morning you get a Morning Report, not a claim.
 
-> **Status (17 Dec 2026):** the regression lab, replay/recovery drill,
-> endurance windows, live Tirion handoff and SonarQube review check are
-> working. A logged six-hour unattended agent shift and making this
-> repository public are still to be demonstrated before submission. This
-> README says plainly what is proven and what is not.
+> **Status (18 Dec 2026):** the regression lab, replay/recovery drill,
+> endurance windows, live Tirion handoff, SonarQube review check and the
+> 256-slot overnight run (`night01`, [evidence](../evidence/night01/)) are
+> done. Making this repository public and the demo video are still to do.
 
 ## Contents
 

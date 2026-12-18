@@ -158,7 +158,8 @@ author of `test/guard.test.js`), Claude Code (review and PRs #2 onward from
 > wrong, and what the run can't tell you.
 >
 > Honest limits, on the record: known bug, reporter-diagnosed; the proof
-> above is the accelerated profile `[UPDATE with the 6-hour run outcome]`;
+> above is the accelerated profile; the 256-slot night run left the original at
+> 256 of 256 busy with 35 failed requests and the guarded arm at zero;
 > the Sonar external-issue import is prepared but not yet run.
 >
 > Try the replay (under 5 minutes, no tokens): [REPO URL]
