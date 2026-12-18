@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, basename } from 'node:path';
 
-export function verifyShift(dir, expect = { windows: 36, perWindow: 120 }) {
+export function verifyShift(dir, expect = undefined) {
+  if (expect === undefined) expect = { windows: 36, perWindow: 120 };
   const shift = JSON.parse(readFileSync(join(dir, 'shift.json'), 'utf8'));
   const fails = [];
   const probeTimes = [];
