@@ -44,7 +44,7 @@ test('a pending check is retried and completed findings are deduplicated',async(
 test('publish stays draft and ignores a passing check on the wrong revision',async()=>{
   const pr={state:'open',draft:true,number:7,head:{sha:'new'},base:{sha:'base'}};
   const call=(path,body)=>{
-    if(path.startsWith('/git/ref/'))return {object:{sha:'base'}};
+    if(path.startsWith('/git/ref/')){assert.equal(path,'/git/ref/heads/main');return {object:{sha:'base'}};}
     if(path.startsWith('/git/matching'))return [];
     if(path==='/git/commits/base')return {tree:{sha:'parent'}};
     if(path==='/git/trees')return {sha:'tree'};
@@ -53,8 +53,8 @@ test('publish stays draft and ignores a passing check on the wrong revision',asy
     if(path.startsWith('/compare/'))return {status:'ahead',ahead_by:1,
       files:[{filename:'example/forward.js',additions:1,deletions:0}]};
     if(path.startsWith('/contents/'))return {content:Buffer.from('checked').toString('base64')};
-    if(path.startsWith('/pulls?'))return [];
-    if(path==='/pulls'){assert.equal(body.draft,true);assert.equal(body.base,'stretch/sb001-night03');return pr;}
+    if(path.startsWith('/pulls?')){assert.equal(path,'/pulls?state=all&base=main&head=YashasviThakur:test');return [];}
+    if(path==='/pulls'){assert.equal(body.draft,true);assert.equal(body.base,'main');return pr;}
     if(path==='/pulls/7')return pr;
     assert.ok(path.startsWith('/commits/new/check-runs'));
     return {check_runs:[{name:GATE,app:SONAR_APP,head_sha:'old',status:'completed',conclusion:'success',

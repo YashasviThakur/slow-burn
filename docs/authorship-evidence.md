@@ -140,3 +140,9 @@ Sonar fix, `ee60320` PR #25 h3 candidate, `a1007f2` PR #27 headings — plus
 `93bc498` PR #33 h3 reproduction (mixed; video/README changes in it are not
 Tirion's) and the Tirion-authored forwarding tests in `9e63577`, which is one
 of the 13 owner-attributed Codex scaffold commits and is counted there.
+
+## SB001 publishing base
+
+Tirion session `sess_7066758357ae5a12` (ChatGPT profile, `gpt-6.1-terra`, tools disabled) wrote the changes to `proof/sb001.js` and the regression assertions in `test/stretch.test.js`. Codex supplied the sources, corrected the patch header to point to the existing test file, applied the hunks and ran the checks. The new assertions failed against `ae85941` on the obsolete ref. With the fix, all five tests in `node --test test/stretch.test.js` passed. These are mocked publishing checks. They establish no live import or gate result.
+
+The historical counts above are unchanged. The commit trailer identifies this session separately.
