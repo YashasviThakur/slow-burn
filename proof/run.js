@@ -1,3 +1,4 @@
+import {observe} from './night03.js';
 import {resumeJournal} from './journal.js';
 import {AgentWorkflowRunner,FileWorkflowRunStore,workflowRunStoreToolJournal,OmegaRuntime,
   ProviderRegistry,ToolRegistry,defineWorkflow,inputStep,outputStep,tool,toolStep,evaluateSpendBudget} from '@future-agi/omega-core';
@@ -20,8 +21,12 @@ const id=args[0]??'mini-'+Date.now();
 const live=args.includes('--live');
 const profile=args.includes('--night')?'night':'mini';
 const memoryFile=args.includes('--memory')?args[args.indexOf('--memory')+1]:'';
+const shift=args.includes('--night03');
+if(shift&&(live!==(profile==='night')||live===args.includes('--dry-run')||args.includes('--draft')))
+  throw Error('Use --night03 with --dry-run or --night --live, without --draft');
 const db=store(id);
 const meta={...environment(profile),id,profile,live,policy:plan.profiles[profile],seed:plan.seed};
+if(shift)meta.crewMode=live?'night03':'dry-run';
 if(!global.gc)throw Error('Use npm run proof -- name');
 if(profile==='night'&&(!live||meta.dirty))throw Error('Night requires --live and a clean checkout');
 const unlock=lock(db);
@@ -29,6 +34,8 @@ process.on('exit',unlock);
 const recorded=readOrQuarantine(db,'meta.json');
 if(recorded && hash(JSON.stringify(recorded))!==hash(JSON.stringify(meta)))throw Error('Run inputs changed');
 db.save('meta.json',meta);
+if(shift)db.event('night03',live?'live':'dry-run only, never evidence');
+const observed=shift?observe(db,profile):db;
 const get=name=>db.read(name+'.json');
 let opened=null;
 const crew=async()=>opened??=await openCrew(db);
@@ -52,8 +59,8 @@ const stages={
     db.save('eslint.json',result.rows.map(row=>({filePath:row.path,messages:row.messages})));
     return result;
   },
-  control:()=>measure(db,'control',profile),
-  before:()=>measure(db,'before',profile),
+  control:()=>measure(observed,'control',profile),
+  before:()=>measure(observed,'before',profile),
   detective:async()=>{
     const data=packet(db,get('control'),get('before'),get('scout'));
     db.save('packet.json',data);
@@ -123,7 +130,7 @@ const stages={
     const candidate=get('fixer');
     if(!candidate.source||!candidate.verified)return {skipped:true};
     if(candidate.candidate!==hash(readFileSync(db.file('candidate.js'))))throw Error('Patch changed');
-    return measure(db,'after',profile,candidate.source);
+    return measure(observed,'after',profile,candidate.source);
   },
   handoff:()=>{
     const candidate=get('fixer');
@@ -218,7 +225,7 @@ if(get('handoff').status!=='human review')process.exitCode=1;
 else if(args.includes('--draft'))console.log(await draft(db));
 // The night run is the submitted log, but runs/ is git-ignored. Copy it into evidence/<id>/
 // whatever the outcome, so a failed night is kept as honestly as a good one.
-if(profile==='night'){
+if(profile==='night'&&!shift){
   try{console.log('Evidence copied to',exportRun(id).dest,'- review and commit it.');}
   catch(e){console.error('Evidence export did not run:',e.message,
     '- review any existing evidence folder first, then run npm run export --',id,'(add --replace only to overwrite it deliberately)');}
