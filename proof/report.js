@@ -336,7 +336,7 @@ function chart(id,title,unit,series,maxY,cycles,summary){
     '<p class="chart-summary">'+esc(summary)+'</p></figure>';
 }
 
-export function render(db){
+export function render(db,{note}={}){
   const meta=optional(db,'meta')??{};
   const receipt=optional(db,'approval')??{};
   const scout=optional(db,'scout');
@@ -570,6 +570,27 @@ export function render(db){
     '</div><div class="stamp" aria-label="Approval status: '+esc(receipt.status??'not recorded')+', no automatic merge">'+
     esc((receipt.status??'NO RECEIPT').toUpperCase())+'<small>no auto-merge</small></div></div>';
 
+  // The one-screen handover. The hook only shows when the three arms actually support it.
+  const found=Boolean(before.arm?.decision?.leak&&control.arm?.decision?.flat&&after.arm?.decision?.flat);
+  const cutOff=(optional(db,'segments')??[]).some(s=>s.status==='interrupted'&&s.rows===0);
+  const wrong=[
+    cutOff?'An earlier launch was cut off before it counted a single sample. Its empty segment is kept.':null,
+    trace.some(e=>e.detail==='resume')?'The run was started again and resumed from its Omega checkpoint.':null,
+    // night01 predates the red team; see docs/judge-report.md.
+    meta.id==='night01'?'Later red-team testing found a hole in our own verifier, now closed. This night ran before the fix; its guard still passes.':null,
+    control.errors||after.errors?'The control or repaired arm had failed requests. Do not trust this result yet.':null,
+  ].filter(Boolean);
+  const handover=cycles?'<section class="card"><p class="kicker">Morning handover · '+esc((receipt.status??'no receipt').toUpperCase())+'</p>'+
+    '<h2 class="big-line">'+(found?'Good morning. We found where your sockets went.':'Good morning. No clean answer yet.')+'</h2>'+
+    (note?'<p class="fine">'+esc(note)+'</p>':'')+
+    '<div class="scroll"><table><thead><tr><th>Arm</th><th>Peak busy</th><th>Failed requests</th></tr></thead><tbody>'+
+    arms.filter(a=>a.rows.length).map(a=>'<tr><td>'+ARM_META[a.phase].name+'</td><td>'+a.peakBusy+' / '+(slots??'?')+'</td><td>'+a.errors+'</td></tr>').join('')+
+    '</tbody></table></div><p><strong>What went wrong</strong></p>'+
+    list(wrong.length?wrong:['Nothing recorded in the trace. That is not proof that nothing happened.'])+
+    '<p><strong>Your one decision:</strong> '+(good&&fix.source?'review <code>'+esc(fix.source)+'</code>':'hold the change and read the trace')+
+    (receipt.merge===false?'. Nothing was merged.':'.')+'</p>'+
+    '<p class="fine">Cancellations are replayed much faster than real life, on one machine. This does not predict when production would fail. Estimated model cost: '+esc(cost)+'.</p></section>':'';
+
   const html='<!doctype html><html lang="en"><head><meta charset="utf-8">'+
   '<meta name="viewport" content="width=device-width,initial-scale=1">'+
   '<meta name="color-scheme" content="dark"><title>Slow Burn — Morning Report · '+esc(meta.id??'run')+'</title>'+
@@ -578,7 +599,7 @@ export function render(db){
   '<header class="topbar"><div class="brand"><span class="ember" aria-hidden="true"></span>SLOW&nbsp;BURN</div>'+
   '<div class="top-meta">Morning Report · '+(night?'Overnight run':'Accelerated mini replay — not an overnight run')+'</div>'+
   '<div class="top-meta mono">'+esc(meta.id??'')+(runDate?' · '+runDate:'')+'</div></header>'+
-  '<main id="main">'+
+  '<main id="main">'+handover+
   '<div class="hero"><div class="hero-main"><p class="kicker">'+(night?'Overnight incident report':'Accelerated incident replay')+
   (spanMin!=null?' · '+fmt(spanMin,1)+' min between first and last measured sample':'')+' · one local httpxy service</p>'+
   '<h1>'+(meta.crewMode==='dry-run'?'Dry-run only. ':'')+headline+'</h1><div class="summary">'+summaryBits.map(s=>'<p>'+s+'</p>').join('')+'</div></div>'+

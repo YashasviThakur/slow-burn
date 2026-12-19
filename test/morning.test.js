@@ -5,6 +5,18 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {render,wentWrong,attention,lightLine} from '../proof/report.js';
 
+test('the handover states the night01 result and what went wrong',()=>{
+  const db=evidenceDb();
+  cpSync('evidence/night01',join(db.file('.')),{recursive:true,force:true});
+  render(db,{note:'Re-rendered later.'});
+  const page=text(readFileSync(db.file('morning.html'),'utf8'));
+  assert.match(page,/We found where your sockets went/);
+  assert.match(page,/Original code 256 \/ 256 35/);
+  assert.match(page,/cut off before it counted a single sample/);
+  assert.match(page,/hole in our own verifier/);
+  assert.match(page,/Re-rendered later/);
+});
+
 // The committed proof03 evidence is a real live run, so it is the report's fixture.
 function evidenceDb(){
   const dir=mkdtempSync(join(tmpdir(),'slow-burn-morning-'));

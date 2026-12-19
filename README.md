@@ -17,13 +17,20 @@
 
 **[▶️ Watch the complete demo, 2 min 49 s](docs/slow-burn-demo.mp4)** · **[Read the one-page judge report](docs/judge-report.md)**
 
-A client hangs up. A socket is never returned. The pool quietly fills —
-until every healthy request waits forever, with no error logged
-([unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199)).
-A five-minute test never sees it. **Slow Burn soaks a real httpxy 0.5.6
-pool overnight next to a healthy control, measures the failure, lets
-Tirion propose a constrained one-line fix, and replays it under fresh
-controls to prove it. Proof by morning, not claims.**
+**Your upstream is healthy. Your proxy has run out of sockets.**
+
+A client hangs up and a socket is never returned
+([unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199)). A five-minute test never sees it, so
+Slow Burn soaks a real httpxy 0.5.6 pool overnight. In `night01`, a 6-hour-36-minute run by an Omega crew,
+the original code filled all 256 sockets and failed 35 normal requests. The same cancellations with the
+one-line guard Tirion proposed produced zero failures. The healthy control stayed flat, and a human decides
+whether to merge.
+
+**[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered 19 Dec from the unchanged run;
+[original](evidence/night01-Morning-Report.pdf)) · **[Overnight log](evidence/night01/trace.jsonl)**
+
+**Pull the plug yourself.** `git clone` this repository (not the ZIP), install Node 24 or newer, then run
+`npm ci --ignore-scripts` and `npm run judge`. No API keys.
 
 ## 📉 The proof, up front
 
@@ -237,7 +244,7 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 ## 🧰 How it was built
 
 - 🛠️ **Tirion** is the main build tool for this project. It also works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`.
-- 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The pull requests were prepared with Claude Code; the commits on main are authored under the repository owner's account.
+- 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The pull requests were prepared with Claude Code; 13 commits on main are authored by Claude and the rest under the repository owner's accounts.
 - 🧑‍💻 **OpenAI Codex** also helped with the code, including integration work.
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
