@@ -4,7 +4,7 @@ Everything below is read from the committed raw logs in
 [`evidence/night01/`](../evidence/night01/) — open them and check. Hashes are
 in [`MANIFEST.json`](../evidence/night01/MANIFEST.json).
 
-## The lead proof: 130 minutes of pass, then 35 timeouts in 2 minutes
+## The lead proof: 130 design-set minutes of pass, then 35 timed out in 2 minutes
 
 `night01` ran three arms **sequentially**, each 264 cycles of 30 s
 (2 h 12 m per arm, 6 h 36 m of protocol time in total), on pinned commit
@@ -22,14 +22,15 @@ The original arm below is 2 h 12 m of that 6 h 36 m, not the whole night.
 | 263 | 0 errors | 15 errors, 256 busy, queue 35 | 0 errors |
 | **Total (1,335 normal probes per arm)** | **0 timed out** | **35 timed out at the 450 ms deadline, all in the final 4 cycles (2 min)** | **0 timed out** |
 
-That is the value of leaving agents running: a five-minute test, or even a
-two-hour test, passes. The failure only appears once the pool is full. The
-130 minutes is design-set, not a natural failure time: one cancellation per
+That is the value of leaving the measurement running: a five-minute test, or
+even a two-hour test, passes. The failure only appears once the pool is full.
+The 130 minutes is design-set, not a natural failure time: one cancellation per
 30 s cycle into 256 slots, after 5 warmup cycles, fills the pool at cycle 260
 by construction. What the run proves is that nothing errors before then, the
-control stays flat, and the guard arm never fills. The measurement itself is
-deterministic; the Detective and Fixer were two Tirion turns near the end
-(after the original arm), about $0.013 estimated in total.
+control stays flat, and the guard arm never fills. The split, plainly: 4 h 24 m
+of deterministic measuring (control and original arms, 2 h 12 m each), then
+27 s of Detective and Fixer (two Tirion turns, about $0.013 estimated in
+total), then the 2 h 12 m guarded arm.
 
 **Queued ≠ timed out, and the two 35s are never added.** Queue peak 35 is how
 many normal requests were waiting at cycle 263; 35 timed out is the total
@@ -100,8 +101,8 @@ never received the leak finding.
   is a separate accelerated run killed after Tirion's candidate was staged:
   the Fixer stage is entered twice, but there is one model reservation and
   one handoff — the completed step survived the restart and was not re-bought.
-  `night02` is also separate: killed on purpose mid-run by hand, resumed, same
-  result ([`evidence/night02/`](../evidence/night02/README.md)).
+  `night02` is also separate: killed by hand during its control arm, restarted
+  by hand, same result ([`evidence/night02/`](../evidence/night02/README.md)).
 - **PR #23 ≠ night01.** [PR #23](https://github.com/YashasviThakur/slow-burn/pull/23)
   is a separate live Sonar loop: a real SonarQube finding handed to Tirion,
   whose proposal (`proof/verify-shift.js`) passed the gate and all test jobs.

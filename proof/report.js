@@ -62,8 +62,8 @@ export function wentWrong(db,{arms,data,cost,pull}){
   arms.forEach((arm,i)=>{
     const errors=data[i].reduce((sum,row)=>sum+row.errors,0);
     if(!errors)return;
-    problems.push(PHASES[i]==='before'?'The original code failed '+plural(errors,'normal request')+' as the leak built up. That is the harm the night set out to show.':
-      'The '+PHASES[i]+' arm had '+plural(errors,'failed normal request')+', which it should not have.');
+    problems.push(PHASES[i]==='before'?'In the original code, '+plural(errors,'normal request')+' timed out at the 450 ms deadline as the leak built up (queue peak is a separate count). That is the harm the night set out to show.':
+      'The '+PHASES[i]+' arm had '+plural(errors,'normal request')+' timed out at the 450 ms deadline, which it should not have.');
   });
   if(cost==='unavailable')problems.push('The cost of at least one model turn was not recorded.');
   if(pull?.gate&&pull.gate.status!=='passed')problems.push('SonarQube did not pass on the draft.');
@@ -269,7 +269,7 @@ const SCRUB_JS=`
     });
     if(readout)readout.innerHTML=data.filter(function(a){return a.busy.length>i;}).map(function(a){
       var when=a.at[i]?(' · '+a.at[i].slice(11,19)+' UTC'):'';
-      return '<div><i style="background:'+a.color+'"></i><b>'+a.name+'</b><br>'+a.busy[i]+' busy · queue '+a.queue[i]+' · '+a.errors[i]+' failures this cycle'+when+'</div>';
+      return '<div><i style="background:'+a.color+'"></i><b>'+a.name+'</b><br>'+a.busy[i]+' busy · queue '+a.queue[i]+' · '+a.errors[i]+' timed out this cycle'+when+'</div>';
     }).join('');
   }
   input.addEventListener('input',function(){show(Number(input.value)-1);});
@@ -389,17 +389,17 @@ export function render(db,{note}={}){
   if(before.rows.length)summaryBits.push('Replaying client cancellations against the original code retained <strong>'+fmt(slope,2)+
     ' busy slot'+(slope===1?'':'s')+' per trigger</strong> (R² '+fmt(r2,2)+') until all <strong>'+before.peakBusy+' of '+(slots??'?')+
     ' slots</strong> were busy, the queue peaked at <strong>'+before.peakQueue+'</strong>, and <strong>'+before.errors+
-    ' normal requests failed</strong> — while direct upstream probes stayed '+(before.arm.decision.upstream?'healthy':'inconclusive')+'.');
-  if(control.rows.length)summaryBits.push('The no-cancellation control stayed flat ('+control.peakBusy+' busy, '+control.errors+' failures), so the schedule alone does not explain it.');
-  if(after.rows.length)summaryBits.push('With the one-line guard, the same cancellations left <strong>'+after.peakBusy+' slots busy, queue '+after.peakQueue+', '+after.errors+' failures</strong>.');
+    ' normal requests timed out at the 450 ms deadline</strong> (queue peak is a separate count, never added) — while direct upstream probes stayed '+(before.arm.decision.upstream?'healthy':'inconclusive')+'.');
+  if(control.rows.length)summaryBits.push('The no-cancellation control stayed flat ('+control.peakBusy+' busy, '+control.errors+' timed out), so the schedule alone does not explain it.');
+  if(after.rows.length)summaryBits.push('With the one-line guard, the same cancellations left <strong>'+after.peakBusy+' slots busy, queue '+after.peakQueue+', '+after.errors+' timed out</strong>.');
   if(!summaryBits.length)summaryBits.push('No measured arm data was saved for this run, so there is no result to summarise. The sections below show exactly what is missing.');
 
   const stat=(v,l,cls='')=>'<div class="stat '+cls+'"><b>'+v+'</b><span>'+l+'</span></div>';
   const stats=[
     before.rows.length?stat(before.peakBusy+'<small> / '+(slots??'?')+'</small>','busy slots at peak, original','bad'):'',
     before.rows.length?stat(before.peakQueue,'queue peak, original','bad'):'',
-    before.rows.length?stat(before.errors,'failed normal requests, original','bad'):'',
-    after.rows.length?stat(after.errors,'failed normal requests, repaired','good'):'',
+    before.rows.length?stat(before.errors,'timed out at 450 ms, original','bad'):'',
+    after.rows.length?stat(after.errors,'timed out at 450 ms, repaired','good'):'',
     slope!=null?stat(fmt(slope,2),'slots retained per trigger'):'',
     stat(esc(cost),'estimated model usage'),
   ].join('');
@@ -413,7 +413,7 @@ export function render(db,{note}={}){
     return '<article class="arm" style="--arm:'+m.color+'"><div class="arm-head"><span class="num">'+m.n+'</span><div><h3>'+m.name+'</h3><p>'+m.sub+'</p></div>'+
       '<span class="verdict '+(a.phase==='before'&&d.leak?'bad':'good')+'">'+verdict+'</span></div>'+
       '<div class="arm-nums"><div><b>'+a.peakBusy+'<small>/'+(slots??'?')+'</small></b><span>busy at peak</span></div>'+
-      '<div><b>'+a.peakQueue+'</b><span>queue peak</span></div><div><b>'+a.errors+'</b><span>normal failures</span></div>'+
+      '<div><b>'+a.peakQueue+'</b><span>queue peak</span></div><div><b>'+a.errors+'</b><span>timed out at 450 ms</span></div>'+
       '<div><b>'+fmt(d.slope,2)+'</b><span>slots / trigger · R² '+fmt(d.r2,2)+'</span></div></div>'+
       '<p class="arm-foot">Direct upstream '+(d.upstream?'healthy throughout':'inconclusive')+' · late dispatch attempts '+(a.late??'—')+' · '+a.rows.length+' measured cycles</p></article>';
   };
@@ -426,7 +426,7 @@ export function render(db,{note}={}){
   const scrubData=arms.map(a=>({phase:a.phase,name:ARM_META[a.phase].name,color:ARM_META[a.phase].color,
     busy:a.rows.map(r=>r.busy??0),queue:a.rows.map(r=>r.peak??0),errors:a.rows.map(r=>r.errors??0),at:a.rows.map(r=>r.at??null)}));
   const dataTable='<details class="data-table"><summary>Chart data as a table</summary><div class="scroll"><table><thead><tr><th>Cycle</th>'+
-    arms.filter(a=>a.rows.length).map(a=>'<th>'+ARM_META[a.phase].name+' busy</th><th>queue</th><th>failures</th>').join('')+'</tr></thead><tbody>'+
+    arms.filter(a=>a.rows.length).map(a=>'<th>'+ARM_META[a.phase].name+' busy</th><th>queue</th><th>timed out</th>').join('')+'</tr></thead><tbody>'+
     Array.from({length:cycles},(_,i)=>'<tr><td>'+(i+1)+'</td>'+arms.filter(a=>a.rows.length).map(a=>'<td>'+(a.rows[i]?.busy??'—')+'</td><td>'+(a.rows[i]?.peak??'—')+'</td><td>'+(a.rows[i]?.errors??'—')+'</td>').join('')+'</tr>').join('')+
     '</tbody></table></div></details>';
   const chartsBody=cycles?legend+
@@ -444,7 +444,7 @@ export function render(db,{note}={}){
     return '<tr><td>'+ARM_META[a.phase].name+'</td><td>'+a.latency.length+'</td><td>'+p(.5)+'</td><td>'+p(.95)+'</td><td>'+p(.99)+'</td><td>'+a.errors+'</td></tr>';
   }).join('');
   const latencyBody=arms.some(a=>a.latency.length)
-    ?'<div class="scroll"><table><thead><tr><th>Arm</th><th>Samples</th><th>p50</th><th>p95</th><th>p99</th><th>Failures</th></tr></thead><tbody>'+latRows+'</tbody></table></div>'+
+    ?'<div class="scroll"><table><thead><tr><th>Arm</th><th>Samples</th><th>p50</th><th>p95</th><th>p99</th><th>Timed out</th></tr></thead><tbody>'+latRows+'</tbody></table></div>'+
      '<p class="fine">Milliseconds, over every recorded normal-request latency in the arm — including requests that hit the 450&nbsp;ms client deadline, which is why the original arm sits at the deadline rather than merely running slowly. Percentiles use the nearest-rank method over the pooled samples; per-cycle latency distributions are not summarised in the evidence.</p>'
     :missing('No latency arrays were saved for any arm, so no percentiles can be shown.');
 
@@ -578,12 +578,12 @@ export function render(db,{note}={}){
     trace.some(e=>e.detail==='resume')?'The run was started again and resumed from its Omega checkpoint.':null,
     // night01 predates the red team; see docs/judge-report.md.
     meta.id==='night01'?'Later red-team testing found a hole in our own verifier, now closed. This night ran before the fix; its guard still passes.':null,
-    control.errors||after.errors?'The control or repaired arm had failed requests. Do not trust this result yet.':null,
+    control.errors||after.errors?'The control or repaired arm had requests timed out at the 450 ms deadline. Do not trust this result yet.':null,
   ].filter(Boolean);
   const handover=cycles?'<section class="card"><p class="kicker">Morning handover · '+esc((receipt.status??'no receipt').toUpperCase())+'</p>'+
     '<h2 class="big-line">'+(found?'Good morning. We found where your sockets went.':'Good morning. No clean answer yet.')+'</h2>'+
     (note?'<p class="fine">'+esc(note)+'</p>':'')+
-    '<div class="scroll"><table><thead><tr><th>Arm</th><th>Peak busy</th><th>Failed requests</th></tr></thead><tbody>'+
+    '<div class="scroll"><table><thead><tr><th>Arm</th><th>Peak busy</th><th>Timed out at 450 ms</th></tr></thead><tbody>'+
     arms.filter(a=>a.rows.length).map(a=>'<tr><td>'+ARM_META[a.phase].name+'</td><td>'+a.peakBusy+' / '+(slots??'?')+'</td><td>'+a.errors+'</td></tr>').join('')+
     '</tbody></table></div><p><strong>What went wrong</strong></p>'+
     list(wrong.length?wrong:['Nothing recorded in the trace. That is not proof that nothing happened.'])+

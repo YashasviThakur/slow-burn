@@ -21,14 +21,17 @@
 
 A client hangs up and a socket is never returned
 ([unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199)). A five-minute test never sees it, so
-Slow Burn soaks a real httpxy 0.5.6 pool overnight. In `night01`, a deterministic measurement ran 6 h 36 m (three sequential arms); the Detective and
-Fixer were two Tirion turns near the end. The original code filled all 256 sockets and 35 normal
-requests timed out at the 450 ms client deadline — all 35 in the final
-2 minutes, after 130 minutes with zero errors in every arm. The same cancellations with the
-one-line guard Tirion proposed produced zero failures. The healthy control stayed flat, and a human decides
+Slow Burn soaks a real httpxy 0.5.6 pool overnight. In `night01`, deterministic measuring ran
+4 h 24 m (control and original arms, 2 h 12 m each); the Detective and Fixer then took 27 s
+(two Tirion turns), and the guarded arm ran 2 h 12 m after that — 6 h 36 m of arms in total.
+The original code filled all 256 sockets and 35 normal requests timed out at the 450 ms
+client deadline — all 35 in the final 2 minutes of that arm, after 130 minutes with zero
+errors. That 130 minutes is design-set, not a natural failure time (see below). Queue peak 35
+is a separate count, never added to the 35 timed out. The same cancellations with the
+one-line guard Tirion proposed produced zero timed out. The healthy control stayed flat, and a human decides
 whether to merge. [Inspect the raw traces and the exact guard yourself](docs/evidence-inspectability.md).
 
-**[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered 19 Dec from the unchanged run;
+**[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered from the unchanged run;
 [original](evidence/night01-Morning-Report.pdf)) · **[Overnight log](evidence/night01/trace.jsonl)**
 
 **Pull the plug yourself.** `git clone` this repository (not the ZIP), install Node 24 or newer, then run
@@ -42,7 +45,7 @@ Three arms, same seeded traffic, each in its own process with a fresh pool.
 Recorded live run **`proof03`** (accelerated six-slot profile, Node v26.2.0,
 seed 172026 — raw data in [`evidence/`](evidence/)):
 
-|  | Busy slots | Queue peak | Failed normal requests |
+|  | Busy slots | Queue peak | Timed out at the 450 ms deadline |
 | --- | --- | --- | --- |
 | ✅ Control, no cancellations | 0 every cycle | 0 | 0 / 60 |
 | ❌ Original proxy | climbs 1 → **6 of 6**, one per cancellation | **35** | **35 / 60** |
@@ -59,12 +62,12 @@ hang. How the numbers are decided: [measurement protocol](proof/protocol.md).
 [recorded `proof03` report](evidence/morning.html) ·
 [evidence, scorecard and limits](docs/evidence-and-limits.md)
 
-## 🌃 The real night: `night01` (256 slots, 18 Dec 2026)
+## 🌃 The real night: `night01` (256 slots)
 
 Live run on the pinned commit `4dc6715` (Node v26.2.0, Windows, AC power): three arms back to back,
-264 cycles of 30 s each, about 6 h 36 m in total. Raw data and hashes: [`evidence/night01/`](evidence/night01/). Read the report: [PDF](evidence/night01-Morning-Report.pdf) (the HTML is stored as [`morning.html.txt`](evidence/night01/morning.html.txt), same bytes, so static analysis does not count its template as duplicated code; rename to `.html` to open).
+264 cycles of 30 s per arm (2 h 12 m each), about 6 h 36 m of arms in total. Raw data and hashes: [`evidence/night01/`](evidence/night01/). Read the report: [PDF](evidence/night01-Morning-Report.pdf) (the HTML is stored as [`morning.html.txt`](evidence/night01/morning.html.txt), same bytes, so static analysis does not count its template as duplicated code; rename to `.html` to open).
 
-|  | Busy slots (max) | Queue peak | Failed normal requests | Upstream |
+|  | Busy slots (max) | Queue peak | Timed out at the 450 ms deadline | Upstream |
 | --- | --- | --- | --- | --- |
 | ✅ Control, no cancellations | 0 | 0 | 0 | healthy |
 | ❌ Original proxy | **256 of 256** | **35** | **35** | healthy |
@@ -89,10 +92,11 @@ proves is that nothing errors before then and the guard arm never fills. Full de
 [docs/evidence-inspectability.md](docs/evidence-inspectability.md).
 
 The Detective ranked the dispatch line as the cause from measured counts; the Fixer's first attempt, `if (res.destroyed || res.closed || res.writableEnded) return;`, passed independent
-verification (frozen regression red→green, 7 / 7 lifecycle checks, 0 held-out failures). Two Tirion turns,
-about $0.013 estimated. Ends at **human review, no merge**. Caveats: one machine, one seed, a 3 h
-lab upstream keep-alive, and a known upstream bug. An earlier 27 s launch was interrupted and is recorded as
-such in `segments.json`. One Omega internal log (`crew/promotion/decisions.jsonl`) holds the local temp path,
+verification (frozen regression red→green, 7 / 7 lifecycle checks, 0 held-out failures). The split,
+plainly: 4 h 24 m of deterministic measuring (control, then original), 27 s of Detective and Fixer
+(two Tirion turns, about $0.013 estimated), then the 2 h 12 m guarded arm. Ends at **human review,
+no merge**. Caveats: one machine, one seed, a 3 h lab upstream keep-alive, and a known upstream bug.
+An earlier interrupted launch (0 rows) is recorded as such in `segments.json`; it is not the 27 s above. One Omega internal log (`crew/promotion/decisions.jsonl`) holds the local temp path,
 so it is left out of the export and listed with its hash under `omitted` in the manifest.
 
 ## 🧺 A second target, a work queue and a Sonar loop
@@ -178,7 +182,8 @@ work — or re-spending on it.
 Cloud's automatic analysis of this repo, bound to the exact head commit.
 Importing Slow Burn's own SB001 leak finding and Scout report needs a
 separate CI analysis — that import is [prepared but has never run](docs/sonar-import.md),
-is inert without secrets, and does not feed the gate. We don't claim otherwise.
+is inert without secrets, and does not feed the gate. Sonar never received the leak finding.
+We don't claim otherwise.
 
 ## 🎞️ Live vs recorded — know which you're watching
 
@@ -210,7 +215,8 @@ npm run drill:fixer      # live: SIGKILL after Tirion's candidate, before Omega 
 The recorded mid-Fixer drill ([`evidence/crash-drill.jsonl`](evidence/crash-drill.jsonl))
 shows the interesting case: the Fixer stage is entered twice, but there is
 **one** model reservation and **one** handoff — the staged candidate is
-reused, not re-bought. A dead process can't recover live sockets, so a
+reused, not re-bought. That drill is separate from `night02`, which was killed by hand
+during its control arm and restarted by hand; the mid-Fixer kill is the drill, not `night02`. A dead process can't recover live sockets, so a
 crashed arm restarts with a fresh pool; windows are never spliced.
 
 ## 🌃 Run the full night
@@ -266,23 +272,23 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
 
 - 🛠️ **Tirion** built parts of this project and works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`. By commit count it is not the majority builder: 4 pure Tirion commits on main, plus 1 mixed Tirion/video commit (see the evidence trail below).
-- 🤖 **Claude (Claude Code)** implemented the majority of the commits on main. From Dec 17 it reviewed the repo and made most pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The updated Duet count is at least 51 of 79 counted commits for Claude Code (Tirion 4, Codex 16, Muse 3, unmarked 5); the independent recount in the evidence trail gives 47 of 80 non-merge commits (49 including 2 Claude-authored merge commits), with 13 commits authored by Claude in git metadata and the rest under the repository owner's accounts.
-- 🧑‍💻 **OpenAI Codex** built the whole first build / initial scaffold: 16 counted commits in the updated Duet count, including the first 13 commits on main (17 Dec), which are owner-attributed to Codex and unattributed in git metadata. Codex also did the integration work in PR #15 and the SB001/night03 implementation in PR #35.
+- 🤖 **Claude (Claude Code)** implemented the majority of the commits on main. It reviewed the repo and made most pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The updated Duet count is at least 51 of 79 counted commits for Claude Code (Tirion 4, Codex 16, Muse 3, unmarked 5).
+- 🧑‍💻 **OpenAI Codex** built the whole first build / initial scaffold: 16 counted commits in the updated Duet count, including the first 13 commits on main, which are owner-attributed to Codex and unattributed in git metadata. Codex also did the integration work in PR #15 and the SB001/night03 implementation in PR #35.
 - 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
 - 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — commit-count table for main, verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
-## 📍 Status (18 Dec 2026, after night01)
+## 📍 Status (after night01)
 
 ✅ Three-arm proof (`proof03`, recorded above) · offline mini proof in tests · kill-and-resume drills ·
 live Tirion diagnosis and guard · Sonar gate check · draft PR flow ([PR #1](https://github.com/YashasviThakur/slow-burn/pull/1), one line, human review) ·
 **original four-slot endurance run: 36 windows, 4,320 / 4,320 probes passed, 6 h 10 m, longest gap between probes 18.59 s** —
 raw log and per-window hashes in [`evidence/shift01/`](evidence/shift01/), re-checkable with `npm run verify:shift`
 (this run soaks the *guarded* proxy; it is endurance evidence, not the leak experiment) ·
-256-slot preflight passed · **256-slot live night `night01`: control 0, original 256 busy / queue 35 / 35 timed out, repaired 0** ([`evidence/night01/`](evidence/night01/))
-✅ Public repo (19 Dec)
+256-slot preflight passed · **256-slot live night `night01`: control 0, original 256 busy / queue peak 35 / 35 timed out at the 450 ms deadline (separate counts), repaired 0** ([`evidence/night01/`](evidence/night01/))
+✅ Public repo
 ✅ Demo video ([docs/slow-burn-demo.mp4](docs/slow-burn-demo.mp4))
 
 <div align="center">
