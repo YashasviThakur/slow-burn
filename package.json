@@ -12,7 +12,7 @@
     "replay": "node src/cli.js",
     "drill": "node --test test/recovery.test.js",
     "night03": "node --expose-gc proof/run.js night03 --night03 --night --live",
-    "night03:dry": "node --expose-gc proof/run.js night03-dry-run --night03 --dry-run",
+    "night03:dry": "node --expose-gc proof/run.js --night03 --dry-run",
     "review": "node src/review.js",
     "proof": "node --expose-gc proof/run.js",
     "drill:fixer": "node proof/drill.js",
@@ -26,6 +26,7 @@
     "queue": "node proof/queue.js",
     "night": "node proof/supervise.js",
     "redteam": "node proof/redteam.js",
+    "sb001": "node proof/sb001.js",
     "sonar:loop": "node proof/sonar-loop.js",
     "h3": "node proof/h3-run.js",
     "verify:shift": "node proof/verify-shift.js"

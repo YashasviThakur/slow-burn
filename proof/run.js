@@ -17,7 +17,7 @@ import {openLessons,asHistory} from './memory.js';
 import {leakBefore,leakAfter} from './leaktest.js';
 
 const args=process.argv.slice(2);
-const id=args[0]??'mini-'+Date.now();
+const id=args[0]==='--night03'?'night03-dry-run-'+Date.now():args[0]??'mini-'+Date.now();
 const live=args.includes('--live');
 const profile=args.includes('--night')?'night':'mini';
 const memoryFile=args.includes('--memory')?args[args.indexOf('--memory')+1]:'';

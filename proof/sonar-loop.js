@@ -18,7 +18,7 @@ import {waitForGate,isSonarRun,GATE} from './draft.js';
 const repo='YashasviThakur/slow-burn',project='YashasviThakur_slow-burn';
 // An agent may never edit what judges its own work: tests, the verifier, the guard grammar,
 // the frozen fixtures, the gate code or CI.
-const PROTECTED=['proof/lifecycle.js','proof/regression.js','proof/grammar.js','proof/draft.js','proof/sonar-loop.js',
+const PROTECTED=['proof/sb001.js','proof/night03.js','proof/lifecycle.js','proof/regression.js','proof/grammar.js','proof/draft.js','proof/sonar-loop.js',
   'proof/h3.js','src/checks.js','src/gate.js','src/binaries.js'];
 export const editable=path=>/^(proof|src|example)\/[\w-]+\.js$/.test(path)&&!PROTECTED.includes(path);
 const BANNED=/\b(import|require|eval|Function|child_process|exec\w*|spawn\w*|fetch|https?|process|writeFile\w*|rm\w*|unlink\w*|globalThis)\b/g;
