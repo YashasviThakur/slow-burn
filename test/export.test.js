@@ -76,3 +76,9 @@ test('only Omega\'s hash-chained promotion log may be omitted for a private path
   const other=fakeRun({'meta.json':'{}','trace.jsonl':log});
   assert.throws(()=>exportRun('night01',{...other,env:{}}),/trace\.jsonl looks like/);
 });
+
+test('night03 rehearsal cannot become evidence through manual export',()=>{
+  const {from,to}=fakeRun({'meta.json':JSON.stringify({crewMode:'dry-run'})});
+  assert.throws(()=>exportRun('night01',{from,to}),/dry-run/);
+  assert.equal(existsSync(to),false);
+});
