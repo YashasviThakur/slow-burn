@@ -4,7 +4,7 @@ Everything below is read from the committed raw logs in
 [`evidence/night01/`](../evidence/night01/) — open them and check. Hashes are
 in [`MANIFEST.json`](../evidence/night01/MANIFEST.json).
 
-## The lead proof: 130 minutes of pass, then 35 failures in 2 minutes
+## The lead proof: 130 minutes of pass, then 35 timeouts in 2 minutes
 
 `night01` ran three arms **sequentially**, each 264 cycles of 30 s
 (2 h 12 m per arm, 6 h 36 m of protocol time in total), on pinned commit
@@ -20,14 +20,21 @@ The original arm below is 2 h 12 m of that 6 h 36 m, not the whole night.
 | 261 | 0 errors | 5 errors, 256 busy, queue 10 | 0 errors |
 | 262 | 0 errors | 10 errors, 256 busy, queue 20 | 0 errors |
 | 263 | 0 errors | 15 errors, 256 busy, queue 35 | 0 errors |
-| **Total** | **0 failed** | **35 failed, all in the final 4 cycles (2 min)** | **0 failed** |
+| **Total (1,335 normal probes per arm)** | **0 timed out** | **35 timed out at the 450 ms deadline, all in the final 4 cycles (2 min)** | **0 timed out** |
 
 That is the value of leaving agents running: a five-minute test, or even a
-two-hour test, passes. The failure only appears once the pool is full.
+two-hour test, passes. The failure only appears once the pool is full. The
+130 minutes is design-set, not a natural failure time: one cancellation per
+30 s cycle into 256 slots, after 5 warmup cycles, fills the pool at cycle 260
+by construction. What the run proves is that nothing errors before then, the
+control stays flat, and the guard arm never fills. The measurement itself is
+deterministic; the Detective and Fixer were two Tirion turns near the end
+(after the original arm), about $0.013 estimated in total.
 
-**Queued ≠ failed, and the two 35s are never added.** Queue peak 35 is how
-many normal requests were waiting at cycle 263; 35 failed is the total error
-count across cycles 260–263 (5 + 5 + 10 + 15). They are separate counts that
+**Queued ≠ timed out, and the two 35s are never added.** Queue peak 35 is how
+many normal requests were waiting at cycle 263; 35 timed out is the total
+timeout count at the 450 ms client deadline across cycles 260–263
+(5 + 5 + 10 + 15; every failure record in the trace is `timeout`). They are separate counts that
 happen to land on the same number.
 
 ### The three raw traces and the exact guard
@@ -53,13 +60,43 @@ happen to land on the same number.
 | Tirion Detective | Ranked `dispatch` first from measured counts, tools disabled ([`detective.json`](../evidence/night01/detective.json), [`detective.turn.json`](../evidence/night01/detective.turn.json)) |
 | Tirion Fixer | Proposed the exact guard above plus its own regression case ([`fixer.json`](../evidence/night01/fixer.json), [`try1.turn.json`](../evidence/night01/try1.turn.json)); raw model output never runs — only the grammar-checked predicate rebuilt from a fixed template executes |
 | Independent Verifier | Frozen regression red→green, 7/7 lifecycle checks, 0 held-out failures, Omega receipt `gtr_1802e852-456d-4351-9314-7e31b24aa16b` passed ([`verify-1.json`](../evidence/night01/verify-1.json)) |
-| Replay | The guard arm above re-ran the same 256 cancellations: 0 busy, 0 queued, 0 failed |
+| Replay | The guard arm above re-ran the same 256 cancellations: 0 busy, 0 queued, 0 timed out |
 | Sonar gate | Judges committed code at an exact commit (see roles below); the one-line example guard passed it in [PR #1](https://github.com/YashasviThakur/slow-burn/pull/1) |
 | Human owner | [`handoff.json`](../evidence/night01/handoff.json): status `human review`, `merge: false`. The review decision is that exact line in `candidate.js`, checked against the replay trace above. Nothing merged itself |
 
+### Two guard experiments, two scopes — do not mix them
+
+- **Eval overfit check** ([`evidence/eval/results.json`](../evidence/eval/results.json)):
+  of 40 shortlisted guards that pass the visible checks, **32 fail held-out
+  checks** and 8 pass all (grammar size 182 in that experiment).
+- **Verifier red team** ([`evidence/redteam.json`](../evidence/redteam.json)):
+  all 1,582 guards the current grammar admits; 330 pass what the Fixer is
+  told, 264 of those are caught only by held-out checks, 66 accepted (httpxy).
+These are separate experiments with different grammars and scopes; neither
+number substitutes for the other.
+
+## Morning Report, one screen (decision first)
+
+**Decision for the human owner:** review the one-line guard at
+`fixtures/forward.js` line 3 — `if (res.destroyed || res.closed || res.writableEnded) return;`
+— against the replay trace; merge or don't. Nothing merged itself
+(`handoff.json`: `human review`, `merge: false`).
+**Result:** 1,335 normal probes per arm; control 0 timed out, original 35
+timed out (all cycles 260–263, queue peak 35 counted separately), guard 0.
+**Why believe it:** Tirion Detective ranked the dispatch line from measured
+counts; Tirion Fixer proposed the predicate; independent Verifier: frozen
+regression red→green, 7/7 lifecycle checks, 0 held-out failures; two Tirion
+turns, about $0.013 estimated. **Replay it:** `npm ci --ignore-scripts` then
+`npm run judge` (offline), or open the three raw traces above.
+**Limits:** known httpxy #199 lab, one machine/seed, 3 h lab keep-alive,
+450 ms deadline, application-level guard, SB001 import never run — Sonar
+never received the leak finding.
+
 ## Separate artefacts, labelled as separate
 
-- **Crash drill ≠ night01.** [`evidence/crash-drill.jsonl`](../evidence/crash-drill.jsonl)
+- **Crash drill ≠ night01, and night02's kill ≠ the mid-Fixer kill.** The
+  mid-Fixer kill is the drill below; night02 was killed by hand during its
+  control arm and restarted by hand. [`evidence/crash-drill.jsonl`](../evidence/crash-drill.jsonl)
   is a separate accelerated run killed after Tirion's candidate was staged:
   the Fixer stage is entered twice, but there is one model reservation and
   one handoff — the completed step survived the restart and was not re-bought.
@@ -95,7 +132,8 @@ happen to land on the same number.
   by its reporter, who also suggested a guard.
 - **SB001 has never run.** Importing Slow Burn's own SB001 leak finding into
   SonarQube is prepared but inert without secrets, has never run, and does
-  not feed the gate ([`docs/sonar-import.md`](sonar-import.md)). The working
+  not feed the gate ([`docs/sonar-import.md`](sonar-import.md)). Sonar has
+  never received the SB001 leak finding; do not read the gate as leak evidence. The working
   gate is SonarQube Cloud's automatic analysis of this repo.
 
 ## Limits, stated plainly

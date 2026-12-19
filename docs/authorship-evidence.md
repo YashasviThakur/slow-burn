@@ -1,5 +1,10 @@
 # Who built what — authorship evidence
 
+Built with Tirion, Claude Code and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
+
+(Omega 1.5.0 is the pinned `@future-agi/omega-*` version in `package.json`.
+"Muse" is the honest name for the assistant tool the owner calls Dost.)
+
 This page records only what the repository itself proves: PR bodies, commit
 messages and authors, and committed run evidence. It does not change the
 attribution in the README ("Tirion is the main build tool for this project";
@@ -57,3 +62,34 @@ and Tirion runs the live diagnosis and fix steps inside the crew. Claude Code
 also implemented substantial infrastructure and reporting, from PR #2 onward.
 Both statements are in the README; this page is the evidence trail behind
 them, including where the trail runs out.
+
+## Exact by commit: the 13 Claude-authored commits on main
+
+Author `Claude <noreply@anthropic.com>`, each with a
+`Co-Authored-By: Claude Opus 5.5` trailer. Listed exactly so the eligibility
+question can be judged on the record, not on a summary. No Tirion-authored
+commit exists in git metadata; Tirion-attributed changes above were committed
+under the owner's accounts, which is why PR bodies and run evidence carry the
+attribution instead.
+
+| Commit | Subject |
+| --- | --- |
+| `4e720f1` | Keep the regression baseline on the unfixed fixture and test a full mini proof |
+| `9ba5b16` | Merge proof-v2 into main and lead the README with the three-arm proof |
+| `f98315c` | Merge proof-v2 (with the baseline fix) into main |
+| `9a0e590` | Clear the two gate findings on the merge |
+| `51a329d` | Give each crew member a real decision and an independent verifier |
+| `65b20da` | Add a generalization and control suite, and pin the gate check to SonarQube's own app |
+| `6559172` | Add failure-injection and crash drills; stop the draft step failing on an already-guarded example |
+| `7b1096f` | Prepare a four-arm SonarQube gate experiment and keep the token in the scanner step |
+| `22d797a` | Add CI on Linux and Windows, a read-only health check, machine fingerprint and the audit docs |
+| `70e2b3e` | Fix the five issues SonarQube Cloud raised on the pull request |
+| `1a89287` | Make the Omega crew start on Windows, and build the health check's path from the run list |
+| `10a8a21` | Record the Windows Omega finding in the audit |
+| `c97937a` | Keep the cancel precondition true on slow machines and say why an arm was not flat |
+
+Tirion-attributed commits (owner-account author; attribution from PR body or
+commit message): `9e63577` Tirion-authored forwarding tests, `a935915` PR #1
+guard, `add42e7` PR #23 Sonar fix, `ee60320` PR #25 h3 candidate, `a1007f2`
+PR #27 headings, `93bc498` PR #33 h3 reproduction (mixed PR; video/README
+changes in it are not Tirion's).
