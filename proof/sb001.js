@@ -9,7 +9,7 @@ import {propose,patch} from './fix.js';
 import {openCrew,verifier} from './crew.js';
 import {SB001_MESSAGE} from './sonar.js';
 
-const base='stretch/sb001-night03',file='example/forward.js',fixture='fixtures/forward.js';
+const base='main',file='example/forward.js',fixture='fixtures/forward.js';
 const digest=value=>hash(JSON.stringify(value));
 const read=path=>readFileSync(join(root,path),'utf8').replaceAll('\r\n','\n');
 
@@ -42,7 +42,7 @@ export function select(issues,project,seen){
 export async function publish(call,sha,head,next,gate={}){
   const ref='refs/heads/'+head;
   const current=()=>call('/git/ref/heads/'+base).object.sha;
-  if(current()!==sha)throw Error('Stretch base moved');
+  if(current()!==sha)throw Error('Main base moved');
   let revision=call('/git/matching-refs/heads/'+head).find(r=>r.ref===ref)?.object.sha;
   if(!revision){
     const parent=call('/git/commits/'+sha);
@@ -120,7 +120,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   do{
     const sha=git('rev-parse','HEAD');
     if(git('branch','--show-current')!==base||git('status','--porcelain')||api('/git/ref/heads/'+base).object.sha!==sha)
-      throw Error('Need clean, pushed stretch HEAD');
+      throw Error('Need clean, pushed main HEAD');
     const report=await poll(db,project,token,sha);
     if(report.results.some(r=>['failed','rejected','pending'].includes(r.status)))process.exitCode=1;
     if(!process.argv.includes('--watch'))break;
