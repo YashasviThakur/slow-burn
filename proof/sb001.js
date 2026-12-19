@@ -32,7 +32,8 @@ export async function search(project,token,get=fetch){
 }
 
 export function select(issues,project,seen){
-  return issues.filter(i=>i.key&&i.component===project+':'+fixture&&i.line===3&&
+  const unique=new Map(issues.map(issue=>[issue.key,issue]));
+  return [...unique.values()].filter(i=>i.key&&i.component===project+':'+fixture&&i.line===3&&
     ['external_slow-burn:SB001','slow-burn:SB001'].includes(i.rule)&&i.message===SB001_MESSAGE)
     .map(({key,rule,line,creationDate})=>({key,rule,line,creationDate}))
     .filter(i=>!seen.includes(i.key));

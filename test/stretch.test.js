@@ -29,7 +29,7 @@ test('a pending check is retried and completed findings are deduplicated',async(
   const files=new Map();
   const db={save:(k,v)=>files.set(k,structuredClone(v)),read:k=>files.get(k),has:k=>files.has(k),event(){}};
   let calls=0;
-  const run=()=>poll(db,'unit','test','sha',{get:async()=>response([issue]),
+  const run=()=>poll(db,'unit','test','sha',{get:async()=>response([issue,issue]),
     fix:async()=>({status:++calls===1?'pending':'passed'})});
   await run();
   await run();

@@ -48,6 +48,9 @@ export function exportRun(id,{from='runs',to='evidence',replace=false,env=proces
   if(!existsSync(source))throw Error('No run named '+id+' in '+from+'/');
   if(!['meta.json','shift.json'].some(name=>existsSync(join(source,name))))
     throw Error('Run '+id+' has no meta.json or shift.json, so it is not a Slow Burn run');
+  const metaFile=join(source,'meta.json');
+  if(existsSync(metaFile)&&JSON.parse(readFileSync(metaFile,'utf8')).crewMode==='dry-run')
+    throw Error('Night03 dry-run cannot be exported as evidence');
   if(existsSync(dest)&&!replace)throw Error(dest+' already exists. Pass --replace to overwrite it.');
   const files=walk(source);
   const problems=[],omitted=[];

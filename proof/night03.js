@@ -23,17 +23,19 @@ export function observe(db,profile){
   const dry=profile==='mini';
   const interval=dry?4:3600000/plan.profiles.night.interval;
   const mode=dry?'dry-run':'live';
-  let offset=0;
+  let reviewAt=0;
   return {...db,save(name,value){
     db.save(name,value);
     if(name!=='heartbeat.json')return;
     const {phase,completed,count,segment}=value;
-    if(completed===1)offset=['control','before','after'].indexOf(phase)*count;
+    const offset=['control','before','after'].indexOf(phase)*count;
     const tick=offset+completed;
     const final=completed===count;
-    if(!final&&tick%interval!==0)return;
+    if(!final&&tick%interval!==0&&tick!==reviewAt)return;
     const rows=samples(db,value);
     const decision=decideHour(phase,rows,profile,final);
+    // An uncertain trend gets an extra half-hour review before the next hourly tick.
+    reviewAt=decision.action==='extend'?tick+interval/2:0;
     const record={mode,role:'Detective',policy:'deterministic',phase,segment,completed,
       hour:tick/interval,at:value.at,rowsSha256:hash(JSON.stringify(rows)),...decision};
     db.save('decision-'+segment+'-'+completed+'.json',record);

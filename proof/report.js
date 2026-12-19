@@ -73,6 +73,7 @@ export function wentWrong(db,{arms,data,cost,pull}){
 // What the person has to do or decide, most important first.
 export function attention(db,{meta,good,pull}){
   const asks=[];
+  if(meta.crewMode==='dry-run')return ['Dry-run only. Exclude this rehearsal from evidence and publication.'];
   if(!good)asks.push('Hold the change and read the trace before trying again.');
   else if(pull?.gate?.status==='passed'&&pull?.error)asks.push('SonarQube passed, but marking the draft ready failed. Open the draft and mark it ready yourself if the charts convince you.');
   else if(pull?.gate?.status==='passed')asks.push('The draft is ready for your review. Merge it only if the charts above convince you.');
@@ -580,7 +581,7 @@ export function render(db){
   '<main id="main">'+
   '<div class="hero"><div class="hero-main"><p class="kicker">'+(night?'Overnight incident report':'Accelerated incident replay')+
   (spanMin!=null?' · '+fmt(spanMin,1)+' min between first and last measured sample':'')+' · one local httpxy service</p>'+
-  '<h1>'+headline+'</h1><div class="summary">'+summaryBits.map(s=>'<p>'+s+'</p>').join('')+'</div></div>'+
+  '<h1>'+(meta.crewMode==='dry-run'?'Dry-run only. ':'')+headline+'</h1><div class="summary">'+summaryBits.map(s=>'<p>'+s+'</p>').join('')+'</div></div>'+
   '<aside class="hero-side" aria-label="Headline numbers">'+stats+'</aside></div>'+
   decisionBody+
   '<div class="arms" aria-label="Three-arm comparison">'+arms.map(armCard).join('')+'</div>'+
