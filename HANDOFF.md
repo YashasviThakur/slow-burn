@@ -1,31 +1,26 @@
 # Night Shift delivery notes
 
+## night01 — all 256 slots filled
+
+Deterministic measurement took 4 h 24 m across the control and original arms. Tirion’s Detective and Fixer took 27 s in two turns. The guarded arm then ran for 2 h 12 m.
+
+The original pool reached 256/256 busy sockets. The queue peaked at 35. Separately, 35 normal requests timed out at the 450 ms client deadline. These counts must never be added. The first 130 minutes without errors were set by the experiment design. Direct probes stayed healthy. The control and guarded arms had zero busy sockets at sampling, zero queued and zero timed out.
+
+Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
+
+At `d6a2964`, the disclosed 79-commit count assigns Tirion 4, Claude Code at least 51, Codex 16 including the initial build, Muse 3 and unmarked 5. The separate 80 non-merge recount gives Claude Code 47, Tirion 4, Codex 19, Muse 3, mixed Tirion/video 1 and unattributed 6. These historical counts use different methods.
+See [authorship evidence](docs/authorship-evidence.md) for the counting methods.
+
 ## Evidence to show
 
-Open [the PDF](evidence/Morning-Report.pdf). This is the actual accelerated proof03 live run on 8ac7020. Its [Tirion draft](https://github.com/YashasviThakur/slow-burn/pull/1) changes one line in the local example, never the upstream library. The source and evidence stay in this repository. The [crash trace](evidence/crash-drill.jsonl) is a separate run. The original endurance shift is a third dataset. Never join them into one trace.
+- Lead with [night01](evidence/night01/) and its [Morning Report](evidence/night01-Morning-Report.pdf). The crew stopped at human review.
+- Show the [accelerated six-slot run](evidence/Morning-Report.pdf) separately. [PR #1](https://github.com/YashasviThakur/slow-burn/pull/1) changed the local example only.
+- Label the [mid-Fixer crash drill](evidence/crash-drill.jsonl) as a separate exercise. Offline replays and mocks cannot establish live behavior.
+- The four-slot guarded endurance run `shift01` covered 36 windows and 4,320 probes. Check it with `npm run verify:shift`. It measures endurance only.
 
-| Video time | Shot |
-|---|---|
-| 0–20 s | Open with the direct probe succeeding and a normal proxy request timing out. Use the actual pool limit from this run. |
-| 20–50 s | Compare flat control to the rising original. At capacity the queue grows to 35 in the mini. Explain the extended upstream idle lifetime and 450 ms deadline. |
-| 50–85 s | Show Scout, actual Tirion work and the restricted evidence packet. The issue reporter gets credit. |
-| 85–115 s | Show the one-line draft, the same test red and green, and a zero-residual guarded replay. |
-| 115–135 s | Show the real mid-Fixer kill, resume and single reservation. Label the drill separately. |
-| 135–170 s | Show the actual overnight log, verified main SHA, passing Sonar gate and the review decision. Overnight numbers are in `evidence/night01/`. |
+## Owner decisions
 
-## Current state (18 Dec 2026)
-
-- `night01` (256 slots, pinned `4dc6715`) **completed**: control 0 busy / 0 failed; original 256 of 256 busy,
-  queue 35, 35 failed, upstream healthy; repaired 0 / 0 / 0. Evidence in [`evidence/night01/`](evidence/night01/),
-  report [PDF](evidence/night01-Morning-Report.pdf). Ends at human review.
-- `shift01` (four-slot guarded endurance): 36 windows, 4,320 probes, `npm run verify:shift`.
-- Do not start another long run unless the owner asks.
-
-## Remaining work (owner decisions)
-
-- Approve publishing the repository; scan history and assets for secrets first.
-- Record the demo video (3 minutes at most; ask the owner for a style first). Script: [final audit](docs/final-audit.md).
-- Feedback form and submission; target 23 Dec 20:00 IST (deadline 23:59).
+Review visibility and assets before publication. Confirm sponsor feedback and submit the entry.
 
 ## Known traps
 
