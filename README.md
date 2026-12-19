@@ -22,9 +22,10 @@
 A client hangs up and a socket is never returned
 ([unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199)). A five-minute test never sees it, so
 Slow Burn soaks a real httpxy 0.5.6 pool overnight. In `night01`, a 6-hour-36-minute run by an Omega crew,
-the original code filled all 256 sockets and failed 35 normal requests. The same cancellations with the
+the original code filled all 256 sockets and failed 35 normal requests — all 35 in the final
+2 minutes, after 130 minutes with zero errors in every arm. The same cancellations with the
 one-line guard Tirion proposed produced zero failures. The healthy control stayed flat, and a human decides
-whether to merge.
+whether to merge. [Inspect the raw traces and the exact guard yourself](docs/evidence-inspectability.md).
 
 **[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered 19 Dec from the unchanged run;
 [original](evidence/night01-Morning-Report.pdf)) · **[Overnight log](evidence/night01/trace.jsonl)**
@@ -67,6 +68,22 @@ Live run on the pinned commit `4dc6715` (Node v26.2.0, Windows, AC power): three
 | ✅ Control, no cancellations | 0 | 0 | 0 | healthy |
 | ❌ Original proxy | **256 of 256** | **35** | **35** | healthy |
 | ✅ Tirion's guard (256 cancellations) | 0 | 0 | 0 | healthy |
+
+![Occupancy chart from the raw night01 logs: original busy slots climb 1 to 256 of 256; control and guard stay at 0](assets/night01-occupancy.svg)
+
+Arms ran **sequentially** (264 × 30 s = 2 h 12 m each; the original arm above is 2 h 12 m of the
+6 h 36 m total). Errors by cycle, from the raw logs — cycles 0–259: **0 errors in all three arms**;
+original arm cycles 260–263: **5, 5, 10, 15** (35 failed in the final 2 minutes), busy 256 of 256,
+queue 5 → 10 → 20 → 35. Queue peak 35 (requests waiting) and 35 failed (total errors) are separate
+counts, never added. Raw traces:
+[control](evidence/night01/control-1797543196921.jsonl) ·
+[original](evidence/night01/before-1797551113554.jsonl) ·
+[guard](evidence/night01/after-1797559057705.jsonl).
+Exact guard, at `fixtures/forward.js` line 3:
+`if (res.destroyed || res.closed || res.writableEnded) return;`
+([candidate](evidence/night01/candidate.js)). Full decision record, separate-artefact labels
+(crash drill, PR #23) and replay-vs-Sonar roles:
+[docs/evidence-inspectability.md](docs/evidence-inspectability.md).
 
 The Detective ranked the dispatch line as the cause from measured counts; the Fixer's first attempt, `if (res.destroyed || res.closed || res.writableEnded) return;`, passed independent
 verification (frozen regression red→green, 7 / 7 lifecycle checks, 0 held-out failures). Two Tirion turns,
@@ -248,6 +265,7 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 - 🧑‍💻 **OpenAI Codex** also helped with the code, including integration work.
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
+- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — verified Tirion sessions/files/tests/PRs vs Claude Code's role, including where the record runs out.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
 ## 📍 Status (18 Dec 2026, after night01)
