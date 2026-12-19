@@ -1,0 +1,98 @@
+[
+  {
+    "id": "stock-172026",
+    "cycles": 11,
+    "maxBusy": 5.0,
+    "queue": 0.0,
+    "errors": 0.0,
+    "timeouts": 0.0,
+    "unhealthy": 0,
+    "end": 2,
+    "revision": "0f5935b04c36bb249412d8b02052b548832f32af",
+    "sha256": "53692F5026205C4E0FE3B51EE0F03AB95A45764E6502C6E2912FF8D84EF07007"
+  },
+  {
+    "id": "fill-stock-172026",
+    "cycles": 261,
+    "maxBusy": 19.0,
+    "queue": 0.0,
+    "errors": 0.0,
+    "timeouts": 0.0,
+    "unhealthy": 0,
+    "end": 16,
+    "revision": "0f5935b04c36bb249412d8b02052b548832f32af",
+    "sha256": "F6A947869726AC7C75B8CAB95B7DA8051C88E4047F6471CC6FCBD996CD6D232A"
+  },
+  {
+    "id": "stock-172027",
+    "cycles": 11,
+    "maxBusy": 5.0,
+    "queue": 0.0,
+    "errors": 0.0,
+    "timeouts": 0.0,
+    "unhealthy": 0,
+    "end": 2,
+    "revision": "6bdf1c743ec3172e7534cb0abb23d87fce03434a",
+    "sha256": "80028B1886F6D29FDD47514DA07E53A176091E3FD5A6FB5B8B68D1DF1D5B0D5E"
+  },
+  {
+    "id": "fill-stock-172027",
+    "cycles": 261,
+    "maxBusy": 19.0,
+    "queue": 0.0,
+    "errors": 0.0,
+    "timeouts": 0.0,
+    "unhealthy": 0,
+    "end": 16,
+    "revision": "6bdf1c743ec3172e7534cb0abb23d87fce03434a",
+    "sha256": "92C0E3E84D2C0D04F8D00E9D4F3CC1BFB940C5E59BE4CE64A8317EC6D2B7E43C"
+  },
+  {
+    "id": "lab-172026",
+    "cycles": 11,
+    "maxBusy": 6.0,
+    "queue": 35.0,
+    "errors": 35.0,
+    "timeouts": 35.0,
+    "unhealthy": 0,
+    "end": 6,
+    "revision": "ae8594103b489e621007f01412c62446f88a695c",
+    "sha256": "8D2E443C05E964B884C22B061E5619C53179314516789010F90D66EAA0852C96"
+  },
+  {
+    "id": "fill-lab-172026",
+    "cycles": 261,
+    "maxBusy": 256.0,
+    "queue": 35.0,
+    "errors": 35.0,
+    "timeouts": 35.0,
+    "unhealthy": 0,
+    "end": 256,
+    "revision": "ae8594103b489e621007f01412c62446f88a695c",
+    "sha256": "E408AB21AE169881CD0688BD8DBDFD2EB02C6758C552884FF499245ECEC7FC2F"
+  },
+  {
+    "id": "lab-172027",
+    "cycles": 11,
+    "maxBusy": 6.0,
+    "queue": 35.0,
+    "errors": 35.0,
+    "timeouts": 35.0,
+    "unhealthy": 0,
+    "end": 6,
+    "revision": "a1bfeabda4fe5ffc4be00047c63376c9a9cdb637",
+    "sha256": "115A58EC4CB69A3CE369AFEA96723EAEF97C2D5A41F6F774D80B65E82A764065"
+  },
+  {
+    "id": "fill-lab-172027",
+    "cycles": 261,
+    "maxBusy": 256.0,
+    "queue": 35.0,
+    "errors": 35.0,
+    "timeouts": 35.0,
+    "unhealthy": 0,
+    "end": 256,
+    "revision": "a1bfeabda4fe5ffc4be00047c63376c9a9cdb637",
+    "sha256": "D90D5AC5CA8ADDA2258AB08BB2E4CFB565F9A290196E53A53221958AFA4541D2"
+  }
+]
