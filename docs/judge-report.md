@@ -5,16 +5,24 @@ the proxy forwards its request leaves an upstream socket taken for good. Short t
 
 ## What was measured (`night01`, 256 slots, about 6 h 36 m)
 
-| Arm | Busy slots | Failed normal requests |
-|---|---:|---:|
-| Control, nobody cancels | 0 | 0 |
-| Original code | 256 of 256 | 35 |
-| With the agent's one-line guard | 0 | 0 |
+| Arm | Busy slots | Queue peak | Timed out at the 450 ms deadline |
+|---|---:|---:|---:|
+| Control, nobody cancels | 0 | 0 | 0 |
+| Original code | 256 of 256 | 35 | 35 |
+| With the agent's one-line guard | 0 | 0 | 0 |
+
+Queue peak 35 and 35 timed out are separate counts, never added. The 130 minutes with zero
+errors before the final 2 minutes of the original arm is design-set, not a natural failure
+time: one cancellation per 30 s cycle into 256 slots fills the pool by construction.
+The split: 4 h 24 m of deterministic measuring (control and original arms, 2 h 12 m each),
+then 27 s of Detective and Fixer (two Tirion turns), then the 2 h 12 m guarded arm.
 
 Raw data and hashes: [evidence/night01](../evidence/night01/) · [report PDF](../evidence/night01-Morning-Report.pdf)
 
-A second night ([night02](../evidence/night02/)) was killed on purpose mid-run, resumed, and reached the same result:
-256 busy before, 0 after, with a guard of the same three checks in another order.
+A second night ([night02](../evidence/night02/)) was killed by hand during its control arm,
+restarted by hand, and reached the same result: 256 busy before, 0 after, with a guard of the
+same three checks in another order. That hand kill is separate from the mid-Fixer kill, which
+is a recovery drill.
 
 ## Why believe the fix
 
@@ -24,10 +32,10 @@ A second night ([night02](../evidence/night02/)) was killed on purpose mid-run, 
   in our own checks, now closed. `night01` ran before it was closed; the guard chosen then still passes.
 - Nothing merges without a person.
 
-## Live, on 18 Dec 2026
+## Live, separately
 
 - A SonarQube finding became an agent-written pull request that passed the gate ([PR 23](https://github.com/YashasviThakur/slow-burn/pull/23)).
-- A queue killed mid-run restarted by itself and finished both targets; the h3 repair opened
+- A queue in a separate run, killed mid-run, restarted by itself and finished both targets; the h3 repair opened
   [PR 25](https://github.com/YashasviThakur/slow-burn/pull/25), which passed the gate; a person merged it later.
 
 ## Limits
@@ -36,3 +44,7 @@ A second night ([night02](../evidence/night02/)) was killed on purpose mid-run, 
 - The fix space is deliberately narrow: one guard line.
 - The restart covers a dead process, not a rebooted machine.
 - The SonarQube loop needs a token to read findings unattended, and edits JavaScript only.
+- The SB001 import has never run, and Sonar never received the leak finding; the gate judges
+  committed code, it is not leak evidence.
+
+Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.

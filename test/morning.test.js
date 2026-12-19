@@ -52,7 +52,7 @@ test('failures in the trace show up under what went wrong',()=>{
   assert.match(problems,/try2: rejected or incomplete/);
   assert.match(problems,/before arm started a fresh target/);
   assert.match(problems,/control arm, which has no cancellations, still looked like a leak/);
-  assert.match(problems,/original code failed 2 normal requests as the leak built up/);
+  assert.match(problems,/original code, 2 normal requests timed out at the 450 ms deadline as the leak built up/);
   assert.match(problems,/cost of at least one model turn/);
   assert.match(problems,/SonarQube did not pass/);
 });
