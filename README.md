@@ -245,7 +245,7 @@ evidence folder. Review it, then commit. For any other run:
   [`evidence/shift01/`](evidence/shift01/) is not that experiment. We will not label the mini run as the night.
 - **Assumptions that matter.** The local upstream keeps idle connections
   open (60 s mini / 3 h night); stock keepalive can release slots before
-  saturation. A 450 ms client deadline bounds the claim — a bounded timeout
+  saturation. See the [two-seed keep-alive comparison](docs/keep-alive.md). A 450 ms client deadline bounds the claim — a bounded timeout
   is not proof of an infinite hang. One local service, one seed.
 - **Scout's precision is fixture-scoped.** 3/3 labelled lines across four
   fixtures is not production leak precision.

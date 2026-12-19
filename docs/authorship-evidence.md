@@ -146,3 +146,9 @@ of the 13 owner-attributed Codex scaffold commits and is counted there.
 Tirion session `sess_7066758357ae5a12` (ChatGPT profile, `gpt-6.1-terra`, tools disabled) wrote the changes to `proof/sb001.js` and the regression assertions in `test/stretch.test.js`. Codex supplied the sources, corrected the patch header to point to the existing test file, applied the hunks and ran the checks. The new assertions failed against `ae85941` on the obsolete ref. With the fix, all five tests in `node --test test/stretch.test.js` passed. These are mocked publishing checks. They establish no live import or gate result.
 
 The historical counts above are unchanged. The commit trailer identifies this session separately.
+
+## Keep-alive comparison
+
+Tirion session `sess_5767f9da4b7c16d1` wrote the isolated stock-timeout change in `proof/target.js` using the ChatGPT profile with tools disabled. It removed the lab override and its comment. The local experiment commit `0f5935b` carries the session trailer. The production fixture on main is unchanged. Codex varied the numeric seed in the experiment configuration, ran the matrix and prepared the [measured curves](keep-alive.md).
+
+The two extended mini runs used live, tools-disabled Tirion turns. Their saved Detective and Fixer turn hashes are in the [run inventory](../evidence/keep-alive/inputs.csv). The stock runs stopped before a model turn. Preflight uses no model.
