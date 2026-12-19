@@ -19,11 +19,13 @@ page says so instead of filling the gap.
 
 ## Commit count on main (`d6a2964`) — corrected table
 
-Admission headline (Duet correction, 19 Dec): **79 counted commits, at least
-51 Claude Code, 4 Tirion, 13 Codex** (the 13 are the 17 Dec initial-scaffold
-commits, owner-attributed to Codex on 19 Dec and unattributed in git
-metadata), leaving a remainder of at most 11. That headline is admitted
-plainly in the organiser and submission text and is not understated there.
+Admission headline (updated Duet count, 19 Dec, superseding the earlier
+correction): **79 counted commits — Tirion 4, Claude Code at least 51, Codex
+16 including the whole first build, Muse 3, unmarked 5** (4 + 51 + 16 + 3 +
+5 = 79). Within the Codex 16, the first 13 commits on main (17 Dec) are
+owner-attributed to Codex on 19 Dec and unattributed in git metadata. That
+headline is admitted plainly in the organiser and submission text and is not
+understated there.
 
 Independent recount from repo history at `d6a2964`, by the method in the
 right-hand column, does not reproduce 79/51 exactly. It gives 112 commits in
@@ -47,9 +49,11 @@ commits either way.
 Remainder, exactly: after Claude Code (47), Tirion pure (4) and the 13
 owner-attributed Codex scaffold commits, the remaining 16 non-merge commits
 are Codex later (6), Muse PR #13 (3), the mixed Tirion/video commit (1) and
-the 6 direct commits above. Under the Duet headline (79 total, at least 51
-Claude Code, 4 Tirion, 13 Codex) the remainder is at most 11; the recount
-above is the exact repo-history version of that remainder.
+the 6 direct commits above. The updated Duet headline allocates its 79 as
+Tirion 4, Claude Code at least 51, Codex 16, Muse 3 and unmarked 5; the
+recount above is the exact repo-history version, and the two differ by
+counting method (merge/squash/pre-squash commits and how later Codex and
+direct commits are grouped), not by who built what in substance.
 
 ## Tirion — verified sessions, files, tests and PRs
 
@@ -98,10 +102,11 @@ Tirion built parts of Slow Burn — the guard tests, the example guard, the h3
 repair and reproduction fix, the report-heading fix, and the PR #23 Sonar fix —
 and Tirion runs the live diagnosis and fix steps inside the crew. Claude Code
 implemented the majority of commits on main (at least 51 of 79 counted commits
-in the Duet correction; 47 of 80 non-merge commits in the recount above),
-Codex built the initial scaffold (13 owner-attributed, git-unattributed
+in the updated Duet count, with Tirion 4, Codex 16, Muse 3 and unmarked 5;
+47 of 80 non-merge commits in the recount above), Codex built the whole first
+build / initial scaffold (including 13 owner-attributed, git-unattributed
 commits) and later integration/SB001 work, and Muse did presentation and
-reporting work. That is the plain position for the organiser ruling; this page
+reporting work (3 counted commits, PR #13). That is the plain position for the organiser ruling; this page
 is the evidence trail behind it, including where the trail runs out.
 
 ## Exact by commit: the 13 Claude-authored commits on main
