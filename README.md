@@ -21,10 +21,12 @@
 
 A client hangs up and a socket is never returned
 ([unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199)). A five-minute test never sees it, so
-Slow Burn soaks a real httpxy 0.5.6 pool overnight. In `night01`, a 6-hour-36-minute run by an Omega crew,
-the original code filled all 256 sockets and failed 35 normal requests. The same cancellations with the
+Slow Burn soaks a real httpxy 0.5.6 pool overnight. In `night01`, a deterministic measurement ran 6 h 36 m (three sequential arms); the Detective and
+Fixer were two Tirion turns near the end. The original code filled all 256 sockets and 35 normal
+requests timed out at the 450 ms client deadline — all 35 in the final
+2 minutes, after 130 minutes with zero errors in every arm. The same cancellations with the
 one-line guard Tirion proposed produced zero failures. The healthy control stayed flat, and a human decides
-whether to merge.
+whether to merge. [Inspect the raw traces and the exact guard yourself](docs/evidence-inspectability.md).
 
 **[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered 19 Dec from the unchanged run;
 [original](evidence/night01-Morning-Report.pdf)) · **[Overnight log](evidence/night01/trace.jsonl)**
@@ -67,6 +69,24 @@ Live run on the pinned commit `4dc6715` (Node v26.2.0, Windows, AC power): three
 | ✅ Control, no cancellations | 0 | 0 | 0 | healthy |
 | ❌ Original proxy | **256 of 256** | **35** | **35** | healthy |
 | ✅ Tirion's guard (256 cancellations) | 0 | 0 | 0 | healthy |
+
+![Occupancy chart from the raw night01 logs: original busy slots climb 1 to 256 of 256; control and guard stay at 0](assets/night01-occupancy.svg)
+
+Arms ran **sequentially** (264 × 30 s = 2 h 12 m each; the original arm above is 2 h 12 m of the
+6 h 36 m total). Errors by cycle, from the raw logs — cycles 0–259: **0 errors in all three arms**;
+original arm cycles 260–263: **5, 5, 10, 15** (35 timed out at the 450 ms deadline in the final 2 minutes), busy 256 of 256,
+queue 5 → 10 → 20 → 35. Queue peak 35 (requests waiting) and 35 timed out (total timeout errors) are separate
+counts, never added. Raw traces:
+[control](evidence/night01/control-1797543196921.jsonl) ·
+[original](evidence/night01/before-1797551113554.jsonl) ·
+[guard](evidence/night01/after-1797559057705.jsonl).
+Exact guard, at `fixtures/forward.js` line 3:
+`if (res.destroyed || res.closed || res.writableEnded) return;`
+([candidate](evidence/night01/candidate.js)). That timing is design-set, not a natural failure time: one cancellation per 30 s cycle into
+256 slots, after 5 warmup cycles, fills the pool at cycle 260 by construction; what the run
+proves is that nothing errors before then and the guard arm never fills. Full decision record, separate-artefact labels
+(crash drill, PR #23) and replay-vs-Sonar roles:
+[docs/evidence-inspectability.md](docs/evidence-inspectability.md).
 
 The Detective ranked the dispatch line as the cause from measured counts; the Fixer's first attempt, `if (res.destroyed || res.closed || res.writableEnded) return;`, passed independent
 verification (frozen regression red→green, 7 / 7 lifecycle checks, 0 held-out failures). Two Tirion turns,
@@ -243,11 +263,15 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 
 ## 🧰 How it was built
 
-- 🛠️ **Tirion** is the main build tool for this project. It also works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`.
-- 🤖 **Claude (Claude Code)** also helped. From Dec 17 it reviewed the repo and made the pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The pull requests were prepared with Claude Code; 13 commits on main are authored by Claude and the rest under the repository owner's accounts.
-- 🧑‍💻 **OpenAI Codex** also helped with the code, including integration work.
+Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
+
+- 🛠️ **Tirion** built parts of this project and works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`. By commit count it is not the majority builder: 4 pure Tirion commits on main, plus 1 mixed Tirion/video commit (see the evidence trail below).
+- 🤖 **Claude (Claude Code)** implemented the majority of the commits on main. From Dec 17 it reviewed the repo and made most pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The updated Duet count is at least 51 of 79 counted commits for Claude Code (Tirion 4, Codex 16, Muse 3, unmarked 5); the independent recount in the evidence trail gives 47 of 80 non-merge commits (49 including 2 Claude-authored merge commits), with 13 commits authored by Claude in git metadata and the rest under the repository owner's accounts.
+- 🧑‍💻 **OpenAI Codex** built the whole first build / initial scaffold: 16 counted commits in the updated Duet count, including the first 13 commits on main (17 Dec), which are owner-attributed to Codex and unattributed in git metadata. Codex also did the integration work in PR #15 and the SB001/night03 implementation in PR #35.
+- 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
+- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — commit-count table for main, verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
 ## 📍 Status (18 Dec 2026, after night01)
@@ -257,7 +281,7 @@ live Tirion diagnosis and guard · Sonar gate check · draft PR flow ([PR #1](ht
 **original four-slot endurance run: 36 windows, 4,320 / 4,320 probes passed, 6 h 10 m, longest gap between probes 18.59 s** —
 raw log and per-window hashes in [`evidence/shift01/`](evidence/shift01/), re-checkable with `npm run verify:shift`
 (this run soaks the *guarded* proxy; it is endurance evidence, not the leak experiment) ·
-256-slot preflight passed · **256-slot live night `night01`: control 0, original 256 busy / queue 35 / 35 failed, repaired 0** ([`evidence/night01/`](evidence/night01/))
+256-slot preflight passed · **256-slot live night `night01`: control 0, original 256 busy / queue 35 / 35 timed out, repaired 0** ([`evidence/night01/`](evidence/night01/))
 ✅ Public repo (19 Dec)
 ✅ Demo video ([docs/slow-burn-demo.mp4](docs/slow-burn-demo.mp4))
 
