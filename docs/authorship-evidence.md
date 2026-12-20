@@ -156,3 +156,9 @@ The two extended mini runs used live, tools-disabled Tirion turns. Their saved D
 ## Demo assembly
 
 The 2 min 45 s cut combines existing HyperFrames animation, recorded build and recovery footage, and local Libra-TTS narration. The original queue drill, the live Fixer recovery on seed 172027 and the separate Sonar repair in PR #23 are labelled separately. Tirion sessions `sess_0e3d106e59b8b6c7` (assembly), `sess_f9c5db9bdc4e372c` (narration literals from Codex copy) and `sess_79ecc00c29c18085` (audio resampling) contributed to the offline edit. Codex selected the material, prepared the copy and checked the export. These are media sessions, separate from the historical source counts.
+
+## Verifying live night exports
+
+Tirion Build sessions `sess_ab5f9f20e41e2ec1` and `sess_3ee97a76c2e3cabf` wrote `proof/verify-night.js`, the explicit night option in `proof/verify-shift.js` and `test/verify-night.test.js`. Codex provided a partial export in a scratch checkout, reviewed the files and ran the checks. Six focused tests passed, including synthetic corruption cases. Both incomplete snapshots were rejected. The tests check verifier behavior only.
+
+Use `npm run verify:shift -- --night03 <folder>` for a completed live export under `evidence/`. The verifier counts completed segments and reports the longest gap between arms. A pass cannot establish continuous unattended operation. The original `npm run verify:shift` still checks the distinct four-slot endurance run.

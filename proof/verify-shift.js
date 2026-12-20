@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, basename } from 'node:path';
+import { runNightCli } from './verify-night.js';
 
 export function verifyShift(dir, expect = undefined) {
   if (expect === undefined) expect = { windows: 36, perWindow: 120 };
@@ -34,6 +35,7 @@ export function verifyShift(dir, expect = undefined) {
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replaceAll('\\', '/').split('/').pop())) {
+  if (process.argv.slice(2).includes('--night03')) process.exit(runNightCli(process.argv.slice(2)));
   const r = verifyShift(join('evidence', basename(process.argv[2] || 'shift01')));
   const h = ms => `${Math.floor(ms / 3.6e6)}h${String(Math.floor(ms % 3.6e6 / 6e4)).padStart(2, '0')}m`;
   console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.windows} windows, ${r.probes} probes, started->last window ${h(r.durationMs)}, longest gap between probes ${(r.maxGapMs / 1000).toFixed(2)}s`);
