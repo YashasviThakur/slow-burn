@@ -245,6 +245,7 @@ evidence folder. Review it, then commit. For any other run:
   256-slot, 30 s-cycle night profile is the same protocol at real scale —
   the 256-slot night is shown separately above (`night01`); the four-slot endurance run in
   [`evidence/shift01/`](evidence/shift01/) is not that experiment. We will not label the mini run as the night.
+- **A later live run stopped at the Fixer.** `night03` measured the control and the leak over 264 cycles each, then the Fixer got no model reply because the provider usage limit was reached. Result `found, not fixed`; no after arm and no supervised kill. Details and hashes: [`evidence/night03/`](evidence/night03/).
 - **Assumptions that matter.** The local upstream keeps idle connections
   open (60 s mini / 3 h night); stock keepalive can release slots before
   saturation. See the [two-seed keep-alive comparison](docs/keep-alive.md). A 450 ms client deadline bounds the claim — a bounded timeout
