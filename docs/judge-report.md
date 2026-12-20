@@ -1,4 +1,14 @@
-# Slow Burn in one page
+# night01 · Review one line. Nothing merged.
+
+[Morning Report](../evidence/night01-Morning-Handover.pdf) · [Raw trace](../evidence/night01/trace.jsonl) · [Manifest](../evidence/night01/MANIFEST.json)
+
+Review this [candidate](../evidence/night01/candidate.js#L3) before [`fixtures/forward.js:3`](../fixtures/forward.js#L3). Keep the original for regression.
+
+```js
+if (res.destroyed || res.closed || res.writableEnded) return;
+```
+
+Run `npm run judge` after `npm ci --ignore-scripts` for the key-free offline replay.
 
 **The bug.** httpxy 0.5.6 ([issue #199](https://github.com/unjs/httpxy/issues/199)): a client that gives up before
 the proxy forwards its request leaves an upstream socket taken for good. Short tests pass; the pool fills overnight.
