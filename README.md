@@ -280,7 +280,7 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 - 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
-- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — commit-count table for main, verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
+- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — commit-count table for main (Recount at `8cc73c1`: 138 commits on main, 44 of them merges, 94 non-merge. By the record: Tirion 5, Claude Code at least 51 (plus 3 later commits made in Claude Code sessions that the git record does not show), Codex 18, Muse 3, mixed Tirion and Codex 1, unattributed 13. The parts sum to 94.), verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
 ## 📍 Status (after night01)
