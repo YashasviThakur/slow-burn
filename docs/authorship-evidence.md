@@ -152,3 +152,7 @@ The historical counts above are unchanged. The commit trailer identifies this se
 Tirion session `sess_5767f9da4b7c16d1` wrote the isolated stock-timeout change in `proof/target.js` using the ChatGPT profile with tools disabled. It removed the lab override and its comment. The local experiment commit `0f5935b` carries the session trailer. The production fixture on main is unchanged. Codex varied the numeric seed in the experiment configuration, ran the matrix and prepared the [measured curves](keep-alive.md).
 
 The two extended mini runs used live, tools-disabled Tirion turns. Their saved Detective and Fixer turn hashes are in the [run inventory](../evidence/keep-alive/inputs.csv). The stock runs stopped before a model turn. Preflight uses no model.
+
+## Demo assembly
+
+The 2 min 45 s cut combines existing HyperFrames animation, recorded build and recovery footage, and local Libra-TTS narration. The original queue drill, the live Fixer recovery on seed 172027 and the separate Sonar repair in PR #23 are labelled separately. Tirion sessions `sess_0e3d106e59b8b6c7` (assembly), `sess_f9c5db9bdc4e372c` (narration literals from Codex copy) and `sess_79ecc00c29c18085` (audio resampling) contributed to the offline edit. Codex selected the material, prepared the copy and checked the export. These are media sessions, separate from the historical source counts.
