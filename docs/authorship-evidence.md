@@ -62,6 +62,28 @@ recount above is the subject-filtered version, and the two differ by
 counting method (merge/squash/pre-squash commits and how later Codex and
 direct commits are grouped), not by who built what in substance.
 
+## Recount at `8cc73c1`: work after `d6a2964`
+
+Git counts 138 commits reachable from main at `8cc73c1`: 44 merges and 94
+non-merge (`git rev-list --count --no-merges 8cc73c1`). The 79 non-merge
+commits at `d6a2964` keep the allocation above. The 15 after it are placed
+only where the PR body names the tool; the others stay unattributed.
+
+| Attribution | Commits after `d6a2964` | Basis |
+| --- | ---: | --- |
+| Codex | 2 | `2b9b85e` PR #40 and `1a56e0d` PR #41; bodies say Codex applied the patch and made the documentation edit |
+| Tirion | 1 | `594e551` PR #44; body says Tirion Build wrote the verifier and tests |
+| Mixed Tirion and Codex | 1 | `ade36bd` PR #42; body says Tirion wrote the fixture delta and Codex prepared the data and documentation |
+| Claude Code, by session | 3 | `69a3904` PR #49, `2768646` and `ecf16fc` PR #50; made in Claude Code sessions, which the git record and PR bodies do not show |
+| Unattributed | 8 | `7b06dd3`, `c1cfe53`, `1ea9a33`, `5b3b31b` (PR #38), `48d2d77` (PR #39), `cb63c3e` (PR #43), `c5e3438` (PR #45), `00d9e3d` (PR #46); no tool named in the commit or PR body |
+| **Total** | **15** | 94 non-merge minus 79 |
+
+Totals at `8cc73c1`, non-merge only: Tirion 5, Claude Code at least 51 plus
+3 by session, Codex 18, Muse 3, mixed Tirion and Codex 1, unattributed 13
+(5 + 51 + 3 + 18 + 3 + 1 + 13 = 94). The 51 and the 13 inherit the method of
+the headline above, so they are floors and counts of what the record does
+not settle, not shares of the work.
+
 ## Tirion — verified sessions, files, tests and PRs
 
 | What | Evidence |

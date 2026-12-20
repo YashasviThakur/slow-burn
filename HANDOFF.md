@@ -8,7 +8,7 @@ The original pool reached 256/256 busy sockets. The queue peaked at 35. Separate
 
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
 
-At `d6a2964`, the disclosed 79-commit count assigns Tirion 4, Claude Code at least 51, Codex 16 including the initial build, Muse 3 and unmarked 5. The separate recount of 80 commits by subject line gives Claude Code 47, Tirion 4, Codex 19, Muse 3, mixed Tirion/video 1 and unattributed 6. The subject filter includes merge ccc673d. Git counts 79 non-merge commits. Later work is documented separately.
+At `d6a2964`, the disclosed 79-commit count assigns Tirion 4, Claude Code at least 51, Codex 16 including the initial build, Muse 3 and unmarked 5. The separate recount of 80 commits by subject line gives Claude Code 47, Tirion 4, Codex 19, Muse 3, mixed Tirion/video 1 and unattributed 6. The subject filter includes merge ccc673d. Git counts 79 non-merge commits. Recount at `8cc73c1`: 138 commits on main, 44 of them merges, 94 non-merge. By the record: Tirion 5, Claude Code at least 51 (plus 3 later commits made in Claude Code sessions that the git record does not show), Codex 18, Muse 3, mixed Tirion and Codex 1, unattributed 13. The parts sum to 94.
 See [authorship evidence](docs/authorship-evidence.md) for the counting methods.
 
 ## Evidence to show
