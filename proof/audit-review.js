@@ -106,11 +106,11 @@ function exportSnapshots(root, output, snapshots) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (process.argv.length < 3 || process.argv.length > 4) {
-    console.error('Usage: node proof/audit-review.js <runs-directory> [new-output-directory]');
+  if (process.argv.length !== 3) {
+    console.error('Usage: node proof/audit-review.js <runs-directory>');
     process.exitCode = 1;
   } else {
-    try { review(process.argv[2], process.argv[3]); console.log('Verified'); }
+    try { review(process.argv[2]); console.log('Verified'); }
     catch (error) { console.error(error.message); process.exitCode = 1; }
   }
 }

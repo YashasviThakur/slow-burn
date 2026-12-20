@@ -5,7 +5,7 @@ export function checkH3Rank(text){
   let value;
   try{value=JSON.parse(text);}catch{throw Error('Rank must be JSON');}
   if(!value||Array.isArray(value)||typeof value!=='object'||
-    Object.keys(value).sort().join()!=='confidence,evidence,ranking'||
+    Object.keys(value).sort((a,b)=>a<b?-1:a>b?1:0).join()!=='confidence,evidence,ranking'||
     !Array.isArray(value.ranking)||!value.ranking.length||value.ranking.length>hypotheses.length||
     !value.ranking.every(h=>hypotheses.includes(h))||new Set(value.ranking).size!==value.ranking.length||
     !Array.isArray(value.evidence)||value.evidence.length>6||
