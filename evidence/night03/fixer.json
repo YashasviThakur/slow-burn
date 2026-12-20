@@ -1,0 +1,43 @@
+{
+  "mode": "found, not fixed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "mode": "unusable",
+      "source": null,
+      "reason": "Command failed: D:\\SlowBurnTools\\tirion\\tirion.exe --build-provider-profile chatgpt --no-memory-auto-save --deny-tool * --access manual --prompt-permission-mode fail-on-ask --max-model-requests 1 --ma"
+    },
+    {
+      "attempt": 2,
+      "mode": "unusable",
+      "source": null,
+      "reason": "Command failed: D:\\SlowBurnTools\\tirion\\tirion.exe --build-provider-profile chatgpt --no-memory-auto-save --deny-tool * --access manual --prompt-permission-mode fail-on-ask --max-model-requests 1 --ma"
+    },
+    {
+      "attempt": 3,
+      "mode": "unusable",
+      "source": null,
+      "reason": "Command failed: D:\\SlowBurnTools\\tirion\\tirion.exe --build-provider-profile chatgpt --no-memory-auto-save --deny-tool * --access manual --prompt-permission-mode fail-on-ask --max-model-requests 1 --ma"
+    }
+  ],
+  "history": [
+    {
+      "attempt": 1,
+      "rejected": {
+        "reason": "output did not pass the checker: Command failed: D:\\SlowBurnTools\\tirion\\tirion.exe --build-provider-profile chatgpt --no-memory-auto-save --deny-tool * --access manual --prompt-permission-mode fail-on-ask --max-model-requests 1 --ma"
+      }
+    },
+    {
+      "attempt": 2,
+      "rejected": {
+        "reason": "output did not pass the checker: Command failed: D:\\SlowBurnTools\\tirion\\tirion.exe --build-provider-profile chatgpt --no-memory-auto-save --deny-tool * --access manual --prompt-permission-mode fail-on-ask --max-model-requests 1 --ma"
+      }
+    },
+    {
+      "attempt": 3,
+      "rejected": {
+        "reason": "output did not pass the checker: Command failed: D:\\SlowBurnTools\\tirion\\tirion.exe --build-provider-profile chatgpt --no-memory-auto-save --deny-tool * --access manual --prompt-permission-mode fail-on-ask --max-model-requests 1 --ma"
+      }
+    }
+  ]
+}

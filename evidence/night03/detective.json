@@ -1,0 +1,34 @@
+{
+  "schema": 3,
+  "origin": "local fallback",
+  "hypothesis": "dispatch",
+  "confidence": "high",
+  "decision": "repair",
+  "supporting": [
+    "dispatches after client close in original: 256",
+    "busy-slot growth in original: slope 1.00, R² 1.00"
+  ],
+  "contradicting": [
+    "capacity: control arm flat",
+    "upstream: direct upstream probes healthy",
+    "none: dispatches after client close in original: 256",
+    "none: busy-slot growth in original: slope 1.00, R² 1.00"
+  ],
+  "alternatives": [
+    "capacity",
+    "upstream",
+    "none",
+    "unknown"
+  ],
+  "consistent": [
+    "dispatch"
+  ],
+  "facts": [
+    "direct upstream probes healthy",
+    "control arm flat",
+    "dispatches after client close in original: 256",
+    "busy-slot growth in original: slope 1.00, R² 1.00",
+    "normal-request failures in original: 35"
+  ],
+  "model": null
+}

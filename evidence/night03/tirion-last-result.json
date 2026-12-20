@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "session_id": "sess_cb1147e1f35282c6",
+  "outcome": {
+    "status": "cancelled"
+  },
+  "exit_code": 143,
+  "exit_classification": "cancelled",
+  "incomplete": {
+    "reason": "cancelled"
+  },
+  "tools": {
+    "calls": 0,
+    "successes": 0,
+    "errors": 0,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "fail-on-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "usage": {
+    "pricing_status": [
+      {
+        "provider": "openai_codex",
+        "provider_profile": "chatgpt",
+        "model": "gpt-6.1-terra",
+        "pricing": {
+          "origin": "models_dev_reference",
+          "estimate_only": true,
+          "accounting_unavailable": false
+        },
+        "reference_input_usd_micros_per_mtok": 1000000,
+        "reference_output_usd_micros_per_mtok": 5000000,
+        "unpriced_reason": "the provider returned no token counts or charged amount",
+        "billing": "subscription",
+        "accounting_available": false,
+        "pin_rate_config_path": [
+          "base_model_facts",
+          "openai_codex:gpt-6.1-terra"
+        ],
+        "refused_before_tokens": true
+      }
+    ],
+    "turn": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": null,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 1
+    },
+    "session": {
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "cached_input_tokens": null,
+      "cache_write_input_tokens": null,
+      "estimated_usd_micros": null,
+      "pricing_coverage_unknown": true,
+      "provider_request_attempts": 1
+    }
+  },
+  "provider": "openai_codex",
+  "configured_model": "gpt-6.1-terra",
+  "model_steps": 0,
+  "sandbox_degraded": false,
+  "approval_bypass": false,
+  "error": "agent error: the run's time limit ended it while the provider was being retried (--timeout 1m 00s): rate limited; the provider's last refusal: The usage limit has been reached",
+  "effective_restrictions": {
+    "deny_patterns": [
+      "*"
+    ],
+    "max_model_requests": 1,
+    "max_output_tokens": 1200,
+    "no_memory_auto_save": true
+  }
+}
