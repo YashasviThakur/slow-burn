@@ -15,7 +15,7 @@
 
 </div>
 
-**[▶️ Watch the complete demo, 2 min 49 s](docs/slow-burn-demo.mp4)** · **[Read the one-page judge report](docs/judge-report.md)**
+**[▶️ Watch the complete demo, 2 min 45 s](docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
 
 **Your upstream is healthy. Your proxy has run out of sockets.**
 
