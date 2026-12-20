@@ -53,7 +53,7 @@ seed 172026 — raw data in [`evidence/`](evidence/)):
 | ❌ Original proxy | climbs 1 → **6 of 6**, one per cancellation | **35** | **35 / 60** |
 | ✅ Tirion's one-line guard | 0 every cycle | 0 | 0 / 60 |
 
-The guard is one line — `if (res.destroyed || res.writableEnded) return;` —
+The guard is one line — `if (res.destroyed || res.closed || res.writableEnded) return;` —
 and the same lifecycle test fails on the original integration and passes on
 the guarded one ([`evidence/fixer.json`](evidence/fixer.json): `oldPass: false`,
 `newPass: true`). The upstream stayed healthy throughout (direct probes OK),
