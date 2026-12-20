@@ -42,12 +42,17 @@ export async function searchPublic(get=fetch){
   throw Error('Incomplete SonarCloud response');
 }
 
-export function renderPrompt(issues,fixture=source()){
+export function renderPrompt(issues,fixture=source(),exampleSource=example()){
   const selected=select(issues,PROJECT,[]);
   if(selected.length!==1)throw Error('Expected exactly one SB001 finding');
   const {creationDate,...issue}=selected[0];
+  const guard=existingGuard(exampleSource);
+  const observation=guard==='if (res.destroyed || res.writableEnded) return;'
+    ?'The current example checks res.destroyed and res.writableEnded but omits res.closed. Independently evaluate res.closed for a response closed without being destroyed or ended.'
+    :guard?'The current example has the verified guard '+JSON.stringify(guard)+'. Independently evaluate the fixture without assuming any condition is missing from the example.'
+      :'No verified guard was identified in the current example. Independently evaluate the fixture without assuming any condition is missing from the example.';
   return fixPrompt({source:fixture,flagged:[3],detective:{hypothesis:SB001_MESSAGE,
-    supporting:[issue.rule,'The current example checks res.destroyed and res.writableEnded but omits res.closed. Independently evaluate res.closed for a response closed without being destroyed or ended.']},
+    supporting:[issue.rule,observation]},
     evidence:{original:{sonar:issue}}});
 }
 

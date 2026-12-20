@@ -94,9 +94,23 @@ test('prompt is the exact fixPrompt for one exact finding with dates removed',()
   const expected=fixPrompt({source:fixture,flagged:[3],detective:{hypothesis:SB001_MESSAGE,
     supporting:[issue.rule,'The current example checks res.destroyed and res.writableEnded but omits res.closed. Independently evaluate res.closed for a response closed without being destroyed or ended.']},
     evidence:{original:{sonar:selected}}});
-  assert.equal(renderPrompt([issue],fixture),expected);
+  const legacy='export function forward(proxy, req, res, options) {\n  if (res.destroyed || res.writableEnded) return;\n  return proxy.web(req, res, options);\n}\n';
+  assert.equal(renderPrompt([issue],fixture,legacy),expected);
   assert.doesNotMatch(expected,/private-date/);
   assert.throws(()=>renderPrompt([{...issue,message:'different'}],fixture),/exactly one/);
   assert.throws(()=>renderPrompt([issue,{...issue,key:'two'}],fixture),/exactly one/);
   assert.throws(()=>renderPrompt([{...issue,component:'other'}],fixture),/exactly one/);
+});
+
+test('prompt reports the verified example guard without asserting a missing condition',()=>{
+  const example=readFileSync(join(root,'example/forward.js'),'utf8');
+  const extended=example.replace(/if \(res\.destroyed \|\| res\.writableEnded(?: \|\| res\.closed)?\) return;/,
+    'if (res.destroyed || res.writableEnded || res.closed) return;');
+  const prompt=renderPrompt([issue],'fixture',extended);
+  assert.ok(prompt.includes('\\"if (res.destroyed || res.writableEnded || res.closed) return;\\"'));
+  assert.match(prompt,/Independently evaluate the fixture/);
+  assert.doesNotMatch(prompt,/omits res\.closed/);
+  const unguarded=renderPrompt([issue],'fixture','export function forward(proxy, req, res, options) {\n  return proxy.web(req, res, options);\n}\n');
+  assert.match(unguarded,/No verified guard was identified/);
+  assert.doesNotMatch(unguarded,/omits res\.closed/);
 });
