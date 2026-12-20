@@ -10,7 +10,7 @@ The original pool reached 256/256 busy sockets. The queue peaked at 35. Separate
 
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
 
-At `d6a2964`, the disclosed 79-commit count assigns Tirion 4, Claude Code at least 51, Codex 16 including the initial build, Muse 3 and unmarked 5. The separate 80 non-merge recount gives Claude Code 47, Tirion 4, Codex 19, Muse 3, mixed Tirion/video 1 and unattributed 6. These historical counts use different methods.
+At `d6a2964`, the disclosed 79-commit count assigns Tirion 4, Claude Code at least 51, Codex 16 including the initial build, Muse 3 and unmarked 5. The separate recount of 80 commits by subject line gives Claude Code 47, Tirion 4, Codex 19, Muse 3, mixed Tirion/video 1 and unattributed 6. The subject filter includes merge ccc673d. Git counts 79 non-merge commits. Later work is documented separately.
 See [authorship evidence](authorship-evidence.md) for both methods.
 
 ## 1. Demo script
@@ -58,7 +58,7 @@ guard (`if (res.destroyed || res.writableEnded) return;`) returns every arm
 metric to zero, with the same lifecycle test red before and green after. A
 recorded mid-Fixer SIGKILL drill resumes from Omega checkpoints with one
 model reservation and one handoff. Judges can replay the whole pipeline
-offline in under five minutes (`npm run proof -- judge01`, no tokens) or run
+offline (`npm run judge`, no tokens) or run
 it live with Tirion.
 
 Honest limits: this is evidence-based repair of a known, reporter-diagnosed
@@ -143,7 +143,7 @@ pattern, would directly help tools like this one.
 4. **Why should I believe the queue numbers?** Raw per-cycle JSONL for all
    three arms is committed in `evidence/`, with seed, Node version, lockfile
    and module hashes in `meta.json`; `packet.json` shows busy 1→6 and queue
-   0→35. Replay it: `npm run proof -- judge01`.
+   0→35. Replay it: `npm run judge`.
 5. **Was the upstream just down?** No — direct probes stayed healthy in every
    arm (`directHealthy: true`), which is a required condition in the
    protocol's decision rule.
@@ -194,8 +194,8 @@ pattern, would directly help tools like this one.
     no upstream code is vendored and no upstream PR is opened by the crew.
     Draft PRs are this repo only — the draft step refuses any other repo.
 18. **What did AI write here?** See the historical counts above and the [file and PR evidence](authorship-evidence.md). See the separate session records for later changes.
-19. **Can I run this on my machine in five minutes?** Yes — Node ≥ 24,
-    `npm ci --ignore-scripts`, `npm test`, `npm run proof -- judge01`. No
+19. **How do I replay it offline?** Use Node ≥ 24,
+    `npm ci --ignore-scripts`, then `npm run judge`. No
     accounts or tokens for the recorded replay; live mode needs a configured
     Tirion (set `SLOW_BURN_TIRION` if it isn't on PATH).
 20. **What would you do with another week?** `[Owner to confirm.]` Candidates
