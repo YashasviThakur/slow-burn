@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join, resolve} from 'node:path';
+import {join} from 'node:path';
 import {review} from '../proof/audit-review.js';
 import {summarize, promptFor} from '../proof/observer.js';
 import {decideHour} from '../proof/night03.js';
@@ -10,8 +10,15 @@ import {hash} from '../proof/store.js';
 
 const roles = ['detective', 'fixer', 'verifier'];
 const phases = ['control', 'before', 'after'];
-const sample = resolve('sample/observe-1');
-const load = name => JSON.parse(readFileSync(join(sample, name), 'utf8'));
+const society = 'test-society';
+const makeCrew = () => ({schema: 3, society,
+  roster: roles.map(role => ({role, status: 'active'})),
+  handoffs: roles.map(role => ({to: role, status: 'stopped'}))});
+const makeOmega = role => ({
+  record: {ref: {societyId: society}, identity: {role}, spend: {},
+    status: 'stopped', endReason: 'main returned'},
+  error: null, receipts: [], promotions: []
+});
 function fixture(t) {
   const base = mkdtempSync(join(tmpdir(), 'audit-review-'));
   t.after(() => rmSync(base, {recursive: true, force: true}));
@@ -30,14 +37,14 @@ function fixture(t) {
     const summary = summarize({phase}, hour, rows, decision);
     save('rows.json', rows); save('summary.json', {summary, decision});
     save('complete.json', {hour, segment: 42, rowsSha256: decision.rowsSha256});
-    const crew = load('crew.json');
+    const crew = makeCrew();
     const responses = {};
     for (const role of roles) {
       const response = {text: `${role} advice ${hour}`, model: 'test', micros: 100};
       const prompt = promptFor(role, summary, responses);
       const request = {prompt, sha256: hash(prompt)};
       const artifact = `sha256-${hash(JSON.stringify(response))}`;
-      const omega = load(`${role}.omega.json`);
+      const omega = makeOmega(role);
       const handoff = crew.handoffs.find(h => h.to === role);
       omega.record.ref.id = `${role}-${hour}`;
       omega.record.identity.role = role;
@@ -70,6 +77,15 @@ test('exports only intact allowlisted evidence and verifies export without writi
   assert.equal(readFileSync(join(output, 'observe-1', 'rows.json'), 'utf8'), readFileSync(join(input, 'observe-1', 'rows.json'), 'utf8'));
   assert.doesNotThrow(() => review(output));
   assert.throws(() => review(input, output));
+  assert.equal(readFileSync(join(output, 'observe-1', 'rows.json'), 'utf8'), readFileSync(join(input, 'observe-1', 'rows.json'), 'utf8'));
+});
+
+test('does not overwrite existing output or export inside input', t => {
+  const {input, output} = fixture(t);
+  writeFileSync(output, 'keep');
+  assert.throws(() => review(input, output));
+  assert.equal(readFileSync(output, 'utf8'), 'keep');
+  assert.throws(() => review(input, join(input, '..nested')), /Output overlaps input/);
 });
 
 test('rejects tampering before creating output', async t => {

@@ -1,5 +1,5 @@
-import {mkdirSync, rmSync, writeFileSync, realpathSync} from 'node:fs';
-import {resolve, join, relative, isAbsolute} from 'node:path';
+import {mkdirSync, writeFileSync, realpathSync} from 'node:fs';
+import {resolve, join, relative, isAbsolute, dirname, basename, sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {readLocal, summarize, promptFor, validateResponse} from './observer.js';
 import {decideHour} from './night03.js';
@@ -30,6 +30,10 @@ function checkHour(hour, data, seen) {
   const policy = decideHour(phase, rows, 'night', completed === 264);
   requireThat(decision.action === policy.action && decision.reason === policy.reason, 'Invalid deterministic policy');
   requireThat(equal(summary, summarize({phase}, hour, rows, decision)), 'Invalid summary');
+  checkCrew(hour, data, seen, summary, decision, phase, completed);
+}
+
+function checkCrew(hour, data, seen, summary, decision, phase, completed) {
   const crew = data['crew.json'];
   requireThat(crew.schema === 3 && present(crew.society) && Array.isArray(crew.roster) &&
     crew.roster.length === 3 && roles.every(role => crew.roster.filter(m => m.role === role && m.status === 'active').length === 1) &&
@@ -46,6 +50,12 @@ function checkHour(hour, data, seen) {
     const h = reserved.heartbeat;
     requireThat(h && h.segment === decision.segment && h.phase === phase && Number.isInteger(h.completed) &&
       h.completed >= completed && h.completed <= Math.min(completed + 4, 264), 'Invalid heartbeat');
+    checkProcess(hour, role, omega, handoff, crew, response, seen);
+    responses[role] = response.text;
+  }
+}
+
+function checkProcess(hour, role, omega, handoff, crew, response, seen) {
     const record = omega.record;
     const artifact = `sha256-${hash(JSON.stringify(response))}`;
     requireThat(handoff && record && record.ref && present(record.ref.id) && present(handoff.assignee) &&
@@ -62,8 +72,6 @@ function checkHour(hour, data, seen) {
       requireThat(!seen.has(key), 'Duplicate process or replay');
       seen.add(key);
     }
-    responses[role] = response.text;
-  }
 }
 
 export function review(input, output) {
@@ -79,18 +87,21 @@ export function review(input, output) {
     snapshots.push(raw);
   }
   if (output !== undefined) {
-    const target = resolve(output);
-    const rel = relative(root, target);
-    requireThat(rel.startsWith('..') || isAbsolute(rel), 'Output overlaps input');
-    // mkdir without recursive refuses an existing destination and never overwrites evidence.
-    mkdirSync(target);
-    try {
-      for (let i = 0; i < snapshots.length; i++) {
-        const dir = join(target, `observe-${i + 1}`);
-        mkdirSync(dir);
-        for (const name of files) writeFileSync(join(dir, name), snapshots[i][name], {flag: 'wx'});
-      }
-    } catch (error) { rmSync(target, {recursive: true, force: true}); throw error; }
+    exportSnapshots(root, output, snapshots);
+  }
+}
+
+function exportSnapshots(root, output, snapshots) {
+  const requested = resolve(output);
+  const target = join(realpathSync(dirname(requested)), basename(requested));
+  const rel = relative(root, target);
+  requireThat(rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel), 'Output overlaps input');
+  // Leave partial exports in place on failure: user-controlled paths must never be removed.
+  mkdirSync(target);
+  for (let i = 0; i < snapshots.length; i++) {
+    const dir = join(target, `observe-${i + 1}`);
+    mkdirSync(dir);
+    for (const name of files) writeFileSync(join(dir, name), snapshots[i][name], {flag: 'wx'});
   }
 }
 

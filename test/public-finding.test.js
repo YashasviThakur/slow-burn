@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {searchPublic,renderPrompt,poll,verify,PROJECT} from '../proof/public-finding.js';
-import {readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,rmSync,lstatSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {root,git,hash} from '../proof/store.js';
 import {SB001_MESSAGE} from '../proof/sonar.js';
@@ -35,12 +36,15 @@ test('search rejects partial, changing and duplicate pages',async()=>{
 });
 
 test('poll brackets issue search with validated public branch snapshots and verify checks them',async()=>{
-  const id='public-test-'+process.pid,dir=join(root,'runs',id);
+  const id='public-test-'+randomUUID(),dir=join(root,'runs',id);
+  assert.throws(()=>lstatSync(dir),{code:'ENOENT'});
+  let created=false;
   const revision=git('rev-parse','HEAD');
   const branch=JSON.stringify({branches:[{name:'master',isMain:true,commit:{sha:revision}}]});
   const calls=[];
   try{
     await poll(id,async url=>{
+      created=true;
       const u=new URL(url);
       calls.push(u.pathname);
       if(u.pathname.endsWith('/project_branches/list')){
@@ -63,7 +67,7 @@ test('poll brackets issue search with validated public branch snapshots and veri
     writeFileSync(join(dir,'poll.json'),JSON.stringify(meta));
     await assert.rejects(verify(id,'proposal.json'),/branch or revision mismatch/);
     await assert.rejects(verify(id,'branch-before.json'),/Invalid proposal filename/);
-  }finally{rmSync(dir,{recursive:true,force:true});}
+  }finally{if(created)rmSync(dir,{recursive:true,force:true});}
 });
 
 test('poll rejects a mismatched main branch on either side of search',async()=>{
@@ -71,14 +75,16 @@ test('poll rejects a mismatched main branch on either side of search',async()=>{
   const good=JSON.stringify({branches:[{name:'master',isMain:true,commit:{sha:revision}}]});
   const bad=JSON.stringify({branches:[{name:'main',isMain:true,commit:{sha:revision}}]});
   for(const failAt of [1,2]){
-    const id='public-bad-'+process.pid+'-'+failAt,dir=join(root,'runs',id);
-    let branches=0;
+    const id='public-bad-'+randomUUID(),dir=join(root,'runs',id);
+    assert.throws(()=>lstatSync(dir),{code:'ENOENT'});
+    let branches=0,created=false;
     try{
       await assert.rejects(poll(id,async url=>{
+        created=true;
         if(new URL(url).pathname.endsWith('/project_branches/list'))return response(++branches===failAt?bad:good);
         return response(page([issue]));
       }),/branch or revision mismatch/);
-    }finally{rmSync(dir,{recursive:true,force:true});}
+    }finally{if(created)rmSync(dir,{recursive:true,force:true});}
   }
 });
 
