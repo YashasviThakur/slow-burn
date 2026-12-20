@@ -1,0 +1,5 @@
+{
+  "text": "{\"ranking\":[\"dispatch\",\"unknown\",\"capacity\",\"upstream\",\"none\"],\"evidence\":[\"Original busy count rose from 1 to 256 and remained at 256; control busy count stayed at 0.\",\"Original queue rose to 35, with 35 normal errors and 256 late events; control had none.\",\"Direct upstream health was true in both arms.\",\"The arms used the same traffic schedule, but trigger clients disconnected only in the original arm.\"],\"confidence\":\"high\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 7671
+}

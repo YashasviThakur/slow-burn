@@ -1,0 +1,5 @@
+{
+  "text": "{\"line\":3,\"guard\":\"if (res.destroyed || res.writableEnded || res.closed) return;\",\"case\":{\"req\":{\"complete\":false,\"destroyed\":true,\"readableAborted\":true},\"res\":{\"destroyed\":true,\"writableEnded\":false,\"closed\":true,\"headersSent\":false},\"forward\":false},\"rationale\":\"Skip dispatch when the response is destroyed, closed, or already ended. Do not reject solely because the request body is complete, the client is slow, or headers were sent.\",\"evidence\":[\"The original arm dispatched 256 times after client close and accumulated 256 busy slots.\",\"The control arm had no late dispatches or busy-slot growth.\"],\"confidence\":\"medium\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 5019
+}

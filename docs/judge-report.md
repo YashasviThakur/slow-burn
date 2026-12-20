@@ -11,7 +11,7 @@ if (res.destroyed || res.closed || res.writableEnded) return;
 Run `npm run judge` after `npm ci --ignore-scripts` for the key-free offline replay.
 
 **The bug.** httpxy 0.5.6 ([issue #199](https://github.com/unjs/httpxy/issues/199)): a client that gives up before
-the proxy forwards its request leaves an upstream socket taken for good. Short tests pass; the pool fills overnight.
+the proxy forwards its request can leave a socket busy until the upstream idle timeout. The [stock-timeout comparison](keep-alive.md) shows how much that setting matters.
 
 ## What was measured (`night01`, 256 slots, about 6 h 36 m)
 
@@ -52,7 +52,7 @@ is a recovery drill.
 
 - The h3 bug is our own reproduction on a small fixture, not a reported upstream bug. It uses a short measurement.
 - The fix space is deliberately narrow: one guard line.
-- The restart covers a dead process, not a rebooted machine.
+- A shutdown requires an operator to restart the command. The [recovery report](recovery-report.md) shows the interrupted segments and fresh pools.
 - The SonarQube loop needs a token to read findings unattended, and edits JavaScript only.
 - The SB001 import has never run, and Sonar never received the leak finding; the gate judges
   committed code, it is not leak evidence.

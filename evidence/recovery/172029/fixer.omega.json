@@ -1,0 +1,23 @@
+{
+  "schema": 3,
+  "member": "fixer",
+  "label": "fixer",
+  "workItemId": "night-shift-work-2",
+  "processId": "agent_process_564f13cb-2320-4fe5-976f-0e66d1576492",
+  "status": "stopped",
+  "endReason": "main returned",
+  "spend": {
+    "costUsd": 0.005019,
+    "tokens": 0,
+    "wallMs": 10462,
+    "sandboxCpuMs": 0,
+    "sandboxStorageBytes": 0,
+    "realtimeMinutes": 0
+  },
+  "receipts": [],
+  "promotions": [],
+  "artifacts": [
+    "sha256-24d3237b11a40b93f201cf25f4af78b2c9c3732fa5bc20195c6e920cbddf9dfc"
+  ],
+  "error": null
+}

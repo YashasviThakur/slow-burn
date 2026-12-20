@@ -1,0 +1,23 @@
+{
+  "schema": 3,
+  "member": "detective",
+  "label": "detective",
+  "workItemId": "night-shift-work-1",
+  "processId": "agent_process_1693af46-9c73-4bc9-bb28-6ce8f723fad3",
+  "status": "stopped",
+  "endReason": "main returned",
+  "spend": {
+    "costUsd": 0.007671,
+    "tokens": 0,
+    "wallMs": 10971,
+    "sandboxCpuMs": 0,
+    "sandboxStorageBytes": 0,
+    "realtimeMinutes": 0
+  },
+  "receipts": [],
+  "promotions": [],
+  "artifacts": [
+    "sha256-78cbca0cfe1d6cbd71ea0d94146026e10dd3e06077131cf16268e60d1c5c2642"
+  ],
+  "error": null
+}

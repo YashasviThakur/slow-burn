@@ -1,0 +1,27 @@
+{
+  "id": "night03",
+  "schema": 3,
+  "status": "human review",
+  "reason": null,
+  "source": "if (res.destroyed || res.writableEnded || res.closed) return;",
+  "line": 3,
+  "revision": "6bb67572618b843e14c57e8ee605ea748fdf0f39",
+  "merge": false,
+  "candidate": "15eeb69496e0414368d937b699437945257720bd9a9a3d23f971d410e8816c8b",
+  "inputs": {
+    "meta.json": "6213a1bf3837564efb6cf1d68e44829aa37bb5f41f17b2f3cc7bf421aa6a9d33",
+    "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+    "detective.json": "a991cf53bac10e0c2aada77cce9404f63820ae0e707b21633b1d7b20a2113eb9",
+    "fixer.json": "198f2d64c1521a1c3e03e3a6bb601c3a5cbb413fea5b6f92a8dd16ab30a6fa8a",
+    "staged.json": "ef6449303f886cd4f0bfe65c187c4cc7a3afd0719adc83e27c3df2c5452674ed",
+    "control.json": "793bbe0033cc8a4c5942efbc05de194a853dbeddfca900ac9e7a3dd300ae95e8",
+    "before.json": "b556b9674ccf670e712c6b1382805df684d1c5253db74546ccdd0144860fba4b",
+    "after.json": "dfe5d747bf4cd758e25b6351e823768af9f349389bfe4d1bab2405f9422a690a",
+    "candidate.js": "15eeb69496e0414368d937b699437945257720bd9a9a3d23f971d410e8816c8b",
+    "leakcheck.mjs": "abeeed71796c456439483d489fb26b189322e41a82ef0b842918f51872607272",
+    "leak-before.json": "3f6eba2c3b37d770658f6b3c320b169e84b35a0622d000b987cd1c4436d5f433",
+    "leak-after.json": "dbcb335b76f836dd2bd32b33eb72fa0da06ca4855c671b71f5dc1bc051140746",
+    "verify-1.json": "3125e78cfd0902b294838ee0d2560a52e571d513def2467548721930b080b583"
+  },
+  "digest": "d60f2f1058979dd92dd9c55dd837e4e45dbad1ae8b5917ae4c416719e099bfdb"
+}

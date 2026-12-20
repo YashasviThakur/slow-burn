@@ -1,0 +1,5 @@
+{
+  "text": "{\"ranking\":[\"dispatch\",\"unknown\",\"capacity\",\"upstream\",\"none\"],\"evidence\":[\"Original busy count rose from 1 to 256 and remained at 256; queue then rose to 35.\",\"Original recorded 256 late and 35 normal errors; control recorded zero of each.\",\"Control busy and queue measurements remained at zero under the same traffic schedule.\",\"Direct upstream health was true in both arms.\"],\"confidence\":\"high\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 4091
+}

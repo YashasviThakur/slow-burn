@@ -34,6 +34,8 @@ whether to merge. [Inspect the raw traces and the exact guard yourself](docs/evi
 **[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered from the unchanged run;
 [original](evidence/night01-Morning-Report.pdf)) · **[Overnight log](evidence/night01/trace.jsonl)**
 
+**Continuity check.** From the first to the last sample of the three completed `night01` arms, 792 observations span 6 h 35 m 49.907 s. The largest gap is 49.364 s. The [segment list](evidence/night01/segments.json) also records an earlier interrupted launch. [Two additional runs](docs/recovery-report.md) test recovery across a shutdown and are reported separately.
+
 **Pull the plug yourself.** `git clone` this repository (not the ZIP), install Node 24 or newer, then run
 `npm ci --ignore-scripts` and `npm run judge`. No API keys.
 
@@ -132,7 +134,7 @@ these checks pass, not that the guard is proven correct. Runs recorded before th
 smaller check set.
 
 `npm run night -- <id> --live --night --draft` restarts a queue that dies without a person, and ends a
-verified repair as a draft pull request that the Sonar gate judges. A rebooted machine is not covered.
+verified repair as a draft pull request that the Sonar gate judges. After a machine shutdown, an operator must restart the command. [See the two recovery traces](docs/recovery-report.md).
 
 ## ▶️ Judge quick-start (< 5 min, no accounts or tokens)
 

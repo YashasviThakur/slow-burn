@@ -1,0 +1,80 @@
+{
+  "rows": [
+    {
+      "path": "fixtures/forward.js",
+      "expected": [
+        3
+      ],
+      "lines": [
+        3
+      ],
+      "messages": [
+        {
+          "ruleId": "burn/lifecycle",
+          "severity": 1,
+          "message": "Review response lifecycle before dispatch.",
+          "line": 3,
+          "column": 10,
+          "nodeType": "CallExpression",
+          "messageId": "risk",
+          "endLine": 3,
+          "endColumn": 38
+        }
+      ]
+    },
+    {
+      "path": "src/guard.js",
+      "expected": [],
+      "lines": [],
+      "messages": []
+    },
+    {
+      "path": "node_modules/fastify/lib/reply.js",
+      "expected": [
+        496
+      ],
+      "lines": [
+        496
+      ],
+      "messages": [
+        {
+          "ruleId": "burn/lifecycle",
+          "severity": 1,
+          "message": "Review response lifecycle before repeated completion subscription.",
+          "line": 496,
+          "column": 3,
+          "nodeType": "CallExpression",
+          "messageId": "risk",
+          "endLine": 508,
+          "endColumn": 5
+        }
+      ]
+    },
+    {
+      "path": "node_modules/h3/dist/index.mjs",
+      "expected": [
+        2361
+      ],
+      "lines": [
+        2361
+      ],
+      "messages": [
+        {
+          "ruleId": "burn/lifecycle",
+          "severity": 1,
+          "message": "Review response lifecycle before late close subscription.",
+          "line": 2361,
+          "column": 9,
+          "nodeType": "CallExpression",
+          "messageId": "risk",
+          "endLine": 2361,
+          "endColumn": 32
+        }
+      ]
+    }
+  ],
+  "hits": 3,
+  "flags": 3,
+  "expected": 3,
+  "precision": 1
+}

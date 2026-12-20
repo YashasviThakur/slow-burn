@@ -1,0 +1,13 @@
+{
+  "mode": "live",
+  "role": "Detective",
+  "policy": "deterministic",
+  "phase": "before",
+  "segment": 1797707925881,
+  "completed": 264,
+  "hour": 4.4,
+  "at": "2026-12-19T21:30:42.853Z",
+  "rowsSha256": "124532a5f5932f256fdcd70628377e2ee966397c2969c771ac57fc828fe6efb1",
+  "action": "escalate",
+  "reason": "complete leak signature"
+}
