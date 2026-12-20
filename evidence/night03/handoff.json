@@ -1,0 +1,21 @@
+{
+  "id": "flight",
+  "schema": 3,
+  "status": "found, not fixed",
+  "reason": "found, not fixed",
+  "line": null,
+  "revision": "fc5eb23ea5c5090efc9ee8fe8090f610ecfccece",
+  "merge": false,
+  "inputs": {
+    "meta.json": "f63d83750c89102212cf4cb4b8cb82e74b442df0b30311979dc5988a055aa1b7",
+    "packet.json": "33796166c49914568c8369f6f127d473064fafb0207edba8af52b75e5e8788c9",
+    "detective.json": "b23280aa93a9da1cedd1c778f7639d888e2944406798567a665d7bdd3809fd3c",
+    "fixer.json": "dbdfadfd2203822fbb4e3563bd0e1810535c498b49a87a3fffe7cdb0cd19286d",
+    "control.json": "0550207f30764c867a263e480dd5feeb50587a835649cdd838dedabaac741e7f",
+    "before.json": "dcc1c01b3967cadc505148fcb84d47393d8ffdc66761c1137c70428981f14d30",
+    "after.json": "da66ab35f2286541ebb1538eb4673676c8c49d4fa888e0ece2eecda59ab9d519",
+    "leakcheck.mjs": "abeeed71796c456439483d489fb26b189322e41a82ef0b842918f51872607272",
+    "leak-before.json": "3f6eba2c3b37d770658f6b3c320b169e84b35a0622d000b987cd1c4436d5f433"
+  },
+  "digest": "ee0144d5e74d87f728b4f1bddb78547e89dcb257bba1e066d7fce959914be5f9"
+}

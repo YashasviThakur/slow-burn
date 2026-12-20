@@ -1,0 +1,3 @@
+{
+  "reason": "Command failed: D:\\SlowBurnTools\\tirion\\tirion.exe --build-provider-profile chatgpt --no-memory-auto-save --deny-tool * --access manual --prompt-permission-mode fail-on-ask --max-model-requests 1 --ma"
+}

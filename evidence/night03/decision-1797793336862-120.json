@@ -1,0 +1,13 @@
+{
+  "mode": "live",
+  "role": "Detective",
+  "policy": "deterministic",
+  "phase": "control",
+  "segment": 1797793336862,
+  "completed": 120,
+  "hour": 1,
+  "at": "2026-12-20T20:02:09.867Z",
+  "rowsSha256": "2fd6900383227c0014d433de7bc2829df83bb2d03eabf47dca1bc8595407093f",
+  "action": "continue",
+  "reason": "flat control"
+}

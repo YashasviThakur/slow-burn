@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "saw": [
+    "dispatched after close",
+    "retained 1 socket(s)"
+  ]
+}
