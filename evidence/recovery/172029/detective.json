@@ -1,0 +1,51 @@
+{
+  "schema": 3,
+  "origin": "Tirion",
+  "hypothesis": "dispatch",
+  "confidence": "high",
+  "decision": "repair",
+  "supporting": [
+    "dispatches after client close in original: 256",
+    "busy-slot growth in original: slope 1.00, R² 1.00"
+  ],
+  "contradicting": [
+    "capacity: control arm flat",
+    "upstream: direct upstream probes healthy",
+    "none: dispatches after client close in original: 256",
+    "none: busy-slot growth in original: slope 1.00, R² 1.00"
+  ],
+  "alternatives": [
+    "capacity",
+    "upstream",
+    "none",
+    "unknown"
+  ],
+  "consistent": [
+    "dispatch"
+  ],
+  "facts": [
+    "direct upstream probes healthy",
+    "control arm flat",
+    "dispatches after client close in original: 256",
+    "busy-slot growth in original: slope 1.00, R² 1.00",
+    "normal-request failures in original: 35"
+  ],
+  "model": {
+    "leading": "dispatch",
+    "ranking": [
+      "dispatch",
+      "unknown",
+      "capacity",
+      "upstream",
+      "none"
+    ],
+    "confidence": "high",
+    "evidence": [
+      "Original busy count rose from 1 to 256 and remained at 256; queue then rose to 35.",
+      "Original recorded 256 late and 35 normal errors; control recorded zero of each.",
+      "Control busy and queue measurements remained at zero under the same traffic schedule.",
+      "Direct upstream health was true in both arms."
+    ],
+    "agreed": true
+  }
+}

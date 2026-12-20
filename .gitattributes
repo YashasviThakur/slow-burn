@@ -5,3 +5,4 @@ package-lock.json text eol=lf
 evidence/shift01/** -text
 evidence/night01/** -text
 evidence/keep-alive/** text eol=lf
+evidence/recovery/** -text

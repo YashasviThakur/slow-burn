@@ -1,0 +1,5 @@
+{
+  "text": "{\"line\":3,\"guard\":\"if (res.destroyed || res.writableEnded || res.closed) return;\",\"case\":{\"req\":{\"complete\":true,\"destroyed\":false,\"readableAborted\":false},\"res\":{\"destroyed\":true,\"writableEnded\":false,\"closed\":true,\"headersSent\":false},\"forward\":false},\"rationale\":\"Skip dispatch when the response is destroyed, closed, or already ended. Request completion and sent headers alone do not mean the client cannot receive a response. The unguarded function dispatches the regression case; the guard returns first.\",\"evidence\":[\"The original arm recorded 256 dispatches after client close and busy-slot growth of slope 1.00.\",\"The control arm recorded no late dispatches or busy-slot growth.\"],\"confidence\":\"medium\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 5476
+}

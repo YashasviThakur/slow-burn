@@ -1,0 +1,34 @@
+[
+  {
+    "phase": "control",
+    "segment": 1797700046638,
+    "file": "control-1797700046638.jsonl",
+    "status": "complete",
+    "at": "2026-12-19T19:19:23.189Z",
+    "rows": 264
+  },
+  {
+    "phase": "before",
+    "segment": 1797707963248,
+    "file": "before-1797707963248.jsonl",
+    "status": "complete",
+    "at": "2026-12-19T21:31:20.081Z",
+    "rows": 264
+  },
+  {
+    "phase": "after",
+    "segment": 1797715902249,
+    "file": "after-1797715902249.jsonl",
+    "status": "interrupted",
+    "at": "2026-12-19T21:31:42.263Z",
+    "rows": 0
+  },
+  {
+    "phase": "after",
+    "segment": 1797765496717,
+    "file": "after-1797765496717.jsonl",
+    "status": "complete",
+    "at": "2026-12-20T13:30:12.526Z",
+    "rows": 264
+  }
+]
