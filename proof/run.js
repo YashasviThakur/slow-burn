@@ -7,7 +7,7 @@ import {setTimeout as sleep} from 'node:timers/promises';
 import {environment,store,hash,plan,lock,readOrQuarantine} from './store.js';
 import {scout} from './scout.js';
 import {measure} from './measure.js';
-import {packet,investigate,propose,patch,samples} from './fix.js';
+import {packet,investigate,propose,patch} from './fix.js';
 import {draft} from './draft.js';
 import {exportRun} from './export.js';
 import {render} from './report.js';
