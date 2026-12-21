@@ -48,10 +48,20 @@ is a recovery drill.
 - A queue in a separate run, killed mid-run, restarted by itself and finished both targets; the h3 repair opened
   [PR 25](https://github.com/YashasviThakur/slow-burn/pull/25), which passed the gate; a person merged it later.
 
+## Newest live proofs
+
+| Newest proof | What ran | Result | Limit |
+| --- | --- | --- | --- |
+| [night04](../evidence/night04/) | 256-slot soak; the coordinator was killed during a live Fixer call | Resumed without sending that call again. A second call proposed the guard, it passed verification, and the guarded arm held 0 busy and 0 timed out | The first reply was lost. Same lab keep-alive setting |
+| [Second Sonar loop](../evidence/runner-import/) | Sonar reported an unused import; Tirion, tools disabled, proposed deleting it; Omega promoted it | The issue closed as fixed. The gate passed before and after | A lint finding, not the leak. The gate did not change state |
+| [Second target](../evidence/dictionary-crew/) | `fast-deep-equal` 3.1.3 threw on two equal null-prototype dictionaries; the same crew with two tools-disabled Tirion calls | 5 exceptions before; 13 of 13 cases pass after, in a scratch copy | Listed cases only. No upstream PR, installed package unchanged |
+
 ## Limits
 
 - The h3 bug is our own reproduction on a small fixture, not a reported upstream bug. It uses a short measurement.
 - The fix space is deliberately narrow: one guard line.
+- The second target (`fast-deep-equal`) covers its listed cases in a scratch copy. Nothing was sent upstream, and it does not show the crew works on bugs in general.
+- night04's first Fixer reply was lost when the process was killed; the guard came from the second call.
 - A shutdown requires an operator to restart the command. The [recovery report](recovery-report.md) shows the interrupted segments and fresh pools.
 - The SonarQube loop needs a token to read findings unattended, and edits JavaScript only.
 - The SB001 live loop ran separately from night01: the leak finding was imported into a separate SonarQube Cloud CI project and read back as one open SB001 on line 3 of the frozen fixture; Tirion, tools disabled, proposed adding `res.closed`, Omega verified the candidate, and both the automatic gate on main and the separate import gate passed at `bbfe3af3`. The frozen fixture stays unchanged and SB001 stays open. The prompt disclosed the guard the example already had, so this is live-loop proof, not blind discovery ([evidence](../evidence/sb001-bbfe3af3/), [how the projects differ](sonar-import.md)). The gate judges committed code; it is not itself leak evidence.

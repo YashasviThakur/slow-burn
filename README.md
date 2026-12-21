@@ -42,6 +42,12 @@ default the 256-slot preflight filled only 19 slots ([sensitivity](docs/keep-ali
 **Pull the plug yourself.** `git clone` this repository (not the ZIP), install Node 24 or newer, then run
 `npm ci --ignore-scripts` and `npm run judge`. No API keys.
 
+| Newest proof | What ran | Result | Limit |
+| --- | --- | --- | --- |
+| [night04](evidence/night04/) | 256-slot soak; the coordinator was killed during a live Fixer call | Resumed without sending that call again. A second call proposed the guard, it passed verification, and the guarded arm held 0 busy and 0 timed out | The first reply was lost. Same lab keep-alive setting |
+| [Second Sonar loop](evidence/runner-import/) | Sonar reported an unused import; Tirion, tools disabled, proposed deleting it; Omega promoted it | The issue closed as fixed. The gate passed before and after | A lint finding, not the leak. The gate did not change state |
+| [Second target](evidence/dictionary-crew/) | `fast-deep-equal` 3.1.3 threw on two equal null-prototype dictionaries; the same crew with two tools-disabled Tirion calls | 5 exceptions before; 13 of 13 cases pass after, in a scratch copy | Listed cases only. No upstream PR, installed package unchanged |
+
 ## 🔁 From finding to merged fix
 
 Two real runs, each shown only as far as it went.
@@ -60,7 +66,7 @@ flowchart LR
 
 [PR #23](https://github.com/YashasviThakur/slow-burn/pull/23) had no Omega step. In [SB001](evidence/sb001-bbfe3af3/) the prompt disclosed the guard, so it is not a blind discovery. No new PR was opened, the fixture is unchanged and the finding stays open.
 
-In [night04](evidence/night04/) the coordinator was killed during a live Fixer call. It resumed without sending that call again, a second call proposed the guard, and the guarded arm held no sockets. The first reply was lost.
+The newest proofs are in the table near the top of this page.
 
 ## 📉 The proof, up front
 
@@ -284,7 +290,7 @@ evidence folder. Review it, then commit. For any other run:
   256-slot, 30 s-cycle night profile is the same protocol at real scale —
   the 256-slot night is shown separately above (`night01`); the four-slot endurance run in
   [`evidence/shift01/`](evidence/shift01/) is not that experiment. We will not label the mini run as the night.
-- **A later live run stopped at the Fixer.** `night03` measured the control and the leak over 264 cycles each, then the Fixer got no model reply because the provider usage limit was reached. Result `found, not fixed`; no after arm and no supervised kill. Details and hashes: [`evidence/night03/`](evidence/night03/).
+- **A later live run stopped at the Fixer.** `night03` measured the control and the leak over 264 cycles each, then the Fixer got no model reply because the provider usage limit was reached. Result `found, not fixed`; no after arm and no supervised kill. Details and hashes: [`evidence/night03/`](evidence/night03/). [`night04`](evidence/night04/) later completed the kill, resume and verified guard.
 - **Assumptions that matter.** The local upstream keeps idle connections
   open (60 s mini / 3 h night); stock keepalive can release slots before
   saturation. See the [two-seed keep-alive comparison](docs/keep-alive.md). A 450 ms client deadline bounds the claim — a bounded timeout
@@ -324,12 +330,12 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 59, plus 3 by session |
+| Claude Code | at least 62, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **124** |
+| **Total** | **127** |
 
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
