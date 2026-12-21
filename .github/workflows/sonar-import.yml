@@ -57,6 +57,7 @@ jobs:
             --test-reporter=lcov --test-reporter-destination="$RUNNER_TEMP/coverage.info" --test
           npm install --no-save --ignore-scripts @sonar/scan@5.1.0
           npm run proof -- sonar-ci
+          node proof/runner-lint.js
 
       # The official npm scanner at a fixed version, installed above without install scripts,
       # so no third-party action or on-demand download runs with the token.
