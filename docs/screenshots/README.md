@@ -1,6 +1,6 @@
 # Screenshots — not captured (tooling unavailable)
 
-Attempted 17 Dec 2026 in the build environment:
+Attempted in the build environment:
 
 - `chromium` / `google-chrome` / `playwright`: not installed; Python
   Playwright module absent.

@@ -31,7 +31,8 @@ client deadline — all 35 in the final 2 minutes of that arm, after 130 minutes
 errors. That 130 minutes is design-set, not a natural failure time (see below). Queue peak 35
 is a separate count, never added to the 35 timed out. The same cancellations with the
 one-line guard Tirion proposed produced zero timed out. The healthy control stayed flat, and a human decides
-whether to merge. [Inspect the raw traces and the exact guard yourself](docs/evidence-inspectability.md).
+whether to merge. This is a lab setting: the upstream keep-alive is held at 3 hours. With Node's stock 5 s
+default the 256-slot preflight filled only 19 slots ([sensitivity](docs/keep-alive.md)). [Inspect the raw traces and the exact guard yourself](docs/evidence-inspectability.md).
 
 **[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered from the unchanged run;
 [original](evidence/night01-Morning-Report.pdf)) · **[Overnight log](evidence/night01/trace.jsonl)**
@@ -323,12 +324,12 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 58, plus 3 by session |
+| Claude Code | at least 59, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **123** |
+| **Total** | **124** |
 
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 

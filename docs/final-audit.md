@@ -1,10 +1,10 @@
-# Final audit and submission checklist (19 Dec 2026)
+# Final audit and submission checklist (historical snapshot)
 
 State of `main` `9a45d1d` before the freeze pull request. The 18 Dec audit this replaces is in git history.
 
 > Historical snapshot: statements below describe that state. In particular, the separate Sonar import described as never run has since run in a separate CI project; current scope is in [sonar-import.md](sonar-import.md) and the SB001 evidence linked from the README.
 
-## Checked on 19 Dec
+## Checked at that snapshot
 - Repository is public and opens signed out.
 - SonarQube Cloud main quality gate: **OK** on `9a45d1d`, read signed out from the public API.
 - CI on `9a45d1d`: tests on Windows and Ubuntu (Node 24 and 26.2.0) and SonarCloud passed.
@@ -23,7 +23,7 @@ State of `main` `9a45d1d` before the freeze pull request. The 18 Dec audit this 
 4. **Narrow fix space.** One response-lifecycle predicate for a known upstream bug (httpxy #199), plus our
    own h3 reproduction, which is not an upstream report.
 5. **One machine for the live nights.** Linux runs the tests, not the live night.
-6. **CI has flaked.** Windows timing tests failed on 18 Dec and passed on re-run.
+6. **CI has flaked.** Windows timing tests failed once and passed on re-run.
 7. **No outside users or reviewers yet.**
 
 ## Checklist
@@ -34,4 +34,4 @@ State of `main` `9a45d1d` before the freeze pull request. The 18 Dec audit this 
 - [ ] After the freeze pull request merges: gate and CI green on that exact commit, screenshot taken
 - [ ] No further commits to `main` after that check
 - [ ] Feedback form on the WeMakeDevs project page (owner)
-- [ ] Submit by 23 Dec 20:00 IST (owner; hard deadline 23:59)
+- [ ] Submit before the deadline (owner)
