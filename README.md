@@ -312,13 +312,24 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
 
-- 🛠️ **Tirion** built parts of this project and works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`. The snapshot at `8cc73c1` credits Tirion with five commits and lists one mixed contribution separately.
+- 🛠️ **Tirion** built parts of this project and works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`. The recount below credits Tirion with 14 commits and lists two mixed contributions separately.
 - 🤖 **Claude Code** implemented most of the changes in that snapshot, including the frozen regression baseline, the three-arm proof, the 256-slot preflight, the Omega crew, the SonarQube import workflow and the Morning Report rework.
 - 🧑‍💻 **OpenAI Codex** built the initial scaffold, integrated the proof in PR #15 and implemented SB001 and night03 in PR #35. The owner attributes the first 13 commits to Codex. Git metadata leaves them unattributed.
 - 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
-- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — commit-count table for main (Recount at `8cc73c1`: 138 commits on main, 44 of them merges, 94 non-merge. By the record: Tirion 5, Claude Code at least 51 (plus 3 later commits made in Claude Code sessions that the git record does not show), Codex 18, Muse 3, mixed Tirion and Codex 1, unattributed 13. The parts sum to 94.), verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
+- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
+
+| Attribution, by the record (non-merge commits) | Commits |
+| --- | ---: |
+| Tirion | 14 |
+| Claude Code | at least 57, plus 3 by session |
+| Codex | 19 |
+| Muse | 3 |
+| Mixed Tirion and Codex | 2 |
+| Unattributed | 24 |
+| **Total** | **122** |
+
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
 ## 📍 Status (after night01)
