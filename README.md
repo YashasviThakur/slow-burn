@@ -191,7 +191,7 @@ The [live prompt](evidence/sb001-bbfe3af3/prompt.txt) showed Tirion that guard.
 Tirion returned the same three checks for the fixture in one tools-disabled call.
 
 ```js
-if (res.destroyed || res.writableEnded || res.closed) return;
+if (res.destroyed || res.closed || res.writableEnded) return;
 ```
 
 The frozen regression and Tirion’s case both failed on the original and passed on the candidate.

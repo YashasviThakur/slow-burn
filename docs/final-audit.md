@@ -2,6 +2,8 @@
 
 State of `main` `9a45d1d` before the freeze pull request. The 18 Dec audit this replaces is in git history.
 
+> Historical snapshot: statements below describe that state. In particular, the separate Sonar import described as never run has since run in a separate CI project; current scope is in [sonar-import.md](sonar-import.md) and the SB001 evidence linked from the README.
+
 ## Checked on 19 Dec
 - Repository is public and opens signed out.
 - SonarQube Cloud main quality gate: **OK** on `9a45d1d`, read signed out from the public API.

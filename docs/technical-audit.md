@@ -1,6 +1,6 @@
 # Technical audit (December 17, 2026)
 
-> Dated snapshot of c0b40c0. Current state (18 Dec, main 4dc6715) is in [final-audit.md](final-audit.md); the Open items below that name a live Tirion run were since exercised (live rehearsal, per the owner's handoff), the Sonar import is still not run.
+> Dated snapshot of c0b40c0. Current state (18 Dec, main 4dc6715) is in [final-audit.md](final-audit.md); the Open items below that name a live Tirion run were since exercised (live rehearsal, per the owner's handoff), the Sonar import had still not run at that state; it has since run in a separate CI project, with current scope in [sonar-import.md](sonar-import.md).
 
 Scope: `main` at c0b40c0 (PRs 1 to 12 merged), its source, tests, evidence and docs, read again
 from scratch for the Best Use of Both Tools track (Tirion, SonarQube Cloud, Future AGI Omega).

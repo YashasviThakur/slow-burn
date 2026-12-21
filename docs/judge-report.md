@@ -54,7 +54,6 @@ is a recovery drill.
 - The fix space is deliberately narrow: one guard line.
 - A shutdown requires an operator to restart the command. The [recovery report](recovery-report.md) shows the interrupted segments and fresh pools.
 - The SonarQube loop needs a token to read findings unattended, and edits JavaScript only.
-- The SB001 import has never run, and Sonar never received the leak finding; the gate judges
-  committed code, it is not leak evidence.
+- The SB001 live loop ran separately from night01: the leak finding was imported into a separate SonarQube Cloud CI project and read back as one open SB001 on line 3 of the frozen fixture; Tirion, tools disabled, proposed adding `res.closed`, Omega verified the candidate, and both the automatic gate on main and the separate import gate passed at `bbfe3af3`. The frozen fixture stays unchanged and SB001 stays open. The prompt disclosed the guard the example already had, so this is live-loop proof, not blind discovery ([evidence](../evidence/sb001-bbfe3af3/), [how the projects differ](sonar-import.md)). The gate judges committed code; it is not itself leak evidence.
 
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
