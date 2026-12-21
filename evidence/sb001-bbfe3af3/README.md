@@ -1,6 +1,6 @@
 # SB001 live loop at `bbfe3af3`
 
-On 21 December 2026, Slow Burn retrieved an existing SB001 finding from SonarQube Cloud and sent it to Tirion. Omega promoted the proposed guard in an isolated workspace. **No new draft was needed.** The [example](example.txt) already contained that guard, and the [frozen fixture](fixture.txt) intentionally keeps the faulty dispatch.
+Slow Burn retrieved an existing SB001 finding from SonarQube Cloud and sent it to Tirion. Omega promoted the proposed guard in an isolated workspace. **No new draft was needed.** The [example](example.txt) already contained that guard, and the [frozen fixture](fixture.txt) intentionally keeps the faulty dispatch.
 
 ## Follow the evidence
 
