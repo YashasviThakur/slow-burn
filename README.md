@@ -323,12 +323,12 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 57, plus 3 by session |
+| Claude Code | at least 58, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **122** |
+| **Total** | **123** |
 
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 

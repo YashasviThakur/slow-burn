@@ -1,0 +1,44 @@
+2026-12-21T11:45:12.759Z night03 live
+2026-12-21T11:45:12.771Z omega start
+2026-12-21T11:45:12.839Z scout start
+2026-12-21T11:45:13.221Z scout complete
+2026-12-21T11:45:13.261Z control start
+2026-12-21T11:45:13.614Z control new segment 1797853513265
+2026-12-21T12:45:06.930Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"control","segment":1797853513265,"completed":120,"hour":1,"at":"2026-12-21T12:45:06.919Z","rowsSha256":"f6d12382166f219719c1aef84f9215183fd43bfe67b71e5d3cf6779655de0d1d","action":"continue","reason":"flat control"}
+2026-12-21T13:45:08.574Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"control","segment":1797853513265,"completed":240,"hour":2,"at":"2026-12-21T13:45:08.558Z","rowsSha256":"b1681c3253e6362fc513c3cb05187e1e9f7a20e2d4c445bfc3eaf73016a4ee0f","action":"continue","reason":"flat control"}
+2026-12-21T13:57:09.999Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"control","segment":1797853513265,"completed":264,"hour":2.2,"at":"2026-12-21T13:57:09.987Z","rowsSha256":"a490fb47a1173a770c65208c9f660fa3448630b3ad190df1fcd315bfeb0b7d4c","action":"continue","reason":"flat control"}
+2026-12-21T13:57:10.004Z control {"slope":0,"r2":0,"leak":false,"flat":true,"upstream":true,"matched":true}
+2026-12-21T13:57:10.020Z control complete
+2026-12-21T13:57:10.053Z before start
+2026-12-21T13:57:10.372Z before new segment 1797861430055
+2026-12-21T14:45:02.922Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"before","segment":1797861430055,"completed":96,"hour":3,"at":"2026-12-21T14:45:02.908Z","rowsSha256":"15dae3414a49ad6dd878cb5ae951d0398966cc896938a449d924d33e349e78ad","action":"continue","reason":"growth, awaiting saturation"}
+2026-12-21T15:45:04.827Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"before","segment":1797861430055,"completed":216,"hour":4,"at":"2026-12-21T15:45:04.811Z","rowsSha256":"87430e01375ef42bcbab96766eaa96c331a2d793adbab6d2890277a08549ae17","action":"continue","reason":"growth, awaiting saturation"}
+2026-12-21T16:09:07.088Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"before","segment":1797861430055,"completed":264,"hour":4.4,"at":"2026-12-21T16:09:07.072Z","rowsSha256":"a332392a61695d26724c5a85c39a657db10d2a82d8998693a63f53f59cc836d6","action":"escalate","reason":"complete leak signature"}
+2026-12-21T16:09:07.094Z before {"slope":1,"r2":1,"leak":true,"flat":false,"upstream":true,"matched":true} unsettled [{"i":5,"warmup":false,"errors":0,"busy":1,"queued":0,"peak":0,"failures":{}},{"i":6,"warmup":false,"errors":0,"busy":2,"queued":0,"peak":0,"failures":{}},{"i":7,"warmup":false,"errors":0,"busy":3,"queued":0,"peak":0,"failures":{}},{"i":8,"warmup":false,"errors":0,"busy":4,"queued":0,"peak":0,"failures":{}},{"i":9,"warmup":false,"errors":0,"busy":5,"queued":0,"peak":0,"failures":{}}]
+2026-12-21T16:09:07.129Z before complete
+2026-12-21T16:09:07.164Z detective start
+2026-12-21T16:09:07.368Z detective Tirion launch reserved
+2026-12-21T16:09:19.313Z detective validated output
+2026-12-21T16:09:19.624Z detective complete
+2026-12-21T16:09:19.658Z fixer start
+2026-12-21T16:09:20.119Z leaktest fails on the original code: dispatched after close, retained 1 socket(s)
+2026-12-21T16:09:20.183Z try1 Tirion launch reserved
+2026-12-21T16:09:42.233Z lock took over a stale lock from pid 20748
+2026-12-21T16:09:42.240Z night03 live
+2026-12-21T16:09:42.252Z omega resume
+2026-12-21T16:09:42.300Z fixer start
+2026-12-21T16:09:42.577Z try2 Tirion launch reserved
+2026-12-21T16:09:57.321Z try2 validated output
+2026-12-21T16:09:57.576Z fixer candidate staged
+2026-12-21T16:10:00.218Z leaktest passes on the candidate
+2026-12-21T16:10:00.222Z fixer complete
+2026-12-21T16:10:00.254Z after start
+2026-12-21T16:10:00.548Z after new segment 1797869400260
+2026-12-21T16:45:52.851Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"after","segment":1797869400260,"completed":72,"hour":5,"at":"2026-12-21T16:45:52.836Z","rowsSha256":"1deec48e06ed432e42ba56cc97b6e12273a89752bca61ee10b1d0bdbcc49daa3","action":"continue","reason":"flat after"}
+2026-12-21T17:45:54.601Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"after","segment":1797869400260,"completed":192,"hour":6,"at":"2026-12-21T17:45:54.588Z","rowsSha256":"b82933bf3c158f5c7d4690fc9adf3fbcd8bd75af9f9bb1bf53af8f6d885c33ee","action":"continue","reason":"flat after"}
+2026-12-21T18:21:56.789Z detective {"mode":"live","role":"Detective","policy":"deterministic","phase":"after","segment":1797869400260,"completed":264,"hour":6.6,"at":"2026-12-21T18:21:56.771Z","rowsSha256":"fce55e08ffc4f185a799d31674e8397814ec2c820c703511f1a78cb667713cc5","action":"stop","reason":"comparison complete"}
+2026-12-21T18:21:56.795Z after {"slope":0,"r2":0,"leak":false,"flat":true,"upstream":true,"matched":true}
+2026-12-21T18:21:56.811Z after complete
+2026-12-21T18:21:56.845Z handoff start
+2026-12-21T18:21:56.925Z handoff complete
+human review <local path>
