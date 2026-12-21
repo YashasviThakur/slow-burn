@@ -1,0 +1,17 @@
+{
+  "member": "verifier",
+  "status": "stopped",
+  "endReason": "main returned",
+  "receipts": [
+    {
+      "id": "gtr_6dfc9e99-30eb-4e27-bb7e-905c8eccf737",
+      "status": "passed"
+    }
+  ],
+  "promotions": [
+    "promote"
+  ],
+  "artifacts": [
+    "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+  ]
+}

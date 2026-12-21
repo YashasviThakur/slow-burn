@@ -1,0 +1,74 @@
+{
+  "schema": 3,
+  "source": "if (res.destroyed || res.writableEnded || res.closed) return;",
+  "line": 3,
+  "checks": [
+    {
+      "id": "frozen-regression",
+      "oldPass": false,
+      "newPass": true
+    },
+    {
+      "id": "fixer-case",
+      "caseOld": false,
+      "caseNew": true
+    }
+  ],
+  "lifecycle": {
+    "passed": true,
+    "total": 8,
+    "visibleFailed": 0,
+    "heldoutFailed": 0,
+    "results": [
+      {
+        "id": "visible-abort",
+        "visible": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "visible-normal",
+        "visible": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-post-abort",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-slow-body",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-slow-upstream",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-keepalive-reuse",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-read-earlier",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-ended-earlier",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "passed": true
+}

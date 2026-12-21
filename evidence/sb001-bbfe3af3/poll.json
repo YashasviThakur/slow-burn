@@ -1,0 +1,14 @@
+{
+  "project": "yashasvithakur_slow-burn-ci",
+  "sonarBranch": "master",
+  "revision": "bbfe3af33f45c095e821931e1d53f3757cbfa8e4",
+  "branch": "main",
+  "fixtureHash": "55b990e333900a429b0c9bfa89c9a2213de5c58494fd84c1154959f15243d0fb",
+  "branches": [
+    "76d987adee1867d4fa166097c7fb6fccf7e2b7e9165c646291c613ac8a9b61d6",
+    "76d987adee1867d4fa166097c7fb6fccf7e2b7e9165c646291c613ac8a9b61d6"
+  ],
+  "pages": [
+    "7c3e866a8f81e10b02873377b1ea6079b6a54ec2d9c893384412f2a9f98920dc"
+  ]
+}
