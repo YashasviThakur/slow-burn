@@ -18,9 +18,33 @@ parts and runs the live diagnosis/fix steps. Where the record is thin, this
 page says so instead of filling the gap.
 
 The owner reports that the Night Shift organisers accepted this build
-method on 21 December 2026. That is the owner's statement, recorded here as such.
+method. That is the owner's statement, recorded here as such.
 
-## Current count at `8cc73c1`
+## Current recount
+
+Counted through the commit that added this section (`git rev-list --count --no-merges`).
+
+| Attribution, by the record (non-merge commits) | Commits |
+| --- | ---: |
+| Tirion | 14 |
+| Claude Code | at least 57, plus 3 by session |
+| Codex | 19 |
+| Muse | 3 |
+| Mixed Tirion and Codex | 2 |
+| Unattributed | 24 |
+| **Total** | **122** |
+
+The 94 commits at `8cc73c1` keep the placement below. The 28 after it:
+
+| Attribution | Commits | Basis |
+| --- | ---: | --- |
+| Tirion | 9 | `e2d51e2`, `60802aa`, `9c9cf4f`, `0c8373f`, `8559531`, `fc52fc1`, `53092a3` (PR #47), `9018b82` (PR #48), `eb7494e` (PR #59); each has a `Tirion-Session` trailer. PR #47 says Codex coordinated the runs and checked the outputs |
+| Codex | 1 | `4110e36` (PR #61); the body says Codex produced it |
+| Claude Code | 6 | `02f9cf1` (co-author trailer); `72a78f9` (PR #56), `e905ece` and `52dec8d` (PR #58), `f192f64` (PR #60) and this recount (PR bodies) |
+| Mixed Tirion and Codex | 1 | `a879503` (PR #57); the message names both |
+| Unattributed | 11 | `6925f16`, `b8d4557`, `b7b2879`, `cd671b1`, `fbd0b6c`, `94b8a1a`, `fc62fec`, `96c493c`, `494bdf7`, `9b5b5f2`, `51145f7`; no tool named for the commit |
+
+## Count at `8cc73c1`
 
 Totals at `8cc73c1`, non-merge only: **Tirion 5, Claude Code at least 51 plus 3 by session, Codex 18, Muse 3, mixed Tirion and Codex 1, unattributed 13** (94). The table below shows how the 15 commits after `d6a2964` were placed; the 79 before it are in the history section.
 
@@ -87,9 +111,8 @@ states it "reviewed the repo and made the pull requests from #2 onward". Corrobo
 Tirion built parts of Slow Burn — the guard tests, the example guard, the h3
 repair and reproduction fix, the report-heading fix, and the PR #23 Sonar fix —
 and Tirion runs the live diagnosis and fix steps inside the crew. Claude Code
-implemented the majority of commits on main (at least 51 plus 3 by session of
-94 non-merge commits at `8cc73c1`, with Tirion 5, Codex 18, Muse 3, mixed Tirion
-and Codex 1 and unattributed 13; the earlier counts are in the history section), Codex built the whole first
+implemented the largest share of commits on main (at least 57 plus 3 by session of
+122 non-merge commits in the current recount; the table is at the top), Codex built the whole first
 build / initial scaffold (including 13 owner-attributed, git-unattributed
 commits) and later integration/SB001 work, and Muse did presentation and
 reporting work (3 counted commits, PR #13). That was the plain position put to the organisers; this page
