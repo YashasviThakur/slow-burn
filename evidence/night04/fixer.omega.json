@@ -1,0 +1,21 @@
+{
+  "schema": 3,
+  "member": "fixer",
+  "label": "fixer",
+  "workItemId": "night-shift-work-3",
+  "processId": "agent_process_fcbaf408-890a-4050-9225-780a1970a27d",
+  "status": "failed",
+  "endReason": "main threw: Interrupted call already charged",
+  "spend": {
+    "costUsd": 0,
+    "tokens": 0,
+    "wallMs": 0,
+    "sandboxCpuMs": 0,
+    "sandboxStorageBytes": 0,
+    "realtimeMinutes": 0
+  },
+  "receipts": [],
+  "promotions": [],
+  "artifacts": [],
+  "error": "Interrupted call already charged"
+}
