@@ -181,6 +181,11 @@ Codex supplied the copy, checked the links, rendered the page and placed
 the same page in the demo for ten seconds. Audio and all other scenes are
 unchanged. The report summarizes night01. The fixture remains frozen.
 
+Later, a Claude Code session changed one colour in that PDF: the Original arm's
+256/256 busy slots now shows in amber, like its 35 queued and 35 timed out,
+instead of green. Only that colour operator changed; text, numbers and links
+are as rendered. The demo still shows the earlier colour.
+
 ## History: earlier counts
 
 These counts at `d6a2964` came before the current count above and are kept for the record.
