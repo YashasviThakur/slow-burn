@@ -1,0 +1,6 @@
+{
+  "session": "sess_5a4790fbb454778d",
+  "text": "{\"hypothesis\":\"Null-prototype dictionaries lack an inherited valueOf, so undefined differs from Object.prototype.valueOf and the comparison attempts to call undefined before checking their keys.\",\"decision\":\"repair\",\"confidence\":\"high\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 1931
+}

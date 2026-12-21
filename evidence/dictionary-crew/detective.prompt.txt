@@ -1,0 +1,7 @@
+Detective. Diagnose this equality failure. Compare two distinct dictionaries with equal keys and values. Both were made with Object.create(null). {"file":"node_modules/fast-deep-equal/index.js","sha256":"eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215","version":"3.1.3","ordinary":true,"dictionary":"a.valueOf is not a function"}
+    if (a.constructor === RegExp) return a.source === b.source && a.flags === b.flags;
+    if (a.valueOf !== Object.prototype.valueOf) return a.valueOf() === b.valueOf();
+    if (a.toString !== Object.prototype.toString) return a.toString() === b.toString();
+
+    keys = Object.keys(a);
+No tools. Only JSON {"hypothesis":"one sentence","decision":"repair or abstain","confidence":"high or low"}.

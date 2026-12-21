@@ -1,0 +1,201 @@
+{
+  "passed": true,
+  "report": {
+    "before": {
+      "sha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215",
+      "results": [
+        {
+          "name": "plain",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "empty",
+          "expected": true,
+          "error": "a.valueOf is not a function",
+          "ok": false
+        },
+        {
+          "name": "equal",
+          "expected": true,
+          "error": "a.valueOf is not a function",
+          "ok": false
+        },
+        {
+          "name": "different",
+          "expected": false,
+          "error": "a.valueOf is not a function",
+          "ok": false
+        },
+        {
+          "name": "keys",
+          "expected": false,
+          "error": "a.valueOf is not a function",
+          "ok": false
+        },
+        {
+          "name": "nested",
+          "expected": true,
+          "error": "a.valueOf is not a function",
+          "ok": false
+        },
+        {
+          "name": "mixed",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "regexp",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "date",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "number",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "boxed",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "array",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "method",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        }
+      ]
+    },
+    "after": {
+      "sha256": "d4986096addedea1f95ef0bb177739efd0bb41aae33a826a4c8a7188e5e983f9",
+      "results": [
+        {
+          "name": "plain",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "empty",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "equal",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "different",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "keys",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "nested",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "mixed",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "regexp",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "date",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "number",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        {
+          "name": "boxed",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "array",
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        {
+          "name": "method",
+          "expected": true,
+          "actual": true,
+          "ok": true
+        }
+      ]
+    },
+    "passed": true
+  },
+  "receipt": {
+    "schema": 3,
+    "member": "verifier",
+    "label": "verifier",
+    "workItemId": "night-shift-work-3",
+    "status": "stopped",
+    "endReason": "main returned",
+    "spend": {
+      "costUsd": 0,
+      "tokens": 0,
+      "wallMs": 0,
+      "sandboxCpuMs": 0,
+      "sandboxStorageBytes": 0,
+      "realtimeMinutes": 0
+    },
+    "receipts": [
+      {
+        "id": "gtr_b9cd3b1c-0810-4f15-ad6c-cd79ec844dbf",
+        "status": "passed"
+      }
+    ],
+    "promotions": [
+      "promote"
+    ],
+    "artifacts": [
+      "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+    ],
+    "error": null
+  }
+}

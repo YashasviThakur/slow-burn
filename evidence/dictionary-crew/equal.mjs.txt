@@ -1,0 +1,33 @@
+import {readFileSync as read} from 'node:fs';
+import {createRequire} from 'node:module';
+import {live} from './live.mjs';
+import {hash} from '../proof/store.js';
+const file='node_modules/fast-deep-equal/index.js',source=read(file,'utf8');
+const equal=createRequire(import.meta.url)('fast-deep-equal');
+const packet={file,sha256:hash(source),version:JSON.parse(read('package-lock.json')).packages['node_modules/fast-deep-equal'].version};
+for(const [label,obj] of [['ordinary',()=>({x:1})],['dictionary',()=>Object.assign(Object.create(null),{x:1})]]){
+ try{packet[label]=equal(obj(),obj())}catch(e){packet[label]=e.message}
+}
+if(packet.ordinary!==true||typeof packet.dictionary!=='string')throw Error('Missing contrast');
+const lines=source.split('\n'),start=lines.findIndex(x=>x.includes('if (a.valueOf'));
+const excerpt=lines.slice(start-1,start+4).join('\n');
+const context='Compare two distinct dictionaries with equal keys and values. Both were made with Object.create(null). '+JSON.stringify(packet)+'\n'+excerpt;
+await live(process.argv[2],packet,
+ ask=>ask('Detective. Diagnose this equality failure. '+context+'\nNo tools. Only JSON {"hypothesis":"one sentence","decision":"repair or abstain","confidence":"high or low"}.',text=>{
+ const d=JSON.parse(text);
+ if(typeof d.hypothesis!=='string'||!['repair','abstain'].includes(d.decision))throw Error('Bad diagnosis');
+ return {...d,origin:'Tirion'};
+ }),
+ d=>'Fixer. '+context+'\nDiagnosis: '+d.hypothesis+'\nReplace only the valueOf and toString lines. Keep each original if and return, prefix each condition with a typeof function check for that method on a. Keep four-space indentation. No tools. Only JSON {"lines":["...","..."]} or {"abstain":true}.',
+ text=>{
+ const p=JSON.parse(text);
+ if(p.abstain)return {};
+ if(p.lines?.length!==2)throw Error('Expected two lines');
+ for(const [i,key] of ['valueOf','toString'].entries()){
+ const compact=p.lines[i].replaceAll('"',"'").replaceAll(' ','');
+ const expected=lines[start+i].replace('if (','if (typeof a.'+key+" === 'function' && ").replaceAll(' ','');
+ if(compact!==expected)throw Error('Outside guard grammar');
+ }
+ return {source:p.lines.join('\n')};
+ },f=>lines.toSpliced(start,2,f.source).join('\n'),
+ {'check.mjs':read('runs/equal-check.mjs'),'original.txt':source});

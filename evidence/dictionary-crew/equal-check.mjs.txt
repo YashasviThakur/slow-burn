@@ -1,0 +1,35 @@
+import {readFileSync as read,writeFileSync as write} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+const dict=x=>Object.assign(Object.create(null),x);
+const cases=[
+ ['plain',{x:1},{x:1},true],
+ ['empty',dict({}),dict({}),true],
+ ['equal',dict({x:1}),dict({x:1}),true],
+ ['different',dict({x:1}),dict({x:2}),false],
+ ['keys',dict({x:1}),dict({y:1}),false],
+ ['nested',[dict({x:[1]})],[dict({x:[1]})],true],
+ ['mixed',dict({}),{},false],
+ ['regexp',/abc/i,/abc/,false],
+ ['date',new Date(1),new Date(2),false],
+ ['number',NaN,NaN,true],
+ ['boxed',new Number(3),new Number(4),false],
+ ['array',[1,2],[2,1],false],
+ ['method',{valueOf:()=>5},{valueOf:()=>5},true]
+];
+function measure(file){
+ const source=read(file,'utf8');
+ const module={};
+ // Use the same realm as the inputs so prototype identity checks remain meaningful.
+ write(file+'.cjs',source); module.exports=createRequire(import.meta.url)('./'+file+'.cjs');
+ const results=cases.map(([name,a,b,expected])=>{
+  try{const actual=module.exports(a,b);return {name,expected,actual,ok:actual===expected}}
+  catch(e){return {name,expected,error:e.message,ok:false}}
+ });
+ return {sha256:createHash('sha256').update(source).digest('hex'),results};
+}
+const before=measure('original.txt'),after=measure('candidate.txt');
+const passed=before.results[0].ok&&before.results.slice(1,6).every(x=>!x.ok&&x.error)&&after.results.every(x=>x.ok);
+write('runs/'+process.argv[2]+'/verification.json',JSON.stringify({before,after,passed}));
+if(!passed)process.exitCode=1;
+
