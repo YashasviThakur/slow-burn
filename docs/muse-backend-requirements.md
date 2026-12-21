@@ -7,6 +7,8 @@ and field that would let the report show it for real.
 
 ## Missing in the committed proof03 evidence
 
+> Historical snapshot of the committed proof03 evidence. The row below describing the SonarQube CI import as never run describes that bundle; the import has since run in a separate CI project, with current scope in [sonar-import.md](sonar-import.md).
+
 | Gap in the report | What to record | Where |
 |---|---|---|
 | No SonarQube verdict for the draft (report says so plainly) | Gate status, conclusion, check URL, head SHA the verdict binds to, checked-at time | `pull.json` → `gate: {status, conclusion, url, sha, at}` (the renderer already handles this shape via `gateLine`) |

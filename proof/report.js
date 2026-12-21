@@ -528,7 +528,7 @@ export function render(db,{note}={}){
     (sonarExternal?.issues?.length?'<p>A prepared external finding exists locally: <strong>'+esc(sonarExternal.issues[0].ruleId)+'</strong> “'+
       esc(sonarExternal.rules?.[0]?.name??'')+'” at '+esc(sonarExternal.issues[0].primaryLocation?.filePath??'')+':'+
       (sonarExternal.issues[0].primaryLocation?.textRange?.startLine??'')+' — “'+esc(sonarExternal.issues[0].primaryLocation?.message??'')+'”.</p>':'')+
-    '<p class="fine">Honest status of the CI import (docs/sonar-import.md): this bundle contains no import receipt. The workflow requires credentials, targets a separate SonarQube Cloud project, and does not feed the main project’s quality gate. Nothing in this run changes that.</p>';
+    '<p class="fine">Honest status of the CI import for this run bundle only (docs/sonar-import.md): this bundle contains no import receipt, so this run by itself does not show an import. The workflow requires credentials, targets a separate SonarQube Cloud project, and does not feed the main project’s quality gate. Any import evidence outside this bundle is recorded separately and is not claimed here.</p>';
   const usageBody=usageRows.length
     ?'<div class="scroll"><table><thead><tr><th>Model turn</th><th>Recorded usage</th></tr></thead><tbody>'+
      usageRows.map(u=>'<tr><td>'+esc(u.label)+'</td><td>'+(u.micros==null?'reserved, usage not recorded':'$'+(u.micros/1e6).toFixed(4)+' estimated')+'</td></tr>').join('')+

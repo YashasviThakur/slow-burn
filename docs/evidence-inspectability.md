@@ -90,8 +90,12 @@ regression red→green, 7/7 lifecycle checks, 0 held-out failures; two Tirion
 turns, about $0.013 estimated. **Replay it:** `npm ci --ignore-scripts` then
 `npm run judge` (offline), or open the three raw traces above.
 **Limits:** known httpxy #199 lab, one machine/seed, 3 h lab keep-alive,
-450 ms deadline, application-level guard, SB001 import never run — Sonar
-never received the leak finding.
+450 ms deadline, application-level guard. Separately, the SB001 live loop
+imported the leak finding into a separate SonarQube Cloud CI project and read
+it back open on line 3 of the frozen fixture; Tirion proposed `res.closed`,
+Omega verified it, and both gates passed at `bbfe3af3`. The fixture stays
+unchanged, SB001 stays open, and the prompt disclosed the existing guard, so
+it is live-loop proof, not blind discovery.
 
 ## Separate artefacts, labelled as separate
 
@@ -131,11 +135,18 @@ never received the leak finding.
   not discover the leak, and nothing here claims it did: the leak is the known
   [unjs/httpxy #199](https://github.com/unjs/httpxy/issues/199) report, found
   by its reporter, who also suggested a guard.
-- **SB001 has never run.** Importing Slow Burn's own SB001 leak finding into
-  SonarQube is prepared but inert without secrets, has never run, and does
-  not feed the gate ([`docs/sonar-import.md`](sonar-import.md)). Sonar has
-  never received the SB001 leak finding; do not read the gate as leak evidence. The working
-  gate is SonarQube Cloud's automatic analysis of this repo.
+- **SB001 live loop, separately.** Slow Burn's own SB001 leak finding was
+  imported into a separate SonarQube Cloud CI project and read back as one
+  open SB001 on line 3 of the frozen fixture; Tirion, tools disabled,
+  proposed adding `res.closed`, Omega verified the candidate, and both the
+  automatic gate on main and the separate import gate passed at `bbfe3af3`
+  ([`evidence/sb001-bbfe3af3/`](../evidence/sb001-bbfe3af3/),
+  [`docs/sonar-import.md`](sonar-import.md)). The frozen fixture stays
+  unchanged and SB001 stays open. The prompt disclosed the guard the example
+  already had, so this is live-loop proof, not blind discovery. Imported
+  findings do not feed the automatic gate; do not read the gate as leak
+  evidence. The working gate is SonarQube Cloud's automatic analysis of
+  this repo.
 
 ## Limits, stated plainly
 

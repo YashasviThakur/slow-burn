@@ -1,6 +1,8 @@
 # Slow Burn — Independent Judge Audit
 
 **Audited:** 17 Dec 2026 (evening IST), as a first-time judge.
+
+> Historical snapshot of the audited commit below. Statements that the SB001 import had never run describe that state; it has since run in a separate CI project. Current scope is in [sonar-import.md](sonar-import.md) and the SB001 evidence linked from the README.
 **Repo:** `YashasviThakur/slow-burn`, main `c0b40c0f8e4cc1a85fc040fa170b0002e4e3f4a8`.
 **Method:** copied the reconstructed tree at `~/workspace/slow-burn-fixes/` to an isolated
 `~/workspace/slow-burn-audit/` (excluding `.orig`), spot-verified key files against GitHub
