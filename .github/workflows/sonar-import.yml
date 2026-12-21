@@ -14,6 +14,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      revision:
+        description: Direct child to verify after removing the temporary scan override
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -38,10 +43,35 @@ jobs:
           echo "## Sonar import: SKIPPED (this green check is not an import)" >> "$GITHUB_STEP_SUMMARY"
           echo "$msg" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Wait for the clean head on the same branch
+        env:
+          EXPECTED: ${{ inputs.revision }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == codex/runner-import ]]
+          [[ "$EXPECTED" =~ ^[a-f0-9]{40}$ ]]
+          for i in {1..30}; do
+            head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
+            if [[ "$head" == "$EXPECTED" ]]; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+
       - uses: actions/checkout@v4
         if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
         with:
+          ref: ${{ inputs.revision }}
           fetch-depth: 0
+          persist-credentials: false
+
+      - name: Bind the scan to the checked out child
+        env:
+          EXPECTED: ${{ inputs.revision }}
+        run: |
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git rev-parse HEAD
 
       - uses: actions/setup-node@v4
         if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
@@ -69,6 +99,7 @@ jobs:
           ./node_modules/.bin/sonar-scanner-npm
           -Dsonar.host.url=https://sonarcloud.io
           -Dsonar.branch.name=master
+          -Dsonar.scm.revision="$(git rev-parse HEAD)"
           -Dsonar.qualitygate.wait=true
           -Dsonar.projectKey="$SONAR_CI_PROJECT"
           -Dsonar.organization="$SONAR_ORGANIZATION"
