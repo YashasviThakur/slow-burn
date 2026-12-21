@@ -1,0 +1,35 @@
+{"schema":2,"at":"2026-12-20T19:02:16.494Z","stage":"night03","detail":"live"}
+{"schema":2,"at":"2026-12-20T19:02:16.507Z","stage":"omega","detail":"start"}
+{"schema":2,"at":"2026-12-20T19:02:16.566Z","stage":"scout","detail":"start"}
+{"schema":2,"at":"2026-12-20T19:02:16.822Z","stage":"scout","detail":"complete"}
+{"schema":2,"at":"2026-12-20T19:02:16.858Z","stage":"control","detail":"start"}
+{"schema":2,"at":"2026-12-20T19:02:17.079Z","stage":"control","detail":"new segment 1797793336862"}
+{"schema":2,"at":"2026-12-20T20:02:09.877Z","stage":"detective","detail":"{\"mode\":\"live\",\"role\":\"Detective\",\"policy\":\"deterministic\",\"phase\":\"control\",\"segment\":1797793336862,\"completed\":120,\"hour\":1,\"at\":\"2026-12-20T20:02:09.867Z\",\"rowsSha256\":\"2fd6900383227c0014d433de7bc2829df83bb2d03eabf47dca1bc8595407093f\",\"action\":\"continue\",\"reason\":\"flat control\"}"}
+{"schema":2,"at":"2026-12-20T21:02:11.591Z","stage":"detective","detail":"{\"mode\":\"live\",\"role\":\"Detective\",\"policy\":\"deterministic\",\"phase\":\"control\",\"segment\":1797793336862,\"completed\":240,\"hour\":2,\"at\":\"2026-12-20T21:02:11.578Z\",\"rowsSha256\":\"1328ada2c6a44de4015dce4d1e5ebc15ec2744b05595e3abd35e82b1d73d227c\",\"action\":\"continue\",\"reason\":\"flat control\"}"}
+{"schema":2,"at":"2026-12-20T21:14:12.875Z","stage":"detective","detail":"{\"mode\":\"live\",\"role\":\"Detective\",\"policy\":\"deterministic\",\"phase\":\"control\",\"segment\":1797793336862,\"completed\":264,\"hour\":2.2,\"at\":\"2026-12-20T21:14:12.862Z\",\"rowsSha256\":\"1987c9cd2ebda75a737581b09aee96c7530602c0fbe30ac5964bf089daec2fff\",\"action\":\"continue\",\"reason\":\"flat control\"}"}
+{"schema":2,"at":"2026-12-20T21:14:12.880Z","stage":"control","detail":"{\"slope\":0,\"r2\":0,\"leak\":false,\"flat\":true,\"upstream\":true,\"matched\":true}"}
+{"schema":2,"at":"2026-12-20T21:14:12.896Z","stage":"control","detail":"complete"}
+{"schema":2,"at":"2026-12-20T21:14:12.928Z","stage":"before","detail":"start"}
+{"schema":2,"at":"2026-12-20T21:14:13.211Z","stage":"before","detail":"new segment 1797801252930"}
+{"schema":2,"at":"2026-12-20T22:02:05.697Z","stage":"detective","detail":"{\"mode\":\"live\",\"role\":\"Detective\",\"policy\":\"deterministic\",\"phase\":\"before\",\"segment\":1797801252930,\"completed\":96,\"hour\":3,\"at\":\"2026-12-20T22:02:05.684Z\",\"rowsSha256\":\"4cd29fdaa6857bbf356f2cdbb604b4ca6b69cc708e56d34ea1e705e592bff179\",\"action\":\"continue\",\"reason\":\"growth, awaiting saturation\"}"}
+{"schema":2,"at":"2026-12-20T23:02:08.444Z","stage":"detective","detail":"{\"mode\":\"live\",\"role\":\"Detective\",\"policy\":\"deterministic\",\"phase\":\"before\",\"segment\":1797801252930,\"completed\":216,\"hour\":4,\"at\":\"2026-12-20T23:02:08.400Z\",\"rowsSha256\":\"cad79d3d27110dc3003f69d829f0d85dfb3ebb15f399883e5e8101a970d12796\",\"action\":\"continue\",\"reason\":\"growth, awaiting saturation\"}"}
+{"schema":2,"at":"2026-12-20T23:26:12.361Z","stage":"detective","detail":"{\"mode\":\"live\",\"role\":\"Detective\",\"policy\":\"deterministic\",\"phase\":\"before\",\"segment\":1797801252930,\"completed\":264,\"hour\":4.4,\"at\":\"2026-12-20T23:26:12.315Z\",\"rowsSha256\":\"a99c963883d2661994ba182aeaee64b5769ca2ed249285deda3437bb68118e2c\",\"action\":\"escalate\",\"reason\":\"complete leak signature\"}"}
+{"schema":2,"at":"2026-12-20T23:26:12.367Z","stage":"before","detail":"{\"slope\":1,\"r2\":1,\"leak\":true,\"flat\":false,\"upstream\":true,\"matched\":true} unsettled [{\"i\":5,\"warmup\":false,\"errors\":0,\"busy\":1,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":6,\"warmup\":false,\"errors\":0,\"busy\":2,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":7,\"warmup\":false,\"errors\":0,\"busy\":3,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":8,\"warmup\":false,\"errors\":0,\"busy\":4,\"queued\":0,\"peak\":0,\"failures\":{}},{\"i\":9,\"warmup\":false,\"errors\":0,\"busy\":5,\"queued\":0,\"peak\":0,\"failures\":{}}]"}
+{"schema":2,"at":"2026-12-20T23:26:12.411Z","stage":"before","detail":"complete"}
+{"schema":2,"at":"2026-12-20T23:26:12.444Z","stage":"detective","detail":"start"}
+{"schema":2,"at":"2026-12-20T23:26:12.675Z","stage":"detective","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-20T23:27:17.510Z","stage":"detective","detail":"timeout"}
+{"schema":2,"at":"2026-12-20T23:27:17.890Z","stage":"detective","detail":"complete"}
+{"schema":2,"at":"2026-12-20T23:27:17.920Z","stage":"fixer","detail":"start"}
+{"schema":2,"at":"2026-12-20T23:27:18.347Z","stage":"leaktest","detail":"fails on the original code: dispatched after close, retained 1 socket(s)"}
+{"schema":2,"at":"2026-12-20T23:27:18.413Z","stage":"try1","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-20T23:28:23.278Z","stage":"try1","detail":"timeout"}
+{"schema":2,"at":"2026-12-20T23:28:23.428Z","stage":"try2","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-20T23:29:28.534Z","stage":"try2","detail":"timeout"}
+{"schema":2,"at":"2026-12-20T23:29:28.709Z","stage":"try3","detail":"Tirion launch reserved"}
+{"schema":2,"at":"2026-12-20T23:30:33.643Z","stage":"try3","detail":"timeout"}
+{"schema":2,"at":"2026-12-20T23:30:33.717Z","stage":"fixer","detail":"complete"}
+{"schema":2,"at":"2026-12-20T23:30:33.749Z","stage":"after","detail":"start"}
+{"schema":2,"at":"2026-12-20T23:30:33.755Z","stage":"after","detail":"complete"}
+{"schema":2,"at":"2026-12-20T23:30:33.787Z","stage":"handoff","detail":"start"}
+{"schema":2,"at":"2026-12-20T23:30:33.849Z","stage":"handoff","detail":"complete"}

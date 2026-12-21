@@ -1,0 +1,5 @@
+{"event":"tirion_launch","pid":14892,"promptSha256":"903e3839b32c77a77e8f48a947602a7fa539a0d784735f6fa01debf691d6b88f"}
+{"event":"tirion_launch","pid":5744,"promptSha256":"8510c23748e349f8723cb2d247b3f401be2020112348825f922c39d702c03c0b"}
+{"event":"tirion_launch","pid":31000,"promptSha256":"7c42f8f641be76764c2be8ffa6f4557ffa4fd78e8b737605d7d45ad7dab0a800"}
+{"event":"tirion_launch","pid":36908,"promptSha256":"24cc0440231fa0ab5354366d47bb80b320851d67b4d436156ed604b89e6724dd"}
+{"event":"coordinator_exit","pid":34452,"status":1,"signal":null,"error":null}

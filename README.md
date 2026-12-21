@@ -53,7 +53,7 @@ seed 172026 — raw data in [`evidence/`](evidence/)):
 | ❌ Original proxy | climbs 1 → **6 of 6**, one per cancellation | **35** | **35 / 60** |
 | ✅ Tirion's one-line guard | 0 every cycle | 0 | 0 / 60 |
 
-The guard is one line — `if (res.destroyed || res.writableEnded) return;` —
+The guard is one line — `if (res.destroyed || res.closed || res.writableEnded) return;` —
 and the same lifecycle test fails on the original integration and passes on
 the guarded one ([`evidence/fixer.json`](evidence/fixer.json): `oldPass: false`,
 `newPass: true`). The upstream stayed healthy throughout (direct probes OK),
@@ -245,6 +245,7 @@ evidence folder. Review it, then commit. For any other run:
   256-slot, 30 s-cycle night profile is the same protocol at real scale —
   the 256-slot night is shown separately above (`night01`); the four-slot endurance run in
   [`evidence/shift01/`](evidence/shift01/) is not that experiment. We will not label the mini run as the night.
+- **A later live run stopped at the Fixer.** `night03` measured the control and the leak over 264 cycles each, then the Fixer got no model reply because the provider usage limit was reached. Result `found, not fixed`; no after arm and no supervised kill. Details and hashes: [`evidence/night03/`](evidence/night03/).
 - **Assumptions that matter.** The local upstream keeps idle connections
   open (60 s mini / 3 h night); stock keepalive can release slots before
   saturation. See the [two-seed keep-alive comparison](docs/keep-alive.md). A 450 ms client deadline bounds the claim — a bounded timeout
@@ -279,7 +280,7 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 - 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
-- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — commit-count table for main, verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
+- 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — commit-count table for main (Recount at `8cc73c1`: 138 commits on main, 44 of them merges, 94 non-merge. By the record: Tirion 5, Claude Code at least 51 (plus 3 later commits made in Claude Code sessions that the git record does not show), Codex 18, Muse 3, mixed Tirion and Codex 1, unattributed 13. The parts sum to 94.), verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
 ## 📍 Status (after night01)
