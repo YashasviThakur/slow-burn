@@ -17,12 +17,12 @@ Current recount:
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 59, plus 3 by session |
+| Claude Code | at least 61, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **124** |
+| **Total** | **126** |
 See [authorship evidence](authorship-evidence.md) for both methods.
 
 ## 1. Demo script
@@ -43,6 +43,8 @@ Tirion saw a restricted packet and proposed a one-line guard. The verifier teste
 | Interrupted Fixer | [Separate drill](../evidence/crash-drill.jsonl) | One reservation and one handoff |
 | Supervised kill | [night04](../evidence/night04/) | Killed during a Fixer call, resumed, call not sent again, reply lost |
 | Sonar loop | [SB001](../evidence/sb001-bbfe3af3/) | Guard shown to Tirion, verified, fixture stays open |
+| Second Sonar loop | [runner-import](../evidence/runner-import/) | Unused import removed, issue closed, gate OK before and after. Not in the video |
+| Second target | [dictionary-crew](../evidence/dictionary-crew/) | `fast-deep-equal` null-prototype dictionaries, 5 exceptions then 13 of 13 cases pass in a scratch copy. Not in the video |
 | Guarded endurance | [shift01](../evidence/shift01/) | Separate four-slot run, 4,320 probes |
 
 Keep offline replays, dry runs and mock checks separate from live evidence.
