@@ -17,12 +17,12 @@ Current recount:
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 62, plus 3 by session |
+| Claude Code | at least 63, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **127** |
+| **Total** | **128** |
 See [authorship evidence](authorship-evidence.md) for both methods.
 
 ## 1. Demo script
@@ -37,6 +37,7 @@ Tirion saw a restricted packet and proposed a one-line guard. The verifier teste
 
 | Shot | Source | Caption |
 |---|---|---|
+| Opening | Animation scenes, numbers from [night01](../evidence/night01/) | 35 timed out, 0 with the guard; 256 slots fill; 130 quiet minutes are by design. Narration is local text to speech; yellow karaoke subtitles are burned in |
 | Pool and healthy direct probes | [night01](../evidence/night01/) | 256 busy, queue peak 35. Separately, 35 timed out at 450 ms. |
 | Crew decisions | [Trace](../evidence/night01/trace.jsonl) | 4 h 24 m measuring → 27 s Detective and Fixer → 2 h 12 m guarded |
 | Review decision | [Handover](../evidence/night01-Morning-Handover.pdf) | Local guard, human review |
