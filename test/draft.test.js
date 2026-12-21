@@ -123,8 +123,14 @@ test('a check run with the gate name from any other app or project never counts'
 test('a target that already has an equivalent verified guard is recognised, comments ignored',async()=>{
   const {existingGuard}=await import('../proof/draft.js');
   const {readFileSync}=await import('node:fs');
-  assert.equal(existingGuard(readFileSync('example/forward.js','utf8')),'if (res.destroyed || res.writableEnded) return;');
+  assert.equal(existingGuard(readFileSync('example/forward.js','utf8')),'if (res.destroyed || res.writableEnded || res.closed) return;');
   assert.equal(existingGuard(readFileSync('fixtures/forward.js','utf8')),null);
   const weak='// note\nexport function forward(proxy, req, res, options) {\n  if (req.complete) return;\n  return proxy.web(req, res, options);\n}\n';
   assert.equal(existingGuard(weak),null,'a guard that fails the regression does not count');
+});
+
+test('the reviewed example skips a closed response before destruction or end', async () => {
+  const { forward } = await import('../example/forward.js');
+  const proxy = { web() { assert.fail('dispatched a closed response'); } };
+  forward(proxy, { complete: true }, { destroyed: false, writableEnded: false, closed: true }, {});
 });
