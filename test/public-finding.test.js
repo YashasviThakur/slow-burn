@@ -59,6 +59,10 @@ test('poll brackets issue search with validated public branch snapshots and veri
     assert.equal(readFileSync(join(dir,'branch-after.json'),'utf8'),branch);
     const meta=JSON.parse(readFileSync(join(dir,'poll.json'),'utf8'));
     assert.deepEqual(meta.branches,[hash(branch),hash(branch)]);
+    const proposal={guard:'if (res.destroyed || res.writableEnded || res.closed) return;',
+      case:{req:{complete:true,destroyed:true,readableAborted:true},res:{destroyed:false,writableEnded:false,closed:true,headersSent:false},forward:false}};
+    writeFileSync(join(dir,'proposal.json'),JSON.stringify(proposal));
+    assert.equal((await verify(id,'proposal.json')).passed,true);
     writeFileSync(join(dir,'branch-after.json'),'{}');
     await assert.rejects(verify(id,'proposal.json'),/Branch hash mismatch/);
     const invalid=JSON.stringify({branches:[{name:'master',isMain:true,commit:{sha:'wrong'}}]});

@@ -52,6 +52,9 @@ jobs:
         if: env.HAS_SONAR_TOKEN == 'true' && env.SONAR_CI_PROJECT != '' && env.SONAR_ORGANIZATION != ''
         run: |
           npm ci --ignore-scripts
+          node --experimental-test-coverage --test-concurrency=1 \
+            --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=lcov --test-reporter-destination="$RUNNER_TEMP/coverage.info" --test
           npm install --no-save --ignore-scripts @sonar/scan@5.1.0
           npm run proof -- sonar-ci
 
@@ -67,6 +70,9 @@ jobs:
           -Dsonar.projectKey="$SONAR_CI_PROJECT"
           -Dsonar.organization="$SONAR_ORGANIZATION"
           -Dsonar.sources=.
+          -Dsonar.tests=test
+          -Dsonar.test.inclusions='test/**'
+          -Dsonar.javascript.lcov.reportPaths="$RUNNER_TEMP/coverage.info"
           -Dsonar.exclusions='node_modules/**,runs/**/*.jsonl,runs/**/crew/**'
           -Dsonar.eslint.reportPaths=runs/sonar-ci/sonar-eslint.json
           -Dsonar.externalIssuesReportPaths=runs/sonar-ci/sonar-external.json

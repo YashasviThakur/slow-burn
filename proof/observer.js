@@ -101,7 +101,7 @@ export function recheck(dir, initial, completed) {
   return current;
 }
 
-async function runRole(dir, h, input, db, crew, summary, responses, role) {
+async function runRole(dir, h, input, db, crew, summary, responses, role, ask) {
   recheck(dir, h, input.completed);
   const prompt = promptFor(role, summary, responses);
   const request = {prompt, sha256: hash(prompt)};
@@ -119,7 +119,7 @@ async function runRole(dir, h, input, db, crew, summary, responses, role) {
       const current = recheck(dir, h, input.completed);
       db.save(role + '.reserved.json', {requestSha256: request.sha256,
         heartbeat: {segment: current.segment, phase: current.phase, completed: current.completed}});
-      const result = await tirion(prompt, {signal: ctx.signal});
+      const result = await ask(prompt, {signal: ctx.signal});
       if (!Number.isSafeInteger(result?.micros) || result.micros < 0) throw Error('Missing cost');
       db.save(role + '.response.json', result);
       ctx.recordSpend({costUsd: result.micros / 1e6});
@@ -148,8 +148,7 @@ async function closeCrew(crew, db) {
   finally { await crew.close(); }
 }
 
-export async function observeHour(dir, h, hour, input) {
-  const db = store('observe-' + hour);
+export async function observeHour(dir, h, hour, input, {db = store('observe-' + hour), ask = tirion} = {}) {
   const unlock = lock(db);
   let crew;
   try {
@@ -163,7 +162,7 @@ export async function observeHour(dir, h, hour, input) {
     crew = await openCrew(db);
     const responses = {};
     for (const role of Object.keys(duties))
-      await runRole(dir, h, input, db, crew, summary, responses, role);
+      await runRole(dir, h, input, db, crew, summary, responses, role, ask);
     ledger(crew, db);
     db.save('complete.json', {hour, segment: h.segment, rowsSha256: input.decision.rowsSha256});
     return 'complete';
@@ -205,6 +204,6 @@ export async function observe(dir) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (process.argv.length !== 3) { console.error('Usage: node proof/observer.js <flight-directory>'); process.exitCode = 1; }
-  else observe(process.argv[2]).catch(error => { console.error(error.message); process.exitCode = 1; });
+  if (process.argv.length !== 2) { console.error('Run observer.js without arguments from the input directory'); process.exitCode = 1; }
+  else observe(process.cwd()).catch(error => { console.error(error.message); process.exitCode = 1; });
 }

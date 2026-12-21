@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, writeFileSync, rmSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {checkpoint, heartbeat, promptFor, recheck, summarize, validateResponse} from '../proof/observer.js';
+import {observe, observeHour, readLocal, checkpoint, heartbeat, promptFor, recheck, summarize, validateResponse} from '../proof/observer.js';
 import {decideHour} from '../proof/night03.js';
-import {hash} from '../proof/store.js';
+import {randomUUID} from 'node:crypto';
+import {hash, store} from '../proof/store.js';
 
 function fixture(t) {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), 'observer-test-')));
@@ -62,4 +63,32 @@ test('model prose accepts usable text but requires bounded text and known cost',
     {...result, text: '  '}, {...result, text: 'x'.repeat(1501)}, {...result, model: ''}]) {
     assert.throws(() => validateResponse(invalid), /Invalid model response/);
   }
+});
+
+test('observer rejects unsafe names and its own output directory', async t => {
+  const {dir} = fixture(t);
+  for (const name of ['.', '..', '../heartbeat.json', join(dir, 'heartbeat.json')])
+    assert.throws(() => readLocal(dir, name), /Invalid input name/);
+  const db = store('observer-test-' + randomUUID());
+  t.after(() => rmSync(db.dir, {recursive: true, force: true}));
+  await assert.rejects(observe(db.dir), /overlaps/);
+});
+
+test('an offline checkpoint records three Omega handoffs and cannot replay', async t => {
+  const {dir, h} = fixture(t);
+  const input = checkpoint(dir, h, 1);
+  const db = store('observer-test-' + randomUUID());
+  t.after(() => rmSync(db.dir, {recursive: true, force: true}));
+  const prompts = [];
+  const ask = async prompt => {
+    prompts.push(prompt);
+    return {model: 'offline', text: 'Advice ' + prompts.length, micros: 1};
+  };
+  for (let attempt = 0; attempt < 2; attempt++)
+    assert.equal(await observeHour(dir, h, 1, input, {db, ask}), 'complete');
+  assert.equal(prompts.length, 3);
+  assert.match(prompts[2], /Advice 1.*Advice 2/);
+  assert.equal(db.read('complete.json').rowsSha256, input.decision.rowsSha256);
+  for (const role of ['detective', 'fixer', 'verifier'])
+    assert.ok(db.read(role + '.omega.json').artifacts.length);
 });
