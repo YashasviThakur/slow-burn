@@ -59,6 +59,8 @@ flowchart LR
 
 [PR #23](https://github.com/YashasviThakur/slow-burn/pull/23) had no Omega step. In [SB001](evidence/sb001-bbfe3af3/) the prompt disclosed the guard, so it is not a blind discovery. No new PR was opened, the fixture is unchanged and the finding stays open.
 
+In [night04](evidence/night04/) the coordinator was killed during a live Fixer call. It resumed without sending that call again, a second call proposed the guard, and the guarded arm held no sockets. The first reply was lost.
+
 ## 📉 The proof, up front
 
 ![Schematic chart: healthy requests decline as the pool exhausts, and stay flat after the guard](assets/proof-chart.svg)

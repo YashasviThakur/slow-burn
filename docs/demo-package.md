@@ -29,6 +29,8 @@ Tirion saw a restricted packet and proposed a one-line guard. The verifier teste
 | Crew decisions | [Trace](../evidence/night01/trace.jsonl) | 4 h 24 m measuring → 27 s Detective and Fixer → 2 h 12 m guarded |
 | Review decision | [Handover](../evidence/night01-Morning-Handover.pdf) | Local guard, human review |
 | Interrupted Fixer | [Separate drill](../evidence/crash-drill.jsonl) | One reservation and one handoff |
+| Supervised kill | [night04](../evidence/night04/) | Killed during a Fixer call, resumed, call not sent again, reply lost |
+| Sonar loop | [SB001](../evidence/sb001-bbfe3af3/) | Guard shown to Tirion, verified, fixture stays open |
 | Guarded endurance | [shift01](../evidence/shift01/) | Separate four-slot run, 4,320 probes |
 
 Keep offline replays, dry runs and mock checks separate from live evidence.
