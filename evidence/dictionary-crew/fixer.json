@@ -1,0 +1,4 @@
+{
+  "mode": "Tirion",
+  "source": "    if (typeof a.valueOf === 'function' && a.valueOf !== Object.prototype.valueOf) return a.valueOf() === b.valueOf();\n    if (typeof a.toString === 'function' && a.toString !== Object.prototype.toString) return a.toString() === b.toString();"
+}

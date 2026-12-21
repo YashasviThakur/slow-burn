@@ -1,0 +1,6 @@
+{
+  "hypothesis": "Null-prototype dictionaries lack an inherited valueOf, so undefined differs from Object.prototype.valueOf and the comparison attempts to call undefined before checking their keys.",
+  "decision": "repair",
+  "confidence": "high",
+  "origin": "Tirion"
+}

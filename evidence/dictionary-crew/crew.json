@@ -1,0 +1,51 @@
+{
+  "schema": 3,
+  "society": "night-shift",
+  "roster": [
+    {
+      "role": "detective",
+      "status": "active"
+    },
+    {
+      "role": "fixer",
+      "status": "active"
+    },
+    {
+      "role": "verifier",
+      "status": "active"
+    }
+  ],
+  "events": 18,
+  "handoffs": [
+    {
+      "workItemId": "night-shift-work-1",
+      "to": "detective",
+      "label": "detective",
+      "description": "Rank the cause of the measured busy-slot growth",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-e2531523f63b0ebdc5b1459178b250cafdbe39681059f9c000f2f80186491ad7"
+      ]
+    },
+    {
+      "workItemId": "night-shift-work-2",
+      "to": "fixer",
+      "label": "fixer",
+      "description": "Propose a repair, attempt 1",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-44b40140735a1816b6e8070e9806a53bef1145943a921b63a39c7085d2fc6eda"
+      ]
+    },
+    {
+      "workItemId": "night-shift-work-3",
+      "to": "verifier",
+      "label": "verifier",
+      "description": "Verify candidate 1 independently",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+      ]
+    }
+  ]
+}
