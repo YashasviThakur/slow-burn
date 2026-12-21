@@ -39,6 +39,24 @@ whether to merge. [Inspect the raw traces and the exact guard yourself](docs/evi
 **Pull the plug yourself.** `git clone` this repository (not the ZIP), install Node 24 or newer, then run
 `npm ci --ignore-scripts` and `npm run judge`. No API keys.
 
+## 🔁 From finding to merged fix
+
+Two real runs, each shown only as far as it went.
+
+```mermaid
+flowchart LR
+  subgraph A["Sonar loop, merged"]
+    direction LR
+    a1[Sonar finding] --> a2[Tirion proposal] --> a3[Gate and CI pass] --> a4["PR #23 merged"]
+  end
+  subgraph B["SB001 loop, verified"]
+    direction LR
+    b1[SB001 finding] --> b2[Tirion proposal] --> b3[Omega verification] --> b4[Gates pass] --> b5["Guard already in PR #48"]
+  end
+```
+
+[PR #23](https://github.com/YashasviThakur/slow-burn/pull/23) had no Omega step. In [SB001](evidence/sb001-bbfe3af3/) the prompt disclosed the guard, so it is not a blind discovery. No new PR was opened, the fixture is unchanged and the finding stays open.
+
 ## 📉 The proof, up front
 
 ![Schematic chart: healthy requests decline as the pool exhausts, and stay flat after the guard](assets/proof-chart.svg)
