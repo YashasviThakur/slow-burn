@@ -180,12 +180,14 @@ and memory scope, and every stage is checkpointed to a journal
 process mid-stage and the same command resumes without redoing finished
 work — or re-spending on it.
 
-**SonarQube, honestly:** the gate the draft flow waits on is SonarQube
-Cloud's automatic analysis of this repo, bound to the exact head commit.
-Importing Slow Burn's own SB001 leak finding and Scout report needs a
-separate CI analysis — that import is [prepared but has never run](docs/sonar-import.md),
-is inert without secrets, and does not feed the gate. Sonar never received the leak finding.
-We don't claim otherwise.
+**What Sonar checked.** The draft flow waits for automatic analysis of the exact
+head commit in the main SonarQube Cloud project. A [separate CI project](docs/sonar-import.md)
+imported the Scout report and returned [SB001 on line 3 of the frozen fixture](https://sonarcloud.io/project/issues?id=yashasvithakur_slow-burn-ci&issues=AaKVDHdVJ7EgO8WE2XYo).
+The example already checked `res.destroyed` and `res.writableEnded`, so automatic insertion stopped.
+Tirion proposed adding `res.closed`. Omega verified the proposal, and a reviewer applied
+the change to `example/forward.js`. [PR #48](https://github.com/YashasviThakur/slow-burn/pull/48)
+merged that change and a closed-only regression test. The frozen `fixtures/forward.js`
+and its open finding remain unchanged.
 
 ## 🎞️ Live vs recorded — know which you're watching
 
@@ -252,8 +254,8 @@ evidence folder. Review it, then commit. For any other run:
   is not proof of an infinite hang. One local service, one seed.
 - **Scout's precision is fixture-scoped.** 3/3 labelled lines across four
   fixtures is not production leak precision.
-- **Sonar import is inert** (above). The working gate is the automatic
-  analysis check at the exact commit.
+- **The two Sonar projects are separate.** Imported findings do not feed
+  the automatic gate that the draft flow checks.
 
 ## 🧯 Troubleshooting
 
@@ -274,9 +276,9 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
 
-- 🛠️ **Tirion** built parts of this project and works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`. By commit count it is not the majority builder: 4 pure Tirion commits on main, plus 1 mixed Tirion/video commit (see the evidence trail below).
-- 🤖 **Claude (Claude Code)** implemented the majority of the commits on main. It reviewed the repo and made most pull requests from #2 onward, among them the frozen regression baseline, bringing the three-arm proof onto main, running on any machine, the 256-slot preflight, the Omega crew, Tirion's own regression case, the SonarQube import workflow, the gate wait on draft PRs, the evidence export and the Morning Report rework. The updated Duet count is at least 51 of 79 counted commits for Claude Code (Tirion 4, Codex 16, Muse 3, unmarked 5).
-- 🧑‍💻 **OpenAI Codex** built the whole first build / initial scaffold: 16 counted commits in the updated Duet count, including the first 13 commits on main, which are owner-attributed to Codex and unattributed in git metadata. Codex also did the integration work in PR #15 and the SB001/night03 implementation in PR #35.
+- 🛠️ **Tirion** built parts of this project and works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`. The snapshot at `8cc73c1` credits Tirion with five commits and lists one mixed contribution separately.
+- 🤖 **Claude Code** implemented most of the changes in that snapshot, including the frozen regression baseline, the three-arm proof, the 256-slot preflight, the Omega crew, the SonarQube import workflow and the Morning Report rework.
+- 🧑‍💻 **OpenAI Codex** built the initial scaffold, integrated the proof in PR #15 and implemented SB001 and night03 in PR #35. The owner attributes the first 13 commits to Codex. Git metadata leaves them unattributed.
 - 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.

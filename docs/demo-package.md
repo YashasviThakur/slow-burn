@@ -65,10 +65,9 @@ Honest limits: this is evidence-based repair of a known, reporter-diagnosed
 issue, not independent discovery; the accelerated profile is not the
 overnight run (the 256-slot `night01` result is in `evidence/night01`: one machine, one seed, a 3 h lab upstream keep-alive); the
 four-slot endurance run in `evidence/shift01` soaks the guarded proxy and
-does not test the leak; the SonarQube
-external-issue import (SB001 + Scout report) is prepared but has never run
-and does not feed the gate — the working gate is automatic analysis bound to
-the exact commit.
+does not test the leak; a separate SonarQube CI project imported SB001 and the Scout report.
+PR #48 changed the forwarding example. SB001 remains open on the frozen fixture.
+The draft flow checks automatic analysis at the exact commit.
 
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
 
