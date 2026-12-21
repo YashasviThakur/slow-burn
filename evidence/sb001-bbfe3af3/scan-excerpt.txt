@@ -1,0 +1,4 @@
+import	Scan and import	2026-12-21T12:43:08.0950617Z [INFO]  ScannerEngine: Branch name: master, type: long
+import	Scan and import	2026-12-21T12:43:30.9109109Z [INFO]  ScannerEngine: Imported 1 issue in 1 file
+import	Scan and import	2026-12-21T12:44:33.6961713Z [INFO]  ScannerEngine: ANALYSIS SUCCESSFUL, you can find the results at: https://sonarcloud.io/dashboard?id=yashasvithakur_slow-burn-ci&branch=master
+import	Scan and import	2026-12-21T12:44:33.6964806Z [INFO]  ScannerEngine: More about the report processing at https://sonarcloud.io/api/ce/task?id=AaKYodlnThlwnxbdVNGk

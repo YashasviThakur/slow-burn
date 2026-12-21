@@ -1,0 +1,5 @@
+{
+  "text": "{\"line\":3,\"guard\":\"if (res.destroyed || res.writableEnded || res.closed) return;\",\"case\":{\"req\":{\"complete\":false,\"destroyed\":true,\"readableAborted\":true},\"res\":{\"destroyed\":true,\"writableEnded\":false,\"closed\":true,\"headersSent\":false},\"forward\":false},\"rationale\":\"Skip upstream dispatch when the response is destroyed, finished, or closed. Do not reject requests based on request-body completion, request destruction, or headers already sent alone.\",\"evidence\":[\"The reported failure is upstream dispatch after client disconnection.\",\"The supplied evidence identifies this response-state guard as verified.\"],\"confidence\":\"medium\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 2904
+}

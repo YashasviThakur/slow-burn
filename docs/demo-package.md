@@ -33,6 +33,20 @@ Tirion saw a restricted packet and proposed a one-line guard. The verifier teste
 
 Keep offline replays, dry runs and mock checks separate from live evidence.
 
+### SB001 live loop at `bbfe3af3` · 24 seconds
+
+Use this as a separate insert after the review decision. Keep `bbfe3af3` visible throughout. The times below are edit timings. The recorded model call took about 14 seconds.
+
+| Time | Picture | Voice |
+| --- | --- | --- |
+| 00–05 | Start on the [CI project](../evidence/sb001-bbfe3af3/ci-gate.png). Hold on `master` and `bbfe3af3`, then cut to [SB001 at line 3](../evidence/sb001-bbfe3af3/sb001-issue.png). | “Slow Burn sent the leak to Sonar and read it back on line three.” |
+| 05–10 | Highlight the existing guard in the [prompt](../evidence/sb001-bbfe3af3/prompt.txt). Match it to the [live reply](../evidence/sb001-bbfe3af3/proposal.json). | “Tirion saw the example’s guard and proposed the same three checks for the fixture.” |
+| 10–15 | Show [both regressions](../evidence/sb001-bbfe3af3/verification.json). Hold on the two false-to-true pairs. | “The original failed both tests. The candidate passed both.” |
+| 15–19 | Show eight passing lifecycle checks, six held out. Cut to [Omega’s receipt](../evidence/sb001-bbfe3af3/verifier.omega.json) and highlight `promote`. | “Omega verified all eight scenarios and promoted the candidate.” |
+| 19–24 | Pair the [guarded example](../evidence/sb001-bbfe3af3/example.txt) with the open fixture issue. End on “No new draft · SB001 open”. | “The example already had the guard. We kept the fixture open for testing.” |
+
+The [earlier PR #48](https://github.com/YashasviThakur/slow-burn/pull/48) added the closed-only test. In this live reply, both `destroyed` and `closed` were true. Keep those cases distinct. The [automatic gate on main](../evidence/sb001-bbfe3af3/automatic-gate.png) and the import gate on the mirror both passed at the measured revision.
+
 ## 3. Hackathon submission description (draft)
 
 In `night01`, 35 normal requests timed out at 450 ms on the original and zero on the guarded arm. The queue peak of 35 is a separate measurement. The initial 130 minutes without errors follow from the test design. Deterministic measurement took 4 h 24 m, Detective and Fixer took 27 s and the guarded arm ran for 2 h 12 m.
@@ -109,16 +123,11 @@ budget checks ourselves; a pre-call budget hook in the harness would close
 that gap. Receipts landing as files we can commit as evidence is great;
 a documented receipt schema would make them easier to verify independently.
 
-**SonarQube Cloud.** What worked: automatic analysis + the GitHub check
-gave us an exact-revision gate we could bind a draft-PR flow to — "pass at
-this commit or stay a draft" is a clean, enforceable rule. Friction:
-automatic analysis cannot ingest external reports, so our measured SB001
-finding and Scout ESLint report need a second, CI-analysed project to
-import — that split (and not being able to run both analyses on one
-project) is the main reason the import is still prepared-but-never-run
-rather than demonstrated. A supported path to attach external issues to an
-automatically analysed project, or clearer guidance on the two-project
-pattern, would directly help tools like this one.
+**SonarQube Cloud.** The draft flow checks automatic analysis on the exact PR head.
+We used a second project to import SB001 and the Scout report. Its default branch was
+`master`, while GitHub used `main`. We aligned the mirror at `bbfe3af3` and
+[verified the returned issue](../evidence/sb001-bbfe3af3/). Showing the analyzed SHA
+beside both branch names would have made the mismatch easier to spot.
 
 ## 6. Twenty difficult judge questions
 
@@ -176,10 +185,9 @@ pattern, would directly help tools like this one.
     minutes for the SonarCloud check on the draft's exact head commit and
     only marks ready on a finished, successful, latest run. Stale/neutral/
     failed keeps it a draft, and the report says which.
-14. **Did Sonar ingest your SB001 leak finding?** Not yet. Automatic analysis
-    can't read external reports; the CI import is prepared, inert without
-    secrets, has never run, and doesn't feed the gate
-    (`docs/sonar-import.md`). We claim the gate binding, not the import.
+14. **Did Sonar ingest your SB001 leak finding?** Yes. The separate CI project
+    [imported one issue](../evidence/sb001-bbfe3af3/scan-excerpt.txt) at `bbfe3af3`.
+    Both gates passed while SB001 stayed open on the frozen fixture.
 15. **Scout precision 3/3 — production-ready?** No. That's labelled lines
     across four fixtures (the lab, Fastify, h3). It ranks response-lifecycle
     risk sites; it does not measure production leak precision.
@@ -198,7 +206,7 @@ pattern, would directly help tools like this one.
     accounts or tokens for the recorded replay; live mode needs a configured
     Tirion (set `SLOW_BURN_TIRION` if it isn't on PATH).
 20. **What would you do with another week?** `[Owner to confirm.]` Candidates
-    already scoped in the docs: run the Sonar CI import end-to-end and verify
-    the gate actually moves; more Scout rules/fixtures before claiming
+    already scoped in the docs: isolate whether imported findings change
+    the CI gate verdict; more Scout rules/fixtures before claiming
     precision; additional leak classes beyond socket-pool exhaustion. Not
     claimed as done anywhere in this package.

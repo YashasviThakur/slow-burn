@@ -1,0 +1,13 @@
+{
+  "name": "main",
+  "analysisDate": "2026-12-21T17:51:39+05:30",
+  "status": {
+    "qualityGateStatus": "OK",
+    "bugs": 0,
+    "vulnerabilities": 0,
+    "codeSmells": 0
+  },
+  "commit": {
+    "sha": "bbfe3af33f45c095e821931e1d53f3757cbfa8e4"
+  }
+}

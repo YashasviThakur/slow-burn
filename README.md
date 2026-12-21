@@ -180,14 +180,28 @@ and memory scope, and every stage is checkpointed to a journal
 process mid-stage and the same command resumes without redoing finished
 work — or re-spending on it.
 
-**What Sonar checked.** The draft flow waits for automatic analysis of the exact
-head commit in the main SonarQube Cloud project. A [separate CI project](docs/sonar-import.md)
-imported the Scout report and returned [SB001 on line 3 of the frozen fixture](https://sonarcloud.io/project/issues?id=yashasvithakur_slow-burn-ci&issues=AaKVDHdVJ7EgO8WE2XYo).
-The example already checked `res.destroyed` and `res.writableEnded`, so automatic insertion stopped.
-Tirion proposed adding `res.closed`. Omega verified the proposal, and a reviewer applied
-the change to `example/forward.js`. [PR #48](https://github.com/YashasviThakur/slow-burn/pull/48)
-merged that change and a closed-only regression test. The frozen `fixtures/forward.js`
-and its open finding remain unchanged.
+### SB001 live loop at [`bbfe3af3`](evidence/sb001-bbfe3af3/)
+
+Slow Burn [imported the leak finding](https://github.com/YashasviThakur/slow-burn/actions/runs/50801897060)
+into a separate SonarQube Cloud CI project and read back [one open SB001 on line 3 of the frozen fixture](evidence/sb001-bbfe3af3/sb001-issue.png).
+The poll checked the same revision before and after the query.
+
+[PR #48](https://github.com/YashasviThakur/slow-burn/pull/48) had already added `res.closed` to the example and a closed-only regression test.
+The [live prompt](evidence/sb001-bbfe3af3/prompt.txt) showed Tirion that guard.
+Tirion returned the same three checks for the fixture in one tools-disabled call.
+
+```js
+if (res.destroyed || res.writableEnded || res.closed) return;
+```
+
+The frozen regression and Tirion’s case both failed on the original and passed on the candidate.
+[All eight lifecycle checks passed](evidence/sb001-bbfe3af3/verification.json), including six held out.
+[Omega promoted the candidate](evidence/sb001-bbfe3af3/verifier.omega.json).
+The example already had the guard, so no new draft opened. The frozen fixture stays unchanged and SB001 stays open.
+
+Both [automatic analysis on main](evidence/sb001-bbfe3af3/automatic-gate.png) and the
+[separate import gate on master](evidence/sb001-bbfe3af3/ci-gate.png) passed at `bbfe3af3`.
+The draft flow checks the automatic gate at the exact PR head. [How the projects differ](docs/sonar-import.md).
 
 ## 🎞️ Live vs recorded — know which you're watching
 
