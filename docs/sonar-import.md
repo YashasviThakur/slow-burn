@@ -2,9 +2,10 @@
 
 The main project uses SonarQube Cloud's automatic analysis, and its gate is the check
 the draft flow waits on. Automatic analysis cannot read external reports, so the leak
-finding (SB001) and the Scout ESLint report would be imported by a separate CI
-analysis instead. **That import is prepared but has never run**: it is inert until the
-secrets below exist, and its results do not feed the main project's quality gate.
+finding (SB001) and the Scout ESLint report go to a separate CI project.
+[The import for PR #48](https://github.com/YashasviThakur/slow-burn/actions/runs/50796950864)
+passed. The CI project still reports SB001 on the frozen fixture after the reviewed
+change to the forwarding example. Imported findings do not feed the automatic gate.
 
 `.github/workflows/sonar-import.yml` runs a fresh mini proof and hands both reports to the
 scanner:
@@ -51,4 +52,4 @@ status and its conditions, and the open issue count per external rule, into
 the four gate results. If the gate is the same in every arm, the imports are visible issues but
 do not gate; say exactly that. Run it twice to check the issue counts stay the same.
 
-Nothing here has run yet. Vortex is not needed (the organizers waived it).
+A successful import alone does not show that SB001 changes the CI gate verdict.
