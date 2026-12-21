@@ -1,0 +1,29 @@
+{
+  "rules": [
+    {
+      "id": "SB001",
+      "name": "Resource retention in proxy middleware",
+      "description": "Upstream work is dispatched for a client that already disconnected, and the pooled socket stays busy. Found by measuring busy sockets against a healthy control in the local regression fixture.",
+      "engineId": "slow-burn",
+      "cleanCodeAttribute": "LOGICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "ruleId": "SB001",
+      "primaryLocation": {
+        "filePath": "fixtures/forward.js",
+        "message": "Work is dispatched upstream after the client disconnected, so the pooled socket stays busy. Measured against a healthy control in the local regression fixture.",
+        "textRange": {
+          "startLine": 3
+        }
+      }
+    }
+  ]
+}

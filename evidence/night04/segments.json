@@ -1,0 +1,26 @@
+[
+  {
+    "phase": "control",
+    "segment": 1797853513265,
+    "file": "control-1797853513265.jsonl",
+    "status": "complete",
+    "at": "2026-12-21T13:57:10.001Z",
+    "rows": 264
+  },
+  {
+    "phase": "before",
+    "segment": 1797861430055,
+    "file": "before-1797861430055.jsonl",
+    "status": "complete",
+    "at": "2026-12-21T16:09:07.090Z",
+    "rows": 264
+  },
+  {
+    "phase": "after",
+    "segment": 1797869400260,
+    "file": "after-1797869400260.jsonl",
+    "status": "complete",
+    "at": "2026-12-21T18:21:56.791Z",
+    "rows": 264
+  }
+]

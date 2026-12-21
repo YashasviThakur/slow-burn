@@ -1,0 +1,83 @@
+{
+  "schema": 3,
+  "attempt": 2,
+  "passed": true,
+  "reason": null,
+  "checks": [
+    {
+      "id": "frozen-regression",
+      "oldPass": false,
+      "newPass": true
+    },
+    {
+      "id": "fixer-case",
+      "caseOld": false,
+      "caseNew": true
+    }
+  ],
+  "lifecycle": {
+    "passed": true,
+    "total": 8,
+    "visibleFailed": 0,
+    "heldoutFailed": 0,
+    "results": [
+      {
+        "id": "visible-abort",
+        "visible": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "visible-normal",
+        "visible": true,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-post-abort",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-slow-body",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-slow-upstream",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-keepalive-reuse",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-read-earlier",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      },
+      {
+        "id": "heldout-ended-earlier",
+        "visible": false,
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "promotions": [
+    "promote"
+  ],
+  "receipts": [
+    {
+      "id": "gtr_a379e2cd-bcc5-4b4f-a86d-80524aab42fb",
+      "status": "passed"
+    }
+  ]
+}

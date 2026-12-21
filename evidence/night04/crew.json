@@ -1,0 +1,55 @@
+{
+  "schema": 3,
+  "society": "night-shift",
+  "roster": [
+    {
+      "role": "detective",
+      "status": "active"
+    },
+    {
+      "role": "fixer",
+      "status": "active"
+    },
+    {
+      "role": "verifier",
+      "status": "active"
+    }
+  ],
+  "events": 25,
+  "handoffs": [
+    {
+      "workItemId": "night-shift-work-3",
+      "to": "fixer",
+      "label": "fixer",
+      "description": "Propose a repair, attempt 1",
+      "assignee": "agent_process_fab42ee1-fba2-40c6-bdd1-6d8a5e92c9b5",
+      "process": "agent_process_fcbaf408-890a-4050-9225-780a1970a27d",
+      "status": "failed",
+      "artifacts": []
+    },
+    {
+      "workItemId": "night-shift-work-4",
+      "to": "fixer",
+      "label": "fixer-2",
+      "description": "Propose a repair, attempt 2",
+      "assignee": "agent_process_fab42ee1-fba2-40c6-bdd1-6d8a5e92c9b5",
+      "process": "agent_process_c19cc44c-4c3d-457c-be3b-34f16e119794",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-ed4e0a1d2036907ddb05e15dbcb48d65dc6faba91d116d93215b76a29a858170"
+      ]
+    },
+    {
+      "workItemId": "night-shift-work-5",
+      "to": "verifier",
+      "label": "verifier-2",
+      "description": "Verify candidate 2 independently",
+      "assignee": "agent_process_72480466-ec55-4209-b476-29746d4dff38",
+      "process": "agent_process_3ee1f796-d361-4495-a56d-17d4898b1d22",
+      "status": "stopped",
+      "artifacts": [
+        "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "text": "{\"line\":3,\"guard\":\"if (res.destroyed || res.writableEnded || res.closed) return;\",\"case\":{\"req\":{\"complete\":true,\"destroyed\":true,\"readableAborted\":false},\"res\":{\"destroyed\":true,\"writableEnded\":false,\"closed\":true,\"headersSent\":false},\"forward\":false},\"rationale\":\"Skip dispatch when the response is destroyed, closed, or already ended. Request completion or destruction alone does not establish that the client cannot receive a response, and headers sent alone does not mean the response is finished.\",\"evidence\":[\"The original arm recorded 256 dispatches after client close and busy-slot growth of one per iteration.\",\"The control arm recorded no late dispatches or busy-slot growth.\"],\"confidence\":\"medium\"}",
+  "model": "gpt-6.1-terra",
+  "micros": 5026
+}

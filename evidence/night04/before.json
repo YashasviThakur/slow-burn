@@ -1,0 +1,63 @@
+{
+  "file": "before-1797861430055.jsonl",
+  "segment": 1797861430055,
+  "os": {
+    "type": "Windows process handles",
+    "soft": null
+  },
+  "decision": {
+    "slope": 1,
+    "r2": 1,
+    "leak": true,
+    "flat": false,
+    "upstream": true,
+    "matched": true
+  },
+  "breaks": [
+    {
+      "i": 5,
+      "warmup": false,
+      "errors": 0,
+      "busy": 1,
+      "queued": 0,
+      "peak": 0,
+      "failures": {}
+    },
+    {
+      "i": 6,
+      "warmup": false,
+      "errors": 0,
+      "busy": 2,
+      "queued": 0,
+      "peak": 0,
+      "failures": {}
+    },
+    {
+      "i": 7,
+      "warmup": false,
+      "errors": 0,
+      "busy": 3,
+      "queued": 0,
+      "peak": 0,
+      "failures": {}
+    },
+    {
+      "i": 8,
+      "warmup": false,
+      "errors": 0,
+      "busy": 4,
+      "queued": 0,
+      "peak": 0,
+      "failures": {}
+    },
+    {
+      "i": 9,
+      "warmup": false,
+      "errors": 0,
+      "busy": 5,
+      "queued": 0,
+      "peak": 0,
+      "failures": {}
+    }
+  ]
+}
