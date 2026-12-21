@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>night01 · Human decision brief</title>
+<style>
+:root{color-scheme:light;--paper:#f7f4eb;--ink:#172b3d;--muted:#52616a;--line:#d8d7cc;--amber:#a86112;--teal:#146b68}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}main{max-width:1500px;margin:auto;padding:24px 4vw 20px}.eyebrow,.label,th,.meta,footer{font-family:Arial,sans-serif}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--teal)}header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:9px}header p{margin:0}.decision{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}h1{font-size:clamp(27px,2.8vw,42px);line-height:1.05;letter-spacing:-.025em;margin:5px 0 7px}p{margin:0;line-height:1.35}.decision p{font-size:16px}.guard{border-left:3px solid var(--teal);padding:5px 0 5px 20px}.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}code{font-family:Consolas,"Liberation Mono",monospace}.guard code{display:block;font-size:clamp(16px,1.55vw,23px);font-weight:bold;margin-top:8px;overflow-wrap:anywhere}.content{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;padding-top:17px}h2{font-size:22px;margin:0 0 5px}h3{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:14px;margin-bottom:10px}table{width:100%;table-layout:fixed;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;text-align:left;overflow-wrap:anywhere}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}td,th{padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{padding-left:0}td:not(:first-child){font-variant-numeric:tabular-nums}.original{color:var(--amber);font-weight:700}.control{color:var(--teal);font-weight:700}.note{font-size:13px;color:var(--muted);margin-top:9px}.note strong{color:var(--ink)}svg{display:block;width:100%;height:145px;overflow:visible}svg text{font-family:Arial,sans-serif;fill:var(--muted);font-size:14px}.legend{font:12px Arial,sans-serif;display:flex;gap:18px;margin:4px 0 8px}.legend span:before{content:"";display:inline-block;width:18px;border-top:3px solid var(--amber);vertical-align:middle;margin-right:6px}.legend .controls:before{border-color:var(--teal)}.limits{border-top:1px solid var(--line);padding-top:9px;font-size:14px}.limits p+p{margin-top:5px}footer{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;border-top:1px solid var(--ink);margin-top:16px;padding-top:10px;font-size:13px;line-height:1.4}footer code{font-size:12px;font-weight:bold}a{color:var(--teal);text-underline-offset:3px}.links a{margin-right:12px;overflow-wrap:anywhere}.decision>*,.content>*,footer>*{min-width:0}@media(max-width:760px){main{padding:20px}header{display:block}header .meta{margin-top:8px}.decision,.content,footer{grid-template-columns:1fr;gap:15px}.content{padding-top:16px}td,th{padding:7px 4px}svg{height:auto}svg text{font-size:20px}footer{margin-top:18px}}@media print{@page{size:landscape;margin:10mm}body{background:white}main{max-width:none;padding:0}.decision{padding:10px 0}.content{padding-top:10px}footer{margin-top:10px}a{color:inherit}svg{height:125px}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">Decision brief / night01</p><p class="meta">Local integration · evidence-led review</p></header>
+<section class="decision" aria-labelledby="decision-title">
+<div><div class="eyebrow">Decision required</div><h1 id="decision-title">Should we ship this guard?</h1><p>Review the evidence and decide whether to approve the guard for local integration. Approval and merge are not automatic.</p></div>
+<div class="guard"><div class="label">Proposed guard · fixtures/forward.js:3</div><code>if (res.destroyed || res.closed || res.writableEnded) return;</code></div>
+</section>
+<div class="content">
+<section aria-labelledby="results-title">
+<h2 id="results-title">Three arms, one result to review</h2>
+<p class="sub">Sequential arms · 264 cycles each · fresh pool per arm</p>
+<table><thead><tr><th scope="col">Arm</th><th scope="col">Busy slots</th><th scope="col">Queue peak</th><th scope="col">Requests timed out</th></tr></thead><tbody>
+<tr><td class="control">Control · no cancellations</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="original">Original</td><td><strong>256 of 256</strong></td><td><strong>35</strong></td><td><strong>35</strong> · cycles 260–263</td></tr>
+<tr><td class="control">With proposed guard</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table>
+<p class="note"><strong>These measures are not additive.</strong> Queue peak counts waiting requests. Timed out counts failures. Direct upstream probes stayed healthy.</p>
+</section>
+<section aria-labelledby="chart-title">
+<h2 id="chart-title">Occupancy by cycle</h2>
+<p class="sub">Busy slots in the recorded arms</p>
+<svg viewBox="0 0 500 150" role="img" aria-labelledby="chart-name chart-desc">
+<title id="chart-name">Busy slots by cycle</title><desc id="chart-desc">The original stays at zero through cycle 4, rises to 256 at cycle 260 and stays there through cycle 263. Control and guarded arms remain at zero.</desc>
+<path d="M45 15H480 M45 65H480 M45 115H480" stroke="#d8d7cc" fill="none"/><path d="M45 15V115H480" stroke="#52616a" fill="none"/>
+<text x="39" y="19" text-anchor="end">256</text><text x="39" y="69" text-anchor="end">128</text><text x="39" y="119" text-anchor="end">0</text><text x="45" y="132" text-anchor="middle">0</text><text x="260" y="132" text-anchor="middle">130</text><text x="475" y="132" text-anchor="middle">263</text><text x="260" y="147" text-anchor="middle">Cycle index</text><text x="46" y="10">Busy slots</text>
+<path d="M45 115 L51.6 115 L475 15 L480 15" fill="none" stroke="#a86112" stroke-width="3"/><path d="M45 115H480" fill="none" stroke="#146b68" stroke-width="3"/>
+</svg>
+<div class="legend"><span>Original</span><span class="controls">Control and guard</span></div>
+<div class="limits"><p><strong>Interpretation.</strong> Pool saturation is built into the cancellation pattern. It is not a natural failure prediction. One local service and one seed.</p><p><strong>Stock caveat.</strong> The lab uses an extended upstream keep-alive. Stock keep-alive can release slots before saturation. <a href="keep-alive.md">Comparison</a></p></div>
+</section>
+</div>
+<footer><div><div class="label">Offline replay · no API keys</div><code>npm ci --ignore-scripts</code><br><code>npm run judge</code><br><span>Replay is separate from the recorded night01 arms.</span></div><div class="links"><div class="label">Inspect the evidence</div><a href="../evidence/night01/candidate.js">Candidate</a><a href="../evidence/night01/before-1797551113554.jsonl">Original observations</a><a href="../evidence/night01/control-1797543196921.jsonl">Control</a><a href="../evidence/night01/after-1797559057705.jsonl">Guard</a><a href="../evidence/night01/MANIFEST.json">Manifest</a><a href="judge-report.md">Report</a><br><a href="https://sonarcloud.io/project/issues?id=yashasvithakur_slow-burn-ci&amp;issues=AaKVDHdVJ7EgO8WE2XYo">Separate CI project received SB001. Import alone proves no repair.</a></div></footer>
+</main>
+</body>
+</html>

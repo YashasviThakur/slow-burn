@@ -11,15 +11,24 @@ import {trial,render} from './h3.js';
 import {openLessons,asHistory} from './memory.js';
 import {leakBefore,leakAfter} from './leaktest.js';
 import {draftH3} from './h3-draft.js';
-import {openCrew,fixer,verifier,ledger,scoped} from './crew.js';
+import {openCrew,detective,fixer,verifier,ledger,scoped} from './crew.js';
+import {h3Detective} from './h3-detective.js';
 
 const args=process.argv.slice(2);
 const id=args[0]??'h3-'+Date.now();
 const live=args.includes('--live');
+const detectiveEnabled=args.includes('--detective');
+if(detectiveEnabled&&!live)throw Error('--detective requires --live');
 const memoryFile=args.includes('--memory')?args[args.indexOf('--memory')+1]:'';
 const db=store(id);
 process.on('exit',lock(db));
-db.save('meta.json',{id,target:'h3',live});
+// Do not reuse stages produced under a different authorization policy.
+if(db.has('fixer.json')||db.has('handoff.json')||db.has('detective.json')){
+  const previous=db.has('meta.json')?db.read('meta.json'):{};
+  if(Boolean(previous.detective)!==detectiveEnabled||(detectiveEnabled&&previous.live!==live))
+    throw Error('Run ID already used with a different Detective policy');
+}
+db.save('meta.json',{id,target:'h3',live,...(detectiveEnabled?{detective:true}:{})});
 const stage=async(name,work)=>{
   if(db.has(name+'.json'))return db.read(name+'.json');
   db.event(name,'start');
@@ -65,11 +74,40 @@ const original=await stage('before',()=>trial({cancel:true}));
 const reproduced=control.retained===0&&control.ok===control.count&&original.retained===original.count;
 const lessons=memoryFile?openLessons(memoryFile):null;
 const recalled=lessons?.recall('h3')??[];
-const repair=await stage('fixer',async()=>{
-  if(!reproduced)return {mode:'inconclusive'};
-  const crew=await openCrew(db);
-  const history=asHistory(recalled),attempts=[];
+let crew,assessment,repair;
+const getCrew=async()=>crew??=await openCrew(db);
+try{
+assessment=detectiveEnabled&&reproduced?await stage('detective',async()=>{
+  const evidence={control,original};
+  db.save('detective.input.json',evidence);
+  let received=false;
   try{
+    const result=await detective(await getCrew(),db,ctx=>h3Detective(evidence,async(prompt,check)=>{
+      const reply=await turn(scoped(db,'detective'),'detective',prompt+' No tools or Markdown. Output only JSON.',
+        evaluateSpendBudget,{signal:ctx.signal,check});
+      received=true;
+      return reply;
+    }));
+    return received?result:{...result,origin:'unavailable'};
+  }catch{
+    return {origin:'unavailable',hypothesis:'unknown',confidence:'uncertain',decision:'abstain',reason:'Detective unavailable'};
+  }finally{
+    if(crew){
+      ledger(crew,db);
+      if(!db.has('detective.crew.json'))db.save('detective.crew.json',db.read('crew.json'));
+    }
+  }
+}):null;
+// Retain the Detective's ledger before a resumed run creates a new society.
+if(detectiveEnabled&&assessment&&!db.has('detective.crew.json')){
+  if(crew)ledger(crew,db);
+  if(db.has('crew.json'))db.save('detective.crew.json',db.read('crew.json'));
+}
+repair=await stage('fixer',async()=>{
+  if(!reproduced)return {mode:'inconclusive'};
+  if(detectiveEnabled&&assessment?.decision!=='repair')return {mode:'detective abstained',reason:assessment?.reason};
+  const crew=await getCrew();
+  const history=asHistory(recalled),attempts=[];
     leakBefore(db,'h3');
     const limit=live?plan.maxAttempts:1;
     for(let attempt=1;attempt<=limit;attempt++){
@@ -78,7 +116,9 @@ const repair=await stage('fixer',async()=>{
         proposal=await fixer(crew,db,async ctx=>{
           if(!live)return {mode:'recorded policy',source:'if (res.destroyed) return;'};
           const member=scoped(db,'fixer');
-          const reply=await turn(member,'try'+attempt,prompt({control,original},history),evaluateSpendBudget,
+          const reply=await turn(member,'try'+attempt,prompt({control,original},history)+
+            (assessment?' Detective assessment: '+JSON.stringify(assessment)+'.':'')+
+            ' No tools or Markdown. Output only JSON.',evaluateSpendBudget,
             {signal:ctx.signal,check:checkProposal});
           const checked=checkProposal(reply.text);
           return checked.abstain?{mode:'abstained',reason:checked.reason}:{mode:'Tirion',source:checked.source};
@@ -106,15 +146,18 @@ const repair=await stage('fixer',async()=>{
       history.push(...asHistory([lesson]));
     }
     return {mode:'found, not fixed',attempts,recalled:recalled.length};
-  }finally{ledger(crew,db);await crew.close();}
 });
+}finally{
+  if(crew){try{ledger(crew,db);}finally{await crew.close();}}
+}
 const after=repair.verified?await stage('after',()=>trial({source:repair.source,cancel:true})):null;
 lessons?.close();
 const accepted=after?.retained===0&&after.started===after.count;
 const handoff=await stage('handoff',()=>({id,target:'h3',merge:false,
   status:accepted?'human review':reproduced?'found, not fixed':'inconclusive',
   retained:{control:control.retained,original:original.retained,repaired:after?.retained??null},
-  repair:repair.line??null,mode:repair.mode,attempts:repair.attempts??[],recalledLessons:recalled.length}));
+  repair:repair.line??null,mode:repair.mode,attempts:repair.attempts??[],recalledLessons:recalled.length,
+  ...(detectiveEnabled?{detective:assessment}: {})}));
 console.log(handoff.status,JSON.stringify(handoff.retained),handoff.repair??'');
 if(handoff.status!=='human review')process.exitCode=1;
 // Only a live model candidate that passed verification is ever proposed.
