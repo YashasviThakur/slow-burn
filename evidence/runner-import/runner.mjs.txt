@@ -1,0 +1,18 @@
+import {readFileSync as read} from 'node:fs';
+import {live} from './live.mjs';
+import {windowOf,checkReplacement,applyWindow,editable} from '../proof/sonar-loop.js';
+import {hash,git} from '../proof/store.js';
+const {issue,revision}=JSON.parse(read('runs/readback.json'));
+const path='proof/run.js',source=read(path,'utf8');
+if(!editable(path)||revision!==git('rev-parse','HEAD')||!issue.component.endsWith(':'+path)||issue.line!==10||
+ !issue.rule.includes('no-unused-vars')||!issue.message.includes('samples'))throw Error('Readback mismatch');
+const view=windowOf(source,issue.line);
+await live(process.argv[2],{issue,revision,sha256:hash(source)},
+ async()=>({origin:'static',hypothesis:issue.message,decision:'repair',confidence:'high'}),
+ ()=>'Fixer. SonarQube reported '+issue.rule+' in '+path+' at line 10: '+issue.message+
+ '\nReturn exactly these seven lines with only the unused import specifier removed. Preserve formatting and every other byte. No tools or Markdown. Only JSON {"replace":["..."]} or {"abstain":true,"reason":"..."}.\n'+view.lines.join('\n'),
+ text=>{
+ const checked=checkReplacement(text,view);
+ return checked.abstain?{}:{source:checked.replace.join('\n')};
+ },f=>applyWindow(source,view,f.source.split('\n')),
+ {'check.mjs':read('runs/runner-check.mjs'),'original.txt':source});

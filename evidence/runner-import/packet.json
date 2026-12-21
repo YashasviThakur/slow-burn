@@ -1,0 +1,13 @@
+{
+  "issue": {
+    "key": "AaKZ6qaF34G3Ydtjygkf",
+    "rule": "external_eslint_repo:no-unused-vars",
+    "component": "yashasvithakur_slow-burn-ci:proof/run.js",
+    "line": 10,
+    "message": "'samples' is defined but never used.",
+    "status": "OPEN",
+    "severity": "MAJOR"
+  },
+  "revision": "494bdf78fdf5f1c2a5015eca01e57699f7d26081",
+  "sha256": "9e6d4dac84103be2b6911783152c92788439bb0a8faaf688f7a114c8dea54779"
+}

@@ -1,0 +1,12 @@
+{"filePath":"proof/run.js","messages":[{"ruleId":"no-unused-vars","severity":1,"message":"'samples' is defined but never used.","line":10,"column":42,"nodeType":"Identifier","messageId":"unusedVar","endLine":10,"endColumn":49,"suggestions":[{"messageId":"removeVar","data":{"varName":"samples"},"fix":{"range":[630,638],"text":""},"desc":"Remove unused variable 'samples'."}]}]}
+[INFO]  ScannerEngine: Branch name: master, type: long
+[WARN]  ScannerEngine: Could not resolve 4 file paths in [/home/runner/work/_temp/coverage.info]
+[WARN]  ScannerEngine: Cannot parse 'evidence/night02-httpxy/omega.json.tool-journal.json:2:1'
+[WARN]  ScannerEngine: Cannot parse 'evidence/night01/omega.json.tool-journal.json:2:1'
+[WARN]  ScannerEngine: Cannot parse 'evidence/recovery/172027/omega.json.tool-journal.json:2:1'
+[WARN]  ScannerEngine: Cannot parse 'evidence/recovery/172029/omega.json.tool-journal.json:2:1'
+[INFO]  ScannerEngine: Importing external issues from: /home/runner/work/slow-burn/slow-burn/runs/sonar-ci/sonar-eslint.json
+[WARN]  ScannerEngine: Failed to parse file [src/report.html] at line 56: Unexpected token (56:34)
+[INFO]  ScannerEngine: Imported 1 issue in 1 file
+[INFO]  ScannerEngine: SCM revision ID '494bdf78fdf5f1c2a5015eca01e57699f7d26081'
+[INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on https://sonarcloud.io/dashboard?id=yashasvithakur_slow-burn-ci&branch=master

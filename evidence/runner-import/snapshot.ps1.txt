@@ -1,0 +1,25 @@
+param([string]$label,[string]$sha,[string]$run)
+$ErrorActionPreference='Stop'
+$api='https://sonarcloud.io/api'; $key='yashasvithakur_slow-burn-ci'; $b='codex%2Frunner-import'; 
+function Read-Snapshot {
+ $branch=(Invoke-RestMethod "$api/project_branches/list?project=$key").branches | Where-Object isMain
+ $analysis=(Invoke-RestMethod "$api/project_analyses/search?project=$key&branch=master&ps=1").analyses[0]
+ [PSCustomObject]@{branch=$branch.name;revision=$branch.commit.sha;gate=$branch.status.qualityGateStatus;analysis=$analysis.key;analysisRevision=$analysis.revision}
+}
+$before=Read-Snapshot
+$before
+if($before.revision -ne $sha -or $before.analysisRevision -ne $sha){throw 'Wrong initial revision'}
+$data=Invoke-RestMethod "$api/issues/search?componentKeys=$key&branch=master&resolved=false&ps=100"
+if($data.paging.total -ne $data.issues.Count){throw 'Incomplete page'}
+$issues=@($data.issues|Select-Object key,rule,component,line,message,status,severity)
+$gate=(Invoke-RestMethod "$api/qualitygates/project_status?analysisId=$($before.analysis)").projectStatus
+$after=Read-Snapshot
+if($after.revision -ne $sha -or $before.analysis -ne $after.analysis){throw 'Changed analysis'}
+[ordered]@{run=$run;project=$key;before=$before;issues=$issues;gate=$gate|Select-Object status,conditions,ignoredConditions;after=$after} | ConvertTo-Json -Depth 10 | Set-Content "runs/$label.json"
+$issues | Format-Table
+if($label -eq 'import-slot'){
+$match=@($issues|Where-Object {$_.component -eq "${key}:proof/run.js" -and $_.line -eq 10 -and $_.rule -match 'no-unused-vars'})
+if($match.Count -ne 1){throw 'No unique issue'}
+@{issue=$match[0];revision=$sha}|ConvertTo-Json -Depth 5|Set-Content runs/readback.json
+}
+

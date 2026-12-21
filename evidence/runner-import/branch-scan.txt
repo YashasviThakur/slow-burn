@@ -1,0 +1,7 @@
+{"filePath":"proof/run.js","messages":[{"ruleId":"no-unused-vars","severity":1,"message":"'samples' is defined but never used.","line":10,"column":42,"nodeType":"Identifier","messageId":"unusedVar","endLine":10,"endColumn":49,"suggestions":[{"messageId":"removeVar","data":{"varName":"samples"},"fix":{"range":[630,638],"text":""},"desc":"Remove unused variable 'samples'."}]}]}
+[INFO]  ScannerEngine: Branch name: codex/runner-import, type: short
+[INFO]  ScannerEngine: Importing external issues from: /home/runner/work/slow-burn/slow-burn/runs/sonar-ci/sonar-eslint.json
+[INFO]  ScannerEngine: Imported 1 issue in 1 file
+[INFO]  ScannerEngine: SCM revision ID '96c493ca50e778af512c39b0157c6956213408f5'
+[INFO]  ScannerEngine: ANALYSIS SUCCESSFUL, you can find the results at: https://sonarcloud.io/dashboard?id=yashasvithakur_slow-burn-ci&branch=codex%2Frunner-import&resolved=false
+[INFO]  ScannerEngine: More about the report processing at https://sonarcloud.io/api/ce/task?id=AaKZ4GF4ThlwnxbdVzhx

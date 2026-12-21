@@ -1,0 +1,12 @@
+{
+  "run": "https://github.com/YashasviThakur/slow-burn/actions/runs/50868516197",
+  "revision": "96c493ca50e778af512c39b0157c6956213408f5",
+  "project": "yashasvithakur_slow-burn-ci",
+  "branch": "codex/runner-import",
+  "task": "AaKZ4GF4ThlwnxbdVzhx",
+  "publicRequests": [
+    {"endpoint":"ce/task?id=AaKZ4GF4ThlwnxbdVzhx","error":"Project doesn't exist"},
+    {"endpoint":"issues/search?componentKeys=yashasvithakur_slow-burn-ci&branch=codex%2Frunner-import&resolved=false","error":"Organization is not allowed to access data from non main branches."},
+    {"endpoint":"qualitygates/project_status?analysisId=","error":"Either 'analysisId', 'projectId' or 'projectKey' must be provided","cause":"The previous task lookup returned no analysis ID."}
+  ]
+}

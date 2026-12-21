@@ -1,0 +1,4 @@
+{
+  "mode": "Tirion",
+  "source": "import {environment,store,hash,plan,lock,readOrQuarantine} from './store.js';\nimport {scout} from './scout.js';\nimport {measure} from './measure.js';\nimport {packet,investigate,propose,patch} from './fix.js';\nimport {draft} from './draft.js';\nimport {exportRun} from './export.js';\nimport {render} from './report.js';"
+}

@@ -1,0 +1,9 @@
+Fixer. SonarQube reported external_eslint_repo:no-unused-vars in proof/run.js at line 10: 'samples' is defined but never used.
+Return exactly these seven lines with only the unused import specifier removed. Preserve formatting and every other byte. No tools or Markdown. Only JSON {"replace":["..."]} or {"abstain":true,"reason":"..."}.
+import {environment,store,hash,plan,lock,readOrQuarantine} from './store.js';
+import {scout} from './scout.js';
+import {measure} from './measure.js';
+import {packet,investigate,propose,patch,samples} from './fix.js';
+import {draft} from './draft.js';
+import {exportRun} from './export.js';
+import {render} from './report.js';

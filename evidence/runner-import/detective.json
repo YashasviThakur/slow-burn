@@ -1,0 +1,6 @@
+{
+  "origin": "static",
+  "hypothesis": "'samples' is defined but never used.",
+  "decision": "repair",
+  "confidence": "high"
+}
