@@ -1,0 +1,12 @@
+{"filePath":"proof/run.js","messages":[]}
+[INFO]  ScannerEngine: Branch name: master, type: long
+[WARN]  ScannerEngine: Could not resolve 4 file paths in [/home/runner/work/_temp/coverage.info]
+[WARN]  ScannerEngine: Cannot parse 'evidence/night02-httpxy/omega.json.tool-journal.json:2:1'
+[WARN]  ScannerEngine: Cannot parse 'evidence/night01/omega.json.tool-journal.json:2:1'
+[WARN]  ScannerEngine: Cannot parse 'evidence/recovery/172027/omega.json.tool-journal.json:2:1'
+[WARN]  ScannerEngine: Cannot parse 'evidence/recovery/172029/omega.json.tool-journal.json:2:1'
+[INFO]  ScannerEngine: Importing external issues from: /home/runner/work/slow-burn/slow-burn/runs/sonar-ci/sonar-eslint.json
+[WARN]  ScannerEngine: Failed to parse file [src/report.html] at line 56: Unexpected token (56:34)
+[INFO]  ScannerEngine: Imported 1 issue in 1 file
+[INFO]  ScannerEngine: SCM revision ID '51145f7ed9096eca68ef532772bc401a87ebbf86'
+[INFO]  ScannerEngine: QUALITY GATE STATUS: PASSED - View details on https://sonarcloud.io/dashboard?id=yashasvithakur_slow-burn-ci&branch=master

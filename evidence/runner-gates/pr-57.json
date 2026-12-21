@@ -1,0 +1,63 @@
+{
+  "pr": {
+    "headRefOid": "a87950325b826dd13f283de8102ee4315e83fd16",
+    "isDraft": false,
+    "mergeCommit": {
+      "oid": "b376338edd82f4ea6c094056328ce5bd3ac75ca7"
+    },
+    "mergeStateStatus": "UNKNOWN",
+    "state": "MERGED",
+    "url": "https://github.com/YashasviThakur/slow-burn/pull/57"
+  },
+  "checks": [
+    {
+      "id": 157016528501,
+      "name": "SonarCloud Code Analysis",
+      "head_sha": "a87950325b826dd13f283de8102ee4315e83fd16",
+      "conclusion": "success",
+      "details_url": "https://sonarcloud.io/dashboard?id=yashasvithakur_slow-burn-ci&pullRequest=57"
+    },
+    {
+      "id": 157011713731,
+      "name": "SonarCloud Code Analysis",
+      "head_sha": "a87950325b826dd13f283de8102ee4315e83fd16",
+      "conclusion": "success",
+      "details_url": "https://sonarcloud.io/dashboard?id=YashasviThakur_slow-burn&pullRequest=57"
+    },
+    {
+      "id": 157011492890,
+      "name": "test (windows-latest, 24)",
+      "head_sha": "a87950325b826dd13f283de8102ee4315e83fd16",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50869259250/job/157011492890"
+    },
+    {
+      "id": 157011492714,
+      "name": "test (windows-latest, 26.2.0)",
+      "head_sha": "a87950325b826dd13f283de8102ee4315e83fd16",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50869259250/job/157011492714"
+    },
+    {
+      "id": 157011492582,
+      "name": "test (ubuntu-latest, 24)",
+      "head_sha": "a87950325b826dd13f283de8102ee4315e83fd16",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50869259250/job/157011492582"
+    },
+    {
+      "id": 157011492317,
+      "name": "test (ubuntu-latest, 26.2.0)",
+      "head_sha": "a87950325b826dd13f283de8102ee4315e83fd16",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50869259250/job/157011492317"
+    },
+    {
+      "id": 157011487779,
+      "name": "import",
+      "head_sha": "a87950325b826dd13f283de8102ee4315e83fd16",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50869259296/job/157011487779"
+    }
+  ]
+}

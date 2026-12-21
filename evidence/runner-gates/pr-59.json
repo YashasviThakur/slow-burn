@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "id": 157042736982,
+      "name": "SonarCloud Code Analysis",
+      "head_sha": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+      "conclusion": "success",
+      "details_url": "https://sonarcloud.io/dashboard?id=yashasvithakur_slow-burn-ci&pullRequest=59"
+    },
+    {
+      "id": 157038120539,
+      "name": "SonarCloud Code Analysis",
+      "head_sha": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+      "conclusion": "success",
+      "details_url": "https://sonarcloud.io/dashboard?id=YashasviThakur_slow-burn&pullRequest=59"
+    },
+    {
+      "id": 157036882075,
+      "name": "test (ubuntu-latest, 24)",
+      "head_sha": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50876570852/job/157036882075"
+    },
+    {
+      "id": 157036881972,
+      "name": "test (windows-latest, 26.2.0)",
+      "head_sha": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50876570852/job/157036881972"
+    },
+    {
+      "id": 157036881933,
+      "name": "test (windows-latest, 24)",
+      "head_sha": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50876570852/job/157036881933"
+    },
+    {
+      "id": 157036881524,
+      "name": "test (ubuntu-latest, 26.2.0)",
+      "head_sha": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50876570852/job/157036881524"
+    },
+    {
+      "id": 157036880598,
+      "name": "import",
+      "head_sha": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+      "conclusion": "success",
+      "details_url": "https://github.com/YashasviThakur/slow-burn/actions/runs/50876570825/job/157036880598"
+    }
+  ],
+  "pr": {
+    "headRefOid": "51145f7ed9096eca68ef532772bc401a87ebbf86",
+    "isDraft": true,
+    "mergeCommit": null,
+    "mergeStateStatus": "CLEAN",
+    "state": "OPEN",
+    "url": "https://github.com/YashasviThakur/slow-burn/pull/59"
+  }
+}
