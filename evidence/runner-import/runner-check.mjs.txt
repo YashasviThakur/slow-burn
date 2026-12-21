@@ -1,0 +1,17 @@
+import {ESLint} from 'eslint';
+import {readFileSync as read,writeFileSync as write} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+const lint=new ESLint({overrideConfigFile:true,overrideConfig:{rules:{'no-unused-vars':['warn',{args:'none',caughtErrors:'none'}]}}});
+async function measure(file){
+ const text=read(file,'utf8');
+ const [{messages}]=await lint.lintText(text,{filePath:'proof/run.js'});
+ const syntax=spawnSync(process.execPath,['--input-type=module','--check'],{input:text}).status;
+ return {sha256:createHash('sha256').update(text).digest('hex'),messages,syntax};
+}
+const before=await measure('original.txt'),after=await measure('candidate.txt');
+const passed=before.messages.length===1&&before.messages[0].line===10&&before.messages[0].ruleId==='no-unused-vars'&&
+ before.syntax===0&&after.syntax===0&&after.messages.length===0&&
+ read('original.txt','utf8').replace('patch,samples}', 'patch}')===read('candidate.txt','utf8');
+write('runs/'+process.argv[2]+'/verification.json',JSON.stringify({before,after,passed}));
+if(!passed)process.exitCode=1;

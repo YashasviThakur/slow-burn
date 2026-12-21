@@ -1,0 +1,12 @@
+{
+  "name": "master",
+  "commit": {
+    "sha": "300a30ccfb07aa1c49cec9a225423535b85d44e2"
+  },
+  "status": {
+    "qualityGateStatus": "OK",
+    "bugs": 1,
+    "vulnerabilities": 0,
+    "codeSmells": 0
+  }
+}

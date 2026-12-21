@@ -1,0 +1,41 @@
+import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync,symlinkSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {evaluateSpendBudget} from '@future-agi/omega-core';
+import {store,hash,git} from '../proof/store.js';
+import {openCrew,detective,fixer,verifier,ledger,scoped} from '../proof/crew.js';
+// Keep a public session reference in the structured turn without changing the repository worker.
+const worker=read('proof/fix.js','utf8').replaceAll("from './","from '../proof/")
+ .replace('return {text:r.final_text', "return {session:JSON.stringify(r).match(/sess_[a-f0-9]{16,}/)?.[0]??null,text:r.final_text");
+write('runs/worker.mjs',worker);
+const {turn}=await import('./worker.mjs');
+export async function live(id,packet,diagnose,prompt,validate,materialize,files){
+ const db=store(id);
+ if(db.has('packet.json'))throw Error('Use a fresh ID');
+ db.save('packet.json',packet);
+ db.save('meta.json',{revision:git('rev-parse','HEAD'),node:process.version,worker:hash(worker),id});
+ const crew=await openCrew(db);
+ try{
+  const ask=async(role,label,text,check,signal)=>{
+   db.save(label+'.prompt.txt',text);
+   const result=await turn(scoped(db,role),label,text,evaluateSpendBudget,{check,signal});
+   return check(result.text);
+  };
+  const d=await detective(crew,db,ctx=>diagnose((text,check)=>ask('detective','detective',text,check,ctx.signal)));
+  db.save('detective.json',d);
+  if(d.decision!=='repair')throw Error('Detective abstained');
+  const f=await fixer(crew,db,async ctx=>({mode:'Tirion',...await ask('fixer','try1',prompt(d),validate,ctx.signal)}));
+  db.save('fixer.json',f);
+  if(!f.source)throw Error('Fixer abstained');
+  const candidate=materialize(f);
+  db.save('candidate.txt',candidate);
+  const verdict=await verifier(crew,db,id,{prepare(dir){
+   mkdirSync(join(dir,'runs',id),{recursive:true});
+   for(const [name,data] of Object.entries({...files,'candidate.txt':candidate}))write(join(dir,name),data);
+   symlinkSync(resolve('node_modules'),join(dir,'node_modules'),'junction');
+  },command:['check.mjs',id]});
+  db.save('verdict.json',verdict);
+  if(!verdict.passed||!verdict.report?.passed)throw Error('No verified promotion');
+  console.log('promoted',hash(candidate));
+ }catch(e){db.save('failure.json',{error:e.message});throw e}
+ finally{ledger(crew,db);await crew.close()}
+}

@@ -1,0 +1,7 @@
+{
+  "key": "AaKZ6qaF34G3Ydtjygkf",
+  "rule": "external_eslint_repo:no-unused-vars",
+  "status": "CLOSED",
+  "resolution": "FIXED",
+  "component": "yashasvithakur_slow-burn-ci:proof/run.js"
+}

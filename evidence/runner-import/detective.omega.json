@@ -1,0 +1,22 @@
+{
+  "schema": 3,
+  "member": "detective",
+  "label": "detective",
+  "workItemId": "night-shift-work-1",
+  "status": "stopped",
+  "endReason": "main returned",
+  "spend": {
+    "costUsd": 0,
+    "tokens": 0,
+    "wallMs": 16,
+    "sandboxCpuMs": 0,
+    "sandboxStorageBytes": 0,
+    "realtimeMinutes": 0
+  },
+  "receipts": [],
+  "promotions": [],
+  "artifacts": [
+    "sha256-a878e04d1b801280e884733fae3de9d532bdf9342db457e37da9faa250edc841"
+  ],
+  "error": null
+}

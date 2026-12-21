@@ -1,0 +1,83 @@
+{
+  "run": "50872594682",
+  "project": "yashasvithakur_slow-burn-ci",
+  "before": {
+    "branch": "master",
+    "revision": "eb7494ed2610b8cdf964159d4d7439cd035e792f",
+    "gate": "OK",
+    "analysis": "8e599266-593b-46ba-b6ca-025b7b16e9a1",
+    "analysisRevision": "eb7494ed2610b8cdf964159d4d7439cd035e792f"
+  },
+  "issues": [
+    {
+      "key": "AaKVDHdVJ7EgO8WE2XYo",
+      "rule": "external_slow-burn:SB001",
+      "component": "yashasvithakur_slow-burn-ci:fixtures/forward.js",
+      "line": 3,
+      "message": "Work is dispatched upstream after the client disconnected, so the pooled socket stays busy. Measured against a healthy control in the local regression fixture.",
+      "status": "OPEN",
+      "severity": "CRITICAL"
+    }
+  ],
+  "gate": {
+    "status": "OK",
+    "conditions": [
+      {
+        "status": "OK",
+        "metricKey": "new_reliability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_maintainability_rating",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "1",
+        "actualValue": "1"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_coverage",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "80",
+        "actualValue": "85.3"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_duplicated_lines_density",
+        "comparator": "GT",
+        "periodIndex": 1,
+        "errorThreshold": "3",
+        "actualValue": "0.0"
+      },
+      {
+        "status": "OK",
+        "metricKey": "new_security_hotspots_reviewed",
+        "comparator": "LT",
+        "periodIndex": 1,
+        "errorThreshold": "100",
+        "actualValue": "100.0"
+      }
+    ],
+    "ignoredConditions": false
+  },
+  "after": {
+    "branch": "master",
+    "revision": "eb7494ed2610b8cdf964159d4d7439cd035e792f",
+    "gate": "OK",
+    "analysis": "8e599266-593b-46ba-b6ca-025b7b16e9a1",
+    "analysisRevision": "eb7494ed2610b8cdf964159d4d7439cd035e792f"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "report": {
+    "before": {
+      "sha256": "9e6d4dac84103be2b6911783152c92788439bb0a8faaf688f7a114c8dea54779",
+      "messages": [
+        {
+          "ruleId": "no-unused-vars",
+          "severity": 1,
+          "message": "'samples' is defined but never used.",
+          "line": 10,
+          "column": 42,
+          "nodeType": "Identifier",
+          "messageId": "unusedVar",
+          "endLine": 10,
+          "endColumn": 49,
+          "suggestions": [
+            {
+              "messageId": "removeVar",
+              "data": {
+                "varName": "samples"
+              },
+              "fix": {
+                "range": [
+                  630,
+                  638
+                ],
+                "text": ""
+              },
+              "desc": "Remove unused variable 'samples'."
+            }
+          ]
+        }
+      ],
+      "syntax": 0
+    },
+    "after": {
+      "sha256": "d988bfd48dae1ff23a07ea4ab84ce74a06608fed65e549f2659cfbf47092a95f",
+      "messages": [],
+      "syntax": 0
+    },
+    "passed": true
+  },
+  "receipt": {
+    "schema": 3,
+    "member": "verifier",
+    "label": "verifier",
+    "workItemId": "night-shift-work-3",
+    "status": "stopped",
+    "endReason": "main returned",
+    "spend": {
+      "costUsd": 0,
+      "tokens": 0,
+      "wallMs": 0,
+      "sandboxCpuMs": 0,
+      "sandboxStorageBytes": 0,
+      "realtimeMinutes": 0
+    },
+    "receipts": [
+      {
+        "id": "gtr_f2423851-b8ba-49ea-b2bb-902ad27d915e",
+        "status": "passed"
+      }
+    ],
+    "promotions": [
+      "promote"
+    ],
+    "artifacts": [
+      "sha256-76f1805001bc4f155c8efa5651c57c4f1858af1f6786cbe4596214a4b64375a6"
+    ],
+    "error": null
+  }
+}
