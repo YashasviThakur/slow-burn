@@ -15,7 +15,9 @@
 
 </div>
 
-**[▶️ Watch the complete demo, 2 min 45 s](docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
+**[▶️ Watch the complete demo, 2 min 56 s](docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
+
+**What Tirion built.** The guard regression test [`test/guard.test.js`](test/guard.test.js); the SonarQube fixes in [PR #23](https://github.com/YashasviThakur/slow-burn/pull/23) and [PR #27](https://github.com/YashasviThakur/slow-burn/pull/27) (the PR #27 session is the build shot in the demo); the h3 repair in [PR #25](https://github.com/YashasviThakur/slow-burn/pull/25) and its deterministic reproduction in [PR #33](https://github.com/YashasviThakur/slow-burn/pull/33); the night-export verifier and its tests in [PR #44](https://github.com/YashasviThakur/slow-burn/pull/44); and the offline Morning Report PDF renderer. In live runs every Detective and Fixer turn is a Tirion turn, including the SB001 candidate. Other tools built more of the code by commit count; [who built what](docs/authorship-evidence.md) has the evidence.
 
 **Your upstream is healthy. Your proxy has run out of sockets.**
 
