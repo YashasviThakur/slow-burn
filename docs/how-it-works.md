@@ -24,10 +24,10 @@ to diagnose and propose a constrained fix, then replays the candidate under
 fresh controls to prove it — all checkpointed by Omega so the shift survives
 being killed mid-job. In the morning you get a Morning Report, not a claim.
 
-> **Status (18 Dec 2026):** the regression lab, replay/recovery drill,
+> **Status:** the regression lab, replay/recovery drill,
 > endurance windows, live Tirion handoff, SonarQube review check and the
 > 256-slot overnight run (`night01`, [evidence](../evidence/night01/)) are
-> done. Making this repository public and the demo video are still to do.
+> done.
 
 ## Contents
 
@@ -211,7 +211,7 @@ Open `runs/case01/morning.html` for the trace and the proposed guard.
 A live result is a **proposal**. The GitHub quality gate covers committed code
 only, and a human reviews before anything is included.
 
-On 17 December the `livepilot` run proposed a destroyed-or-ended response
+An early `livepilot` run proposed a destroyed-or-ended response
 guard. It passed both trials and was reviewed before inclusion in
 `src/guard.js`. Tirion also wrote `test/guard.test.js` in a tool-disabled
 session; it was reviewed before execution.

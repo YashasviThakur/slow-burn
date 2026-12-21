@@ -1,6 +1,6 @@
 # night02: a second night, with a deliberate kill
 
-Run on 18 Dec 2026 from commit `8185d2b` with `node proof/queue.js night02 --live --night`, two targets in a queue.
+Run from commit `8185d2b` with `node proof/queue.js night02 --live --night`, two targets in a queue.
 It predates the red team, so both verifiers used the smaller set of hidden cases.
 
 | Target | Result | Evidence |

@@ -1,6 +1,6 @@
 # Slow Burn — Independent Judge Audit
 
-**Audited:** 17 Dec 2026 (evening IST), as a first-time judge.
+**Audited:** early in the build, as a first-time judge. Historical snapshot: several items have since been done.
 
 > Historical snapshot of the audited commit below. Statements that the SB001 import had never run describe that state; it has since run in a separate CI project. Current scope is in [sonar-import.md](sonar-import.md) and the SB001 evidence linked from the README.
 **Repo:** `YashasviThakur/slow-burn`, main `c0b40c0f8e4cc1a85fc040fa170b0002e4e3f4a8`.
@@ -11,7 +11,7 @@ main at that SHA; README/package.json content matches), fetched the official cri
 <https://www.wemakedevs.org/hackathons/nightshift>, then followed the README literally.
 No long soak was run. Nothing was written to GitHub.
 
-**Official qualifying bar (fetched 17 Dec):** public repo started during the hackathon;
+**Official qualifying bar (as fetched for this audit):** public repo started during the hackathon;
 SonarQube Cloud quality gate passing on main; agents on Omega running unattended ≥6 h with a
 log; pull-the-plug recovery; demo video ≤3 min showing Tirion building the project, agents at
 work, and pull-the-plug; feedback form. Scoring: Tirion+SonarQube 25, Omega 25, integration
@@ -70,7 +70,7 @@ two Fixer entries, one handoff.
 Deductions:
 - **−6** No 6-hour unattended run log — the single biggest Omega criterion ("long unattended
   run with a readable log") and a qualifying item. Longest committed trace (`proof03`) spans
-  ~57 seconds. Planned 19 Dec; not done, not claimed.
+  ~57 seconds. Planned at the time; not done, not claimed.
 - **−2** The workflow itself is sequential tool-steps with `agents: []`; crew "handoffs" are
   file-mediated through `runs/<id>/*.json` orchestrated by `run.js`, not agent-to-agent.
   Detective/Fixer processes in the offline judge run finish in 7 ms wall time because the work
@@ -175,7 +175,7 @@ Unsupported / misleading-by-omission:
 1. **Private repo** — instant Stage-01 rejection; also blocks Sonar dashboard verification and
    PR #1 inspection. (Known; planned.)
 2. **No 6-hour unattended log** — qualifying failure. The run is ~6 h 36 min nominal serial
-   arms; a failure on 19 Dec leaves the 21 Dec backup and little slack before 23 Dec 23:59 IST.
+   arms; a failed run leaves one backup slot and little slack before the deadline.
    Note the official page says save the log in `runs/`; the project exports to `evidence/<id>/`
    — make sure the submitted log is findable either way, with timestamps spanning ≥6 h.
 3. **No demo video** — qualifying failure; must show Tirion *building*, agents working, and
@@ -187,9 +187,9 @@ Unsupported / misleading-by-omission:
 
 ## 5. Prioritised improvements
 
-### P0 — must do before 23 Dec (all fixable in time)
-1. Run the 6-hour night shift 19 Dec (preflight first, AC, lid open), export, review, commit
-   the log; keep 21 Dec as backup. Do not overlap runs.
+### P0 — must do before the deadline (all fixable in time)
+1. Run the 6-hour night shift (preflight first, AC, lid open), export, review, commit
+   the log; keep a backup slot. Do not overlap runs.
 2. Make the repo public; then verify from a logged-out browser: README renders (SVGs), Sonar
    dashboard link opens, gate shows passing **on main at the submitted SHA**, PR #1 visible.
 3. Record the ≤3-min demo from the HANDOFF shot list, including genuine Tirion-building footage
@@ -198,7 +198,7 @@ Unsupported / misleading-by-omission:
 4. Add one README clause: offline judge replay uses deterministic Detective + recorded guard;
    `--live` uses Tirion. Fix "`npm test` — Seconds" → "~1 min".
 
-### P1 — high value, fixable before 23 Dec
+### P1 — high value, fixable before the deadline
 5. Friendly error when `.git` is absent (tests + proof), telling ZIP users to clone.
 6. Commit a Sonar gate artefact: screenshot or recorded verdict JSON for main at final SHA.
 7. Either run the Sonar import experiment properly (separate CI project, per HANDOFF protocol)
@@ -208,11 +208,11 @@ Unsupported / misleading-by-omission:
    messaging (24 to try / 26.2.0 for night).
 9. Label `drill` as the v1 drill in README, or add an offline proof-resume drill a judge can run.
 
-### P2 — worthwhile, not all fixable before 23 Dec
+### P2 — worthwhile, not all fixable before the deadline
 10. Close the Sonar loop: agents read gate/issues and act (the "Better/Best" tier) — real work,
     risky this week; a read-only "gate status in Morning Report" is the safe subset.
 11. Use `@future-agi/omega-memory` for real cross-restart crew memory, or drop the dependency.
-12. Generalise beyond the one known bug (second chore/rule) — not fixable credibly before 23 Dec;
+12. Generalise beyond the one known bug (second chore/rule) — not fixable credibly before the deadline;
     don't fake it.
 13. Retire or clearly archive the v1 `src/` path so judges see one crew.
 
