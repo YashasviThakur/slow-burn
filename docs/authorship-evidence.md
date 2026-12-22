@@ -27,20 +27,20 @@ Counted through the commit that added this section (`git rev-list --count --no-m
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 64, plus 3 by session |
+| Claude Code | at least 67, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **129** |
+| **Total** | **132** |
 
-The 94 commits at `8cc73c1` keep the placement below. The 35 after it:
+The 94 commits at `8cc73c1` keep the placement below. The 38 after it:
 
 | Attribution | Commits | Basis |
 | --- | ---: | --- |
 | Tirion | 9 | `e2d51e2`, `60802aa`, `9c9cf4f`, `0c8373f`, `8559531`, `fc52fc1`, `53092a3` (PR #47), `9018b82` (PR #48), `eb7494e` (PR #59); each has a `Tirion-Session` trailer. PR #47 says Codex coordinated the runs and checked the outputs |
 | Codex | 1 | `4110e36` (PR #61); the body says Codex produced it |
-| Claude Code | 13 | `02f9cf1` (co-author trailer); `72a78f9` (PR #56), `e905ece` and `52dec8d` (PR #58), `f192f64` (PR #60) the recount (PR #62) the hash fix, the lab-setting edit, this page edit and the demo colour fix, the new opening and the yellow subtitles that follow it, the pre-submission review fixes (PR bodies), and `25788c2` (PR #65; the page records that a Claude Code session made it) |
+| Claude Code | 16 | `02f9cf1` (co-author trailer); `72a78f9` (PR #56), `e905ece` and `52dec8d` (PR #58), `f192f64` (PR #60) the recount (PR #62) the hash fix, the lab-setting edit, this page edit and the demo colour fix, the new opening and the yellow subtitles that follow it, the pre-submission review fixes (PR bodies), `85cd261` and `8bd5bf8` (the new demo, pushed without a PR), this recount, and `25788c2` (PR #65; the page records that a Claude Code session made it) |
 | Mixed Tirion and Codex | 1 | `a879503` (PR #57); the message names both |
 | Unattributed | 11 | `6925f16`, `b8d4557`, `b7b2879`, `cd671b1`, `fbd0b6c`, `94b8a1a`, `fc62fec`, `96c493c`, `494bdf7`, `9b5b5f2`, `51145f7`; no tool named for the commit |
 
@@ -111,8 +111,8 @@ states it "reviewed the repo and made the pull requests from #2 onward". Corrobo
 Tirion built parts of Slow Burn — the guard tests, the example guard, the h3
 repair and reproduction fix, the report-heading fix, and the PR #23 Sonar fix —
 and Tirion runs the live diagnosis and fix steps inside the crew. Claude Code
-implemented the largest share of commits on main (at least 64 plus 3 by session of
-129 non-merge commits in the current recount; the table is at the top), Codex built the whole first
+implemented the largest share of commits on main (at least 67 plus 3 by session of
+132 non-merge commits in the current recount; the table is at the top), Codex built the whole first
 build / initial scaffold (including 13 owner-attributed, git-unattributed
 commits) and later integration/SB001 work, and Muse did presentation and
 reporting work (3 counted commits, PR #13). That was the plain position put to the organisers; this page
