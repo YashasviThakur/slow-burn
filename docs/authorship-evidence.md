@@ -164,7 +164,9 @@ The two extended mini runs used live, tools-disabled Tirion turns. Their saved D
 
 ## Demo assembly
 
-The current cut runs 2 min 56 s. It is the earlier 2 min 45 s cut with one change: the Tirion build shot (the PR #27 heading-fix session) plays at 1.6x and 1.4x instead of 2.3x and 2.0x, its captions were redrawn to match, and a 4.5 s card lists what Tirion wrote in this repository. The narration is unchanged; the added seconds are silent. A Claude Code session made this edit with ffmpeg. The previous 2 min 45 s file is in git history at `9257f7c`.
+The current cut runs 2 min 57 s. A Claude Code session rebuilt it from the start: HyperFrames animation for every scene, the recorded PR #27 Tirion session at normal speed with cuts, and narration by Microsoft's `en-IN-NeerjaExpressiveNeural` voice through edge-tts. The 52-second intro at the top of the README comes from the same project.
+
+The previous cut ran 2 min 56 s and is in git history at `0359178`. It was the 2 min 45 s cut with one change: the Tirion build shot (the PR #27 heading-fix session) plays at 1.6x and 1.4x instead of 2.3x and 2.0x, its captions were redrawn to match, and a 4.5 s card lists what Tirion wrote in this repository. The narration was unchanged; the added seconds were silent. A Claude Code session made this edit with ffmpeg. The previous 2 min 45 s file is in git history at `9257f7c`.
 
 The 2 min 45 s cut combines existing HyperFrames animation, recorded build and recovery footage, and local Libra-TTS narration. The original queue drill, the live Fixer recovery on seed 172027 and the separate Sonar repair in PR #23 are labelled separately. Tirion sessions `sess_0e3d106e59b8b6c7` (assembly), `sess_f9c5db9bdc4e372c` (narration literals from Codex copy) and `sess_79ecc00c29c18085` (audio resampling) contributed to the offline edit. Codex selected the material, prepared the copy and checked the export. These are media sessions, separate from the historical source counts.
 

@@ -4,7 +4,9 @@
 
 **Some bugs only show up after hours. We use the night to find them.**
 
-![Illustration: cancelled requests exhaust a proxy pool and a healthy request hangs; after the verified guard, healthy requests keep flowing](assets/slow-burn-demo.svg)
+<a href="https://cdn.jsdelivr.net/gh/YashasviThakur/slow-burn@85cd261dd04cb1d1531b2f23cf46896b02be07ef/docs/slow-burn-intro.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/slow-burn-intro-still.webp"><img width="880" alt="52-second intro: a healthy-looking server stops answering after 2 h 10 min, the crew finds the leak and fixes it, the plug is pulled halfway, and the run finishes with nothing stuck" src="assets/slow-burn-intro.webp"></picture></a>
+
+<sub>🔇 Plays without sound. Click it to watch with sound.</sub>
 
 <img alt="Node.js 24 or newer, night run on 26.2.0" src="https://img.shields.io/badge/Node-%E2%89%A524-339933?logo=node.js&logoColor=white">
 <img alt="Omega agents" src="https://img.shields.io/badge/Agents-Omega-f0883e">
@@ -15,7 +17,7 @@
 
 </div>
 
-**[▶️ Watch the complete demo, 2 min 56 s](docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
+**[▶️ Watch the complete demo, 2 min 57 s](https://cdn.jsdelivr.net/gh/YashasviThakur/slow-burn@85cd261dd04cb1d1531b2f23cf46896b02be07ef/docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
 
 **What Tirion built.** The guard regression test [`test/guard.test.js`](test/guard.test.js); the SonarQube fixes in [PR #23](https://github.com/YashasviThakur/slow-burn/pull/23) and [PR #27](https://github.com/YashasviThakur/slow-burn/pull/27) (the PR #27 session is the build shot in the demo); the h3 repair in [PR #25](https://github.com/YashasviThakur/slow-burn/pull/25) and its deterministic reproduction in [PR #33](https://github.com/YashasviThakur/slow-burn/pull/33); the night-export verifier and its tests in [PR #44](https://github.com/YashasviThakur/slow-burn/pull/44); and the offline Morning Report PDF renderer. In live runs every Detective and Fixer turn is a Tirion turn, including the SB001 candidate. Other tools built more of the code by commit count; [who built what](docs/authorship-evidence.md) has the evidence.
 
@@ -324,7 +326,7 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 - 🤖 **Claude Code** implemented most of the changes in that snapshot, including the frozen regression baseline, the three-arm proof, the 256-slot preflight, the Omega crew, the SonarQube import workflow and the Morning Report rework.
 - 🧑‍💻 **OpenAI Codex** built the initial scaffold, integrated the proof in PR #15 and implemented SB001 and night03 in PR #35. The owner attributes the first 13 commits to Codex. Git metadata leaves them unattributed.
 - 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
-- 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Libra-TTS (voice over, generated locally).
+- 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Microsoft's Neerja voice through edge-tts (voice over).
 - ⚙️ **GitHub Actions** runs the tests on Windows and Ubuntu.
 - 🧾 **Evidence trail:** [who built what, with citations](docs/authorship-evidence.md) — verified Tirion sessions/files/tests/PRs, and Claude Code's, Codex's and Muse's roles, including where the record runs out.
 
