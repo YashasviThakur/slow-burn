@@ -147,7 +147,7 @@ recovers from its checkpoints instead of starting over.
 
 | Command | What it does | Time |
 | --- | --- | --- |
-| `npm test` | Runs the full test suite (`node --test`). | Seconds |
+| `npm test` | Runs the full test suite (`node --test`). | 5 to 6 minutes on CI |
 | `npm run replay` | Omega runs four local checks and saves results in `runs/`. | ~1 minute |
 | `npm run replay -- shift1` | Starts a named run. Reuse the name after interruption to resume. | ~1 minute |
 | `npm run drill` | Kills a real process mid-stage and verifies recovery. | Seconds |
@@ -289,7 +289,7 @@ src/
 └── binaries.js   # absolute paths for git / gh / tirion (override, install folders, PATH)
 test/             # node --test suite, including the recovery drill
 assets/           # README animation
-runs/             # generated evidence (git-ignored, never auto-pushed)
+runs/             # generated evidence (git-ignored except the night01 log, never auto-pushed)
 ```
 
 ## Safety and trust boundaries

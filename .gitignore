@@ -1,5 +1,6 @@
 node_modules/
-runs/
+runs/*
+!runs/night01-log/
 .env*
 !.env.example
 .scannerwork/

@@ -30,11 +30,11 @@ function close(...servers){
   for(const s of servers){s.close();s.closeAllConnections?.();}
 }
 
-// Visible scenarios are the two the Fixer is told about in words. Held-out ones are not.
+// The Fixer's prompt states the required behaviour in words, which covers some held-out cases too.
 export const SCENARIOS=[
-  {id:'visible-abort',visible:true,method:'GET',abortMs:10,expect:{dispatched:false,retained:0}},
+  {id:'visible-abort',visible:true,method:'GET',abort:true,expect:{status:'aborted',dispatched:false,retained:0}},
   {id:'visible-normal',visible:true,method:'GET',expect:{dispatched:true,status:200}},
-  {id:'heldout-post-abort',visible:false,method:'POST',body:'hello',abortMs:10,expect:{dispatched:false,retained:0}},
+  {id:'heldout-post-abort',visible:false,method:'POST',body:'hello',abort:true,expect:{status:'aborted',dispatched:false,retained:0}},
   {id:'heldout-slow-body',visible:false,method:'POST',slowBody:['12345','67890'],expect:{dispatched:true,status:200,upstreamBody:'1234567890'}},
   {id:'heldout-slow-upstream',visible:false,method:'GET',path:'/slow',expect:{dispatched:true,status:200}},
   {id:'heldout-keepalive-reuse',visible:false,method:'GET',twice:true,expect:{dispatched:true,status:200}},
@@ -42,7 +42,7 @@ export const SCENARIOS=[
   {id:'heldout-read-earlier',visible:false,method:'GET',drain:true,expect:{dispatched:true,status:200}}
 ];
 
-function client(port,s){
+function client(port,s,onHangUp){
   return new Promise(resolve=>{
     const headers={'x-scenario':s.id,connection:'keep-alive'};
     if(s.body)headers['content-length']=Buffer.byteLength(s.body);
@@ -59,7 +59,7 @@ function client(port,s){
     if(s.body)request.write(s.body);
     if(s.slowBody){request.write(s.slowBody[0]);setTimeout(()=>request.end(s.slowBody[1]),90);}
     else request.end();
-    if(s.abortMs!==undefined)setTimeout(()=>request.destroy(),s.abortMs);
+    onHangUp(()=>request.destroy());
   });
 }
 
@@ -79,19 +79,29 @@ export async function runScenario(app,s,{settleMs=120}={}){
   const agent=new http.Agent({keepAlive:true,maxSockets:4});
   const proxy=createProxyServer({});
   proxy.on('error',()=>{});
-  let dispatched=0;
+  let dispatched=0,hangUp,left;
   proxy.on('proxyReq',()=>{dispatched++;});
   const service=http.createServer(async(req,res)=>{
     try{
       if(s.drain){req.resume();await once(req,'end');}
+      if(s.abort){
+        // The client leaves once its whole request is here, and the app runs once the server has
+        // seen it go. A fixed delay let leaking code pass when the request arrived late.
+        while(!req.complete&&!res.destroyed)await sleep(1);
+        left=once(res,'close');
+        hangUp();
+        await left;
+      }
       await app(proxy,req,res,{target:'http://127.0.0.1:'+upstreamPort,agent});
     }
     catch{if(!res.destroyed)res.destroy();}
   });
   const port=await listen(service);
   try{
-    const first=await client(port,s);
-    const second=s.twice?await client(port,s):null;
+    const connect=()=>client(port,s,fn=>{hangUp=fn;});
+    const first=await connect();
+    const second=s.twice?await connect():null;
+    await left;
     await sleep(settleMs);
     const observed={dispatched:dispatched>0,status:(second??first).status,
       upstreamBody,retained:size(agent.sockets),received};
