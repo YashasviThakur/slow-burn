@@ -165,7 +165,7 @@ smaller check set.
 `npm run night -- <id> --live --night --draft` restarts a queue that dies without a person, and ends a
 verified repair as a draft pull request that the Sonar gate judges. After a machine shutdown, an operator must restart the command. [See the two recovery traces](docs/recovery-report.md).
 
-## ▶️ Judge quick-start (< 5 min, no accounts or tokens)
+## ▶️ Judge quick-start (about 5 min, no accounts or tokens)
 
 ![Animated terminal: clone, install, test, run the three-arm proof, open the morning report](assets/quickstart-terminal.svg)
 
@@ -173,10 +173,10 @@ verified repair as a draft pull request that the Sonar gate judges. After a mach
 git clone https://github.com/YashasviThakur/slow-burn.git
 cd slow-burn
 npm ci --ignore-scripts        # Node 24 or newer; the night run needs 26.2.0 (.nvmrc)
-npm test                       # full suite incl. offline mini proof, about a minute
 npm run proof -- judge01       # three-arm replay, about a minute
 npm run regression -- judge01  # same test: red on original, green on guard
-npm run judge                  # pull the plug mid-run and watch it resume
+npm run judge                  # pull the plug mid-run and watch it resume, about 3 minutes
+npm test                       # optional: the full suite, 5 to 6 minutes on CI
 ```
 
 Open `runs/judge01/morning.html`. Expected: control flat at 0, original
@@ -273,7 +273,8 @@ npm run preflight -- fill01                 # ~2 min, no model calls: fills all 
 npm run proof -- overnight01 --live --night # 256 slots, 30 s cycles, 6 h+ (clean checkout, AC power, lid open)
 ```
 
-Re-run the same command to resume after a crash. `runs/` stays out of git;
+Re-run the same command to resume after a crash. New runs stay out of git
+(the `night01` log is committed in [`runs/night01-log/`](runs/night01-log/));
 when a night run ends it copies itself into `evidence/<id>/` with a
 `MANIFEST.json` of SHA-256 hashes, refusing anything that looks like a
 credential or a private machine path, and never overwriting an existing
@@ -330,12 +331,12 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 63, plus 3 by session |
+| Claude Code | at least 64, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **128** |
+| **Total** | **129** |
 
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 

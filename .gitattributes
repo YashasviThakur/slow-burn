@@ -4,6 +4,9 @@
 package-lock.json text eol=lf
 evidence/shift01/** -text
 evidence/night01/** -text
+evidence/night02-h3/** -text
+evidence/night02-httpxy/** -text
+runs/night01-log/** -text
 evidence/keep-alive/** text eol=lf
 evidence/recovery/** -text
 evidence/sb001-bbfe3af3/** -text
