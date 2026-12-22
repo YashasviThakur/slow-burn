@@ -232,6 +232,7 @@ The example already had the guard, so no new draft opened. The frozen fixture st
 
 Both [automatic analysis on main](evidence/sb001-bbfe3af3/automatic-gate.png) and the
 [separate import gate on master](evidence/sb001-bbfe3af3/ci-gate.png) passed at `bbfe3af3`.
+The main gate also [passed at `4b0b305c`](evidence/sonar-gate-4b0b305c.png), the commit just before that screenshot was added.
 The draft flow checks the automatic gate at the exact PR head. [How the projects differ](docs/sonar-import.md).
 
 ## 🎞️ Live vs recorded — know which you're watching
@@ -333,12 +334,12 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 67, plus 3 by session |
+| Claude Code | at least 68, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **132** |
+| **Total** | **133** |
 
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
