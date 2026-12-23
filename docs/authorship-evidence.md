@@ -27,12 +27,12 @@ Counted through the commit that added this section (`git rev-list --count --no-m
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 69, plus 3 by session |
+| Claude Code | at least 71, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **134** |
+| **Total** | **136** |
 
 The 94 commits at `8cc73c1` keep the placement below. The 39 after it:
 
@@ -164,7 +164,7 @@ The two extended mini runs used live, tools-disabled Tirion turns. Their saved D
 
 ## Demo assembly
 
-The current cut runs 2 min 57 s. A Claude Code session rebuilt it from the start: HyperFrames animation for every scene, the recorded PR #27 Tirion session at normal speed with cuts, and narration by Microsoft's `en-IN-NeerjaExpressiveNeural` voice through edge-tts. The 52-second intro at the top of the README comes from the same project.
+The current cut runs 2 min 58 s. It is the 2 min 57 s cut (git history at `85cd261`) with the morning report scene replaced by the two canteens, and one new narration line. A Claude Code session made that change. It had rebuilt the film from the start: HyperFrames animation for every scene, the recorded PR #27 Tirion session at normal speed with cuts, and narration by Microsoft's `en-IN-NeerjaExpressiveNeural` voice through edge-tts. The 52-second intro at the top of the README comes from the same project.
 
 The previous cut ran 2 min 56 s and is in git history at `0359178`. It was the 2 min 45 s cut with one change: the Tirion build shot (the PR #27 heading-fix session) plays at 1.6x and 1.4x instead of 2.3x and 2.0x, its captions were redrawn to match, and a 4.5 s card lists what Tirion wrote in this repository. The narration was unchanged; the added seconds were silent. A Claude Code session made this edit with ffmpeg. The previous 2 min 45 s file is in git history at `9257f7c`.
 
@@ -184,15 +184,10 @@ discussion between Claude and Codex agents. No Omega or Tirion agent wrote the p
 
 ## Morning Report in the demo
 
-Tirion Build session `sess_a59c015789ca7c8d` wrote the offline PDF renderer.
-Codex supplied the copy, checked the links, rendered the page and placed
-the same page in the demo for ten seconds. Audio and all other scenes are
-unchanged. The report summarizes night01. The fixture remains frozen.
+The demo shows the report from [MORNING-REPORT.md](../MORNING-REPORT.md) as an animated scene at 2:36.
 
-Later, a Claude Code session changed one colour in that PDF: the Original arm's
-256/256 busy slots now shows in amber, like its 35 queued and 35 timed out,
-instead of green. Only that colour operator changed; text, numbers and links
-are as rendered. The demo still shows the earlier colour.
+Earlier cuts showed a PDF page instead. Tirion Build session `sess_a59c015789ca7c8d` wrote its offline renderer,
+Codex supplied the copy, and a Claude Code session later changed one colour in it.
 
 ## History: earlier counts
 

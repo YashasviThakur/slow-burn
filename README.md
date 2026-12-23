@@ -17,7 +17,7 @@
 
 </div>
 
-**[▶️ Watch the complete demo, 2 min 57 s](https://cdn.jsdelivr.net/gh/YashasviThakur/slow-burn@85cd261dd04cb1d1531b2f23cf46896b02be07ef/docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
+**[▶️ Watch the complete demo, 2 min 58 s](https://cdn.jsdelivr.net/gh/YashasviThakur/slow-burn@7ff8fc997bd11e839b49f4f9db3dd2b86f079614/docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
 
 ## ☀️ Morning report
 
@@ -340,12 +340,12 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 69, plus 3 by session |
+| Claude Code | at least 71, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **134** |
+| **Total** | **136** |
 
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 

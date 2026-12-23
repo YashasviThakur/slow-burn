@@ -17,12 +17,12 @@ Current recount:
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 69, plus 3 by session |
+| Claude Code | at least 71, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **134** |
+| **Total** | **136** |
 See [authorship evidence](authorship-evidence.md) for both methods.
 
 ## 1. Demo script
