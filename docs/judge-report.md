@@ -37,7 +37,7 @@ is a recovery drill.
 ## Why believe the fix
 
 - The Fixer (Tirion) may only write a guard in a small grammar. Its text never runs.
-- The Verifier runs cases the Fixer is never shown. The Fixer's prompt does describe some of them in words, such as
+- The Verifier runs test cases whose code the Fixer never sees. The Fixer's prompt does describe some of them in words, such as
   a slow client or a response already finished by middleware. Attacked with all 1,582 possible guards, 330 pass what the Fixer is
   told and 264 of those are then rejected on httpxy ([data](../evidence/redteam.json)). That attack also found a hole
   in our own checks, now closed. `night01` ran before it was closed; the guard chosen then still passes.

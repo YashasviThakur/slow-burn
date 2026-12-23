@@ -27,12 +27,12 @@ Counted through the commit that added this section (`git rev-list --count --no-m
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 68, plus 3 by session |
+| Claude Code | at least 69, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **133** |
+| **Total** | **134** |
 
 The 94 commits at `8cc73c1` keep the placement below. The 39 after it:
 
@@ -175,6 +175,12 @@ The 2 min 45 s cut combines existing HyperFrames animation, recorded build and r
 Tirion Build sessions `sess_ab5f9f20e41e2ec1` and `sess_3ee97a76c2e3cabf` wrote `proof/verify-night.js`, the explicit night option in `proof/verify-shift.js` and `test/verify-night.test.js`. Codex provided a partial export in a scratch checkout, reviewed the files and ran the checks. Six focused tests passed, including synthetic corruption cases. Both incomplete snapshots were rejected. The tests check verifier behavior only.
 
 Use `npm run verify:shift -- --night03 <folder>` for a completed live export under `evidence/`. The verifier counts completed segments and reports the longest gap between arms. A pass cannot establish continuous unattended operation. The original `npm run verify:shift` still checks the distinct four-slot endurance run.
+
+## The morning report page
+
+[MORNING-REPORT.md](../MORNING-REPORT.md) was made after the run. A Claude Code session wrote `proof/wake.js`,
+which draws it from the saved night01 traces. The spot-the-difference idea came from a Codex agent in a
+discussion between Claude and Codex agents. No Omega or Tirion agent wrote the page.
 
 ## Morning Report in the demo
 

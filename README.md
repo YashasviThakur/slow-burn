@@ -19,6 +19,12 @@
 
 **[▶️ Watch the complete demo, 2 min 57 s](https://cdn.jsdelivr.net/gh/YashasviThakur/slow-burn@85cd261dd04cb1d1531b2f23cf46896b02be07ef/docs/slow-burn-demo.mp4)** · [Previous cut, 2 min 49 s](docs/slow-burn-demo-fallback.mp4) · **[Read the one-page judge report](docs/judge-report.md)**
 
+## ☀️ Morning report
+
+<a href="MORNING-REPORT.md"><img width="720" alt="Two canteens of 256 stools that differ by one stool. Which one would you have paged someone for?" src="assets/morning-report.svg"></a>
+
+**[Find the empty stool, then read the report](MORNING-REPORT.md)**: what ran, the one line the Fixer proposed, what went wrong and what needs you.
+
 **What Tirion built.** The guard regression test [`test/guard.test.js`](test/guard.test.js); the SonarQube fixes in [PR #23](https://github.com/YashasviThakur/slow-burn/pull/23) and [PR #27](https://github.com/YashasviThakur/slow-burn/pull/27) (the PR #27 session is the build shot in the demo); the h3 repair in [PR #25](https://github.com/YashasviThakur/slow-burn/pull/25) and its deterministic reproduction in [PR #33](https://github.com/YashasviThakur/slow-burn/pull/33); the night-export verifier and its tests in [PR #44](https://github.com/YashasviThakur/slow-burn/pull/44); and the offline Morning Report PDF renderer. In live runs every Detective and Fixer turn is a Tirion turn, including the SB001 candidate. Other tools built more of the code by commit count; [who built what](docs/authorship-evidence.md) has the evidence.
 
 **Your upstream is healthy. Your proxy has run out of sockets.**
@@ -36,7 +42,7 @@ one-line guard Tirion proposed produced zero timed out. The healthy control stay
 whether to merge. This is a lab setting: the upstream keep-alive is held at 3 hours. With Node's stock 5 s
 default the 256-slot preflight filled only 19 slots ([sensitivity](docs/keep-alive.md)). [Inspect the raw traces and the exact guard yourself](docs/evidence-inspectability.md).
 
-**[Morning Report](evidence/night01-Morning-Handover.pdf)** (re-rendered from the unchanged run;
+**[Morning Report](MORNING-REPORT.md)** · [one-page PDF](evidence/night01-Morning-Handover.pdf) (re-rendered from the unchanged run;
 [original](evidence/night01-Morning-Report.pdf)) · **[Overnight log](evidence/night01/trace.jsonl)**
 
 **Continuity check.** From the first to the last sample of the three completed `night01` arms, 792 observations span 6 h 35 m 49.907 s. The largest gap is 49.364 s. The [segment list](evidence/night01/segments.json) also records an earlier interrupted launch. [Two additional runs](docs/recovery-report.md) test recovery across a shutdown and are reported separately.
@@ -91,8 +97,8 @@ the guarded one ([`evidence/fixer.json`](evidence/fixer.json): `oldPass: false`,
 so this is pool exhaustion, not an outage. A bigger pool only delays the
 hang. How the numbers are decided: [measurement protocol](proof/protocol.md).
 
-📄 **Read the result like a human:** [Morning Report sample](evidence/morning-report.html) ·
-[recorded `proof03` report](evidence/morning.html) ·
+📄 **Read the result like a human:** [Morning Report](MORNING-REPORT.md) · [HTML sample](evidence/morning-report.html) ·
+[recorded `proof03` report](evidence/morning.html) (clone to open the HTML pages) ·
 [evidence, scorecard and limits](docs/evidence-and-limits.md)
 
 ## 🌃 The real night: `night01` (256 slots)
@@ -324,7 +330,7 @@ override any of them with `SLOW_BURN_TIRION`, `SLOW_BURN_GH` or
 Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated by SonarQube Cloud.
 
 - 🛠️ **Tirion** built parts of this project and works inside the crew: in live runs the Detective and Fixer are Tirion turns, and Tirion wrote `test/guard.test.js`. The recount below credits Tirion with 14 commits and lists two mixed contributions separately.
-- 🤖 **Claude Code** implemented most of the changes in that snapshot, including the frozen regression baseline, the three-arm proof, the 256-slot preflight, the Omega crew, the SonarQube import workflow and the Morning Report rework.
+- 🤖 **Claude Code** implemented most of the changes in that snapshot, including the frozen regression baseline, the three-arm proof, the 256-slot preflight, the Omega crew, the SonarQube import workflow and the Morning Report rework. After the run it also built the [spot-the-difference morning report](MORNING-REPORT.md); the idea came from a Codex agent.
 - 🧑‍💻 **OpenAI Codex** built the initial scaffold, integrated the proof in PR #15 and implemented SB001 and night03 in PR #35. The owner attributes the first 13 commits to Codex. Git metadata leaves them unattributed.
 - 🎨 **Muse** did presentation and reporting work: 3 counted commits, PR #13 (Morning Report redesign, judge audit, README and demo package).
 - 🎬 **Demo video:** HyperFrames (animation), ffmpeg (editing) and Microsoft's Neerja voice through edge-tts (voice over).
@@ -334,12 +340,12 @@ Built with Tirion, Claude Code, Codex and Muse; agents run on Omega 1.5.0; gated
 | Attribution, by the record (non-merge commits) | Commits |
 | --- | ---: |
 | Tirion | 14 |
-| Claude Code | at least 68, plus 3 by session |
+| Claude Code | at least 69, plus 3 by session |
 | Codex | 19 |
 | Muse | 3 |
 | Mixed Tirion and Codex | 2 |
 | Unattributed | 24 |
-| **Total** | **133** |
+| **Total** | **134** |
 
 - 🚦 **SonarQube Cloud** checks pull requests. Slow Burn's own draft flow waits for a passing gate on the exact head commit before marking a draft ready; merging is always a human decision.
 
